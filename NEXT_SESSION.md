@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ⏳ 2026-11-29 サイト内検索 (試験導入・全ページ展開はオーナー承認待ち)
+- `site-search.js` (`scripts/build_site_search_2026.py` で生成・約20KB): 名前で探して飛ぶ検索。外部サービスなし。候補 = course-*.html 72件 (h1・JSON-LD の addressLocality・読みがな KANA・略称 ALIAS) + 特集/エリア31件。カタカナ→ひらがな・NFKC で正規化。最初のヒーロー (日本語ブロック優先) の直後に検索欄を差し込む。GA4: `search` (search_term・0件は result=none) と `select_content` (content_type=site_search, item_id=飛び先)
+- 試験: index.html・course-fukuokakokusai.html (`20b46ac`)。全ページ: `scripts/add_site_search_2026.py --apply` (dry-run 177件・en/ko/book-wakamiya-ko/seo-meta は対象外)。**コースを追加したら build_site_search_2026.py を再実行** (KANA に読みを足す)
+- 発見: `course_data.json` の所在地が3件誤り (北九州CC=若松区→正は飯塚市鹿毛馬・麻生飯塚=飯塚市→正は嘉穂郡桂川町・九州GC=八幡西区→正は八幡東区・いずれも楽天GORA)。ページ側は正しい。course_data.json は上書き禁止なので未修正
+- 効果測定 (12/27): GA4 で search の回数・検索語・select_content から click_affiliate まで進んだか
+
 ### ✅ 2026-11-29 福岡国際CC の手直し (GSC 28日で表示813・CTR3.7%・9.3位)
 - 検索語: 予約62・アクセス33・料金43 (4.4位)・公式28・ドレスコード36 (4.1位)・コース名101 (13.4位)。タイトルが「料金・アクセス」だけだった → 「料金・予約・アクセス・ドレスコード｜36ホール・宗像市」
 - `scripts/fix_fukuokakokusai_2026_11.py` (JA のみ・23か所): 出典のない「空港45-60分」「若宮IC 3-5km」「1日で27〜36ホール可」「セルフ主体・昼食別」と定型のプレースタイルを削除。若宮IC 5km以内 (じゃらん・楽天)・公式「福岡市・北九州市より30分圏内」・ヤクルトレディース20年 (じゃらん・楽天)・設備 (練習場220Y12打席430円 11/7再開・レンタル・キャディ事前予約・乗入れ1,100円・公式)・ドレスコード (じゃらん・楽天) と FAQ「ドレスコード」を追加

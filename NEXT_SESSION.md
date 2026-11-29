@@ -4,6 +4,11 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 ロゴ・ファビコン (オーナー作成・`e708742`)
+- **オーナーが送った画像だけを使う** (Claude 作の簡易版は不採用・オーナー指示)。元画像 (Web ロゴとファビコンを並べた JPG) から円形に切り出し
+- `favicon.svg` = オーナーのファビコンを128pxで埋め込んだ SVG (全ページが既に `<link rel="icon" href="favicon.svg">` を持つので差し替えだけ)・`favicon.ico` (16/32/48)・`apple-touch-icon.png` (180・白背景)・`icon-192.png`・`icon-512.png`・`images/logo.png` (Web ロゴ 512px)。index/en/ko にアイコン指定を追加 (`add_brand_icons_2026.py`)、index に Organization の logo
+- 元データが約500px なので、オーナーから高解像度 (1000px 以上・透明背景) をもらえたら差し替える
+
 ### ✅ 2026-11-29 熊本 (北部8コース) のまとめと個別ページ (オーナー指示「熊本のページも作っていこう」)
 - `kumamoto-from-fukuoka.html` (`build_kumamoto_page_2026.py`) + `course-kumamoto-{kodaisan,greenland,forest-nankan,tsukasa-kikusui,tsukasa-royal,tamana,kao,kahoku}.html` (`build_kumamoto_course_data_2026.py` → `kumamoto_courses.json` → `build_kumamoto_course_pages_2026.py`)。大分のスクリプトを元にした。JA のみ・sitemap 189 URL
 - 選定: 楽天 c_id 430001〜430042 (`scripts/.cache/kumamoto/g*.html`・`build_kumamoto_guide_2026.py`) とじゃらん gc02410〜02452 (`info*.html`) を照合し、九州道 南関・菊水・植木IC の北部。荒尾・南関: 小岱山 (02412/430015)・グリーンランド36H (02411/430037)・フォレスト南関 (02427/430034) / 玉名・和水: 司菊水 (02426/430012・楽天はリクエストのみ)・司ロイヤル (02414/430016)・玉名CC (02415/430030) / 山鹿: KAO (じゃらん掲載なし/430010)・鹿北 (02428/430011)。**見送り**: 植木CC 20H (楽天に直近の空きなし・じゃらん掲載なし)。温泉 (両サイト一致): グリーンランド・鹿北

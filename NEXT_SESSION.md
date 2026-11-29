@@ -4,6 +4,13 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 大分の個別コースページ 10件 (オーナー指示で 12/27 判定を待たずに作成)
+- `course-oita-{amagase,laurel-hita,nakatsu,jyoujima,ougiyama,yufukogen,beppunomori,beppu,sunnyhill,kuju}.html` (JA)。データ `oita_courses.json` ← `scripts/build_oita_course_data_2026.py` (`scripts/.cache/oita/` の楽天 g{c_id}.html + じゃらん info{gc}.html)。生成 `scripts/build_oita_course_pages_2026.py` (佐賀の builder を元に・料金は jalan_floor/gora_floor のキャッシュ)
+- 各項目に出典 (楽天GORA/じゃらん)。公式での確認はしていない (verified は空)。お風呂の行: 温泉は両サイトに温泉ありの6コースだけ「温泉」。別府GC の開場は「1930年（鶴見コース）」(じゃらん 1930/8/1・楽天紹介文「鶴見コース：1930年に開場」)。楽天紹介文の「九州で2番目に古い」は未確認なので載せない
+- アクセスは近いICがあれば「31km以上」の遠いICを出さない。ヒーローは福岡のコースの写真で「○○の写真ではありません」と明記。SNS の評判・埋め込みはまだ (VOICES/EMBEDS 空)
+- oita-from-fukuoka のカードに「コース詳細 →」。sitemap 179 URL (priority 0.7)
+- **判定**: 12/27 は oita-from-fukuoka と course-oita-* の click_affiliate を別々に数える (基準は上の大分ページの数字を流用)
+
 ### ✅ 2026-11-29 福岡から行く大分のゴルフ場 (`oita-from-fukuoka.html`・JA)
 - オーナー方針: **ドメインは変えない・新ドメインも今は取らない**。「福岡の人が行く近県」として今のサイトで大分を近場から広げる。九州の姉妹サイトは 12/23 の佐賀判定と大分のクリックを見てから検討 (その場合も今のサイトは改名せず別サイト+相互リンク)
 - 10コース (じゃらん gc / 楽天 c_id): 日帰り=日田・天瀬 天瀬温泉CC (02477/440001)・ローレル日田 (02466/440025)、中津 中津CC (02465/440014) / 泊まり=別府・湯布院 城島高原 (02463/440011)・別府扇山 (02464/440019)・湯布高原 (02474/440024)・別府の森 27H (02462/440021)・別府GC 36H 杵築市山香 (02470/440020)・大分サニーヒル 由布市挟間 (02472/440005)、久住高原 (02476/440013)。全コースじゃらん・楽天とも予約カレンダーあり

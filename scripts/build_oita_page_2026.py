@@ -22,6 +22,7 @@ C = os.path.join(R0, "scripts", ".cache")
 JF = json.load(open(os.path.join(C, "jalan_floor.json"), encoding="utf-8"))
 GF = json.load(open(os.path.join(C, "gora_floor.json"), encoding="utf-8"))
 RG = json.load(open(os.path.join(C, "oita", "oita_rakuten_guide.json"), encoding="utf-8"))
+SLUG = {v["rakuten_cid"]: k for k, v in json.load(open(os.path.join(R0, "oita_courses.json"), encoding="utf-8"))["courses"].items()}
 
 ONSEN = "♨ クラブハウスのお風呂は温泉"
 COURSES = [  # (名前, エリア, じゃらんID, 楽天c_id, アクセス, ひとこと or None)
@@ -86,7 +87,8 @@ def card(name, jid, cid, access, note):
     btns = (f'<a href="{rakuten_url(cid)}" class="sn-btn sn-rak" target="_blank" rel="nofollow sponsored noopener">楽天GORAで予約</a>'
             f'<a href="{jalan_url(jid)}" class="sn-btn sn-jal" target="_blank" rel="nofollow sponsored noopener">じゃらんで予約</a>')
     spec = f"{g['holes']}・パー{g['par']}・{g['yard']}"
-    return (f'<div class="sn-card"><div class="sn-name">{name}</div>'
+    detail = f' <a href="course-oita-{SLUG[cid]}.html" style="font-size:12.5px;font-weight:700;color:#1a5fa0;">コース詳細 →</a>' if cid in SLUG else ""
+    return (f'<div class="sn-card"><div class="sn-name">{name}{detail}</div>'
             f'<div class="sn-meta">{g["addr"].replace("大分県 ", "大分県")}｜{spec}</div>'
             f'<div class="sn-meta">🚗 {access}</div>'
             + (f'<div class="sn-note">{note}</div>' if note else "")

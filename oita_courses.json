@@ -1,0 +1,368 @@
+{
+ "_meta": {
+  "created": "2026-11-29",
+  "note": "大分の個別コースページ用。じゃらん・楽天GORAのコース情報から作成。course_data.json とは別管理。"
+ },
+ "courses": {
+  "amagase": {
+   "name": "天瀬温泉カントリークラブ",
+   "city": "日田市",
+   "area": "hita",
+   "jalan_id": "02477",
+   "rakuten_cid": "440001",
+   "addr": "大分県日田市天瀬町桜竹841-21",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,459",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "36",
+   "design": "島村 裕正 ／ 木下 俊雄",
+   "rating": {
+    "tee": "バック(青)",
+    "rate": "72.1",
+    "yard": "6,450"
+   },
+   "access": [
+    "大分自動車道・天瀬高塚 10km以内"
+   ],
+   "open": "1967年11月13日",
+   "round_style": "セルフプレー",
+   "practice": "なし",
+   "bath": "あり / 温泉あり / 露天風呂あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02477/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440001"
+   },
+   "checked": "2026-11-29"
+  },
+  "laurel-hita": {
+   "name": "ローレル日田カントリークラブ",
+   "city": "日田市",
+   "area": "hita",
+   "jalan_id": "02466",
+   "rakuten_cid": "440025",
+   "addr": "大分県日田市大字西有田1900",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,313",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "95",
+   "design": "阿部恒雄",
+   "rating": {
+    "tee": "バック",
+    "rate": "71.9",
+    "yard": "6,721"
+   },
+   "access": [
+    "大分自動車道・日田 5km以内"
+   ],
+   "open": "1991年11月8日",
+   "round_style": null,
+   "practice": "打席数：4打席 / 距離：40ヤード / 料金：24球 \\200 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有",
+   "bath": "あり / 温泉あり / 露天風呂あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02466/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440025"
+   },
+   "checked": "2026-11-29"
+  },
+  "nakatsu": {
+   "name": "中津カントリークラブ",
+   "city": "中津市",
+   "area": "nakatsu",
+   "jalan_id": "02465",
+   "rakuten_cid": "440014",
+   "addr": "大分県中津市大字野依1347",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,551",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "110",
+   "design": "竹中工務店",
+   "rating": {
+    "tee": "チャンピオン",
+    "rate": "72.6",
+    "yard": "6,498"
+   },
+   "access": [
+    "大分自動車道・日田 31km以上",
+    "宇佐別府道路・宇佐 5km以内",
+    "東九州自動車道・中津 5km以内"
+   ],
+   "open": "1974年10月1日",
+   "round_style": null,
+   "practice": "打席数：5打席 / 距離：10ヤード / 料金：24球 \\200 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有",
+   "bath": "お風呂有り 温泉ではございません",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02465/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440014"
+   },
+   "checked": "2026-11-29"
+  },
+  "jyoujima": {
+   "name": "城島高原ゴルフクラブ",
+   "city": "別府市",
+   "area": "beppu",
+   "jalan_id": "02463",
+   "rakuten_cid": "440011",
+   "addr": "大分県別府市城島高原123",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,751",
+   "kind": "高原",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "110",
+   "design": "竹中工務店",
+   "rating": null,
+   "access": [
+    "大分自動車道・湯布院 15km以内",
+    "東九州自動車道・別府 10km以内"
+   ],
+   "open": "1975年7月1日",
+   "round_style": "セルフプレー",
+   "practice": "打席数：10打席 / 距離：50ヤード / 料金：30球 \\300 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "天然の城島温泉。肌にやさしい無色透明な単純温泉です。",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02463/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440011"
+   },
+   "checked": "2026-11-29"
+  },
+  "ougiyama": {
+   "name": "別府扇山ゴルフ倶楽部",
+   "city": "別府市",
+   "area": "beppu",
+   "jalan_id": "02464",
+   "rakuten_cid": "440019",
+   "addr": "大分県別府市大字鶴見4550-1",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,611",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "82",
+   "design": "上田治",
+   "rating": {
+    "tee": "バック",
+    "rate": "71.0",
+    "yard": "6,611"
+   },
+   "access": [
+    "大分自動車道・別府 5km以内"
+   ],
+   "open": "1964年7月1日",
+   "round_style": "セルフプレー",
+   "practice": "なし",
+   "bath": "あり / 温泉あり / 露天風呂あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02464/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440019"
+   },
+   "checked": "2026-11-29"
+  },
+  "yufukogen": {
+   "name": "湯布高原ゴルフクラブ",
+   "city": "由布市",
+   "area": "beppu",
+   "jalan_id": "02474",
+   "rakuten_cid": "440024",
+   "addr": "大分県由布市湯布院町川北899番地1",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,750",
+   "kind": "高原",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "48",
+   "design": "宮澤長平, 黒澤長夫",
+   "rating": {
+    "tee": "チャンピオン",
+    "rate": "72.9",
+    "yard": "6,750"
+   },
+   "access": [
+    "大分自動車道・湯布院 5km以内"
+   ],
+   "open": "1973年9月15日",
+   "round_style": null,
+   "practice": "打席数：5打席 / 距離：25ヤード / 料金：24球 \\440 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / ドライバー使用可",
+   "bath": "あり / 温泉あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02474/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440024"
+   },
+   "checked": "2026-11-29"
+  },
+  "beppunomori": {
+   "name": "別府の森ゴルフ倶楽部",
+   "city": "別府市",
+   "area": "beppu",
+   "jalan_id": "02462",
+   "rakuten_cid": "440021",
+   "addr": "大分県別府市大字枝郷",
+   "holes": "27",
+   "par": "108",
+   "yard": "9,663",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "149",
+   "design": "小林 光昭",
+   "rating": {
+    "tee": "ブルー2",
+    "rate": "72.6",
+    "yard": "6,637"
+   },
+   "access": [
+    "大分自動車道・別府 10km以内",
+    "大分自動車道・湯布院 20km以内"
+   ],
+   "open": "1974年11月5日",
+   "round_style": "セルフプレー",
+   "practice": "なし",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02462/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440021"
+   },
+   "checked": "2026-11-29"
+  },
+  "beppu": {
+   "name": "別府ゴルフ倶楽部",
+   "city": "杵築市",
+   "area": "beppu",
+   "jalan_id": "02470",
+   "rakuten_cid": "440020",
+   "addr": "大分県杵築市山香町久木野尾1753-4",
+   "holes": "36",
+   "par": "144",
+   "yard": "13,699",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "364",
+   "design": "島崎悦吉",
+   "rating": {
+    "tee": "ブルー",
+    "rate": "72.8",
+    "yard": "6,815"
+   },
+   "access": [
+    "大分自動車道・速見 5km以内"
+   ],
+   "open": "1930年8月1日",
+   "round_style": "セルフプレー(キャディーの在籍はありません)",
+   "practice": "パター練習場、ピッチング練習場",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02470/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440020"
+   },
+   "checked": "2026-11-29"
+  },
+  "sunnyhill": {
+   "name": "大分サニーヒルゴルフ倶楽部",
+   "city": "由布市",
+   "area": "beppu",
+   "jalan_id": "02472",
+   "rakuten_cid": "440005",
+   "addr": "大分県由布市挟間町向原864-1",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,916",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "82",
+   "design": "ロバート・村島",
+   "rating": {
+    "tee": "バック",
+    "rate": "73.1",
+    "yard": "6,916"
+   },
+   "access": [
+    "大分自動車道・大分 10km以内"
+   ],
+   "open": "1975年7月23日",
+   "round_style": null,
+   "practice": "20Y 7打席",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02472/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440005"
+   },
+   "checked": "2026-11-29"
+  },
+  "kuju": {
+   "name": "久住高原ゴルフ倶楽部",
+   "city": "竹田市",
+   "area": "kuju",
+   "jalan_id": "02476",
+   "rakuten_cid": "440013",
+   "addr": "大分県竹田市久住町大字白丹3866番地",
+   "holes": "18",
+   "par": "72",
+   "yard": "7,175",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "フラット",
+   "area_m2": "163",
+   "design": "オオバ",
+   "rating": {
+    "tee": "Fバック",
+    "rate": "73.4",
+    "yard": "7,225"
+   },
+   "access": [
+    "大分自動車道・九重 31km以上"
+   ],
+   "open": "1997年7月12日",
+   "round_style": null,
+   "practice": "打席数：11打席 / 距離：250ヤード / 料金：45球 \\500 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり / 温泉あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02476/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/440013"
+   },
+   "checked": "2026-11-29"
+  }
+ }
+}

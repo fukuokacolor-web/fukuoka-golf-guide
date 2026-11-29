@@ -9,6 +9,7 @@
 - 各項目に出典 (楽天GORA/じゃらん)。公式での確認はしていない (verified は空)。お風呂の行: 温泉は両サイトに温泉ありの6コースだけ「温泉」。別府GC の開場は「1930年（鶴見コース）」(じゃらん 1930/8/1・楽天紹介文「鶴見コース：1930年に開場」)。楽天紹介文の「九州で2番目に古い」は未確認なので載せない
 - アクセスは近いICがあれば「31km以上」の遠いICを出さない。ヒーローは福岡のコースの写真で「○○の写真ではありません」と明記。SNS の評判・埋め込みはまだ (VOICES/EMBEDS 空)
 - oita-from-fukuoka のカードに「コース詳細 →」。sitemap 179 URL (priority 0.7)
+- GSC 登録リクエスト (11/29): amagase・laurel-hita・nakatsu の3件 (どれも「未登録」だった)。jyoujima で**1日の割り当て超過** → 残り7件 (jyoujima・ougiyama・yufukogen・beppunomori・beppu・sunnyhill・kuju) は翌日以降にリクエスト
 - **判定**: 12/27 は oita-from-fukuoka と course-oita-* の click_affiliate を別々に数える (基準は上の大分ページの数字を流用)
 
 ### ✅ 2026-11-29 福岡から行く大分のゴルフ場 (`oita-from-fukuoka.html`・JA)

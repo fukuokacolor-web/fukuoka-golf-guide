@@ -18,7 +18,7 @@ F = "course-shimaseaside.html"
 WHO = '<a href="https://www.threads.com/@tommy.ebifly.golf" target="_blank" rel="noopener" style="color:inherit;">@tommy.ebifly.golf</a>'
 
 OLD_HERO = '<img class="hero-photo" src="images/itoshima-sea.webp" alt="イメージ写真（志摩シーサイドカンツリークラブの写真ではありません）" fetchpriority="high">'
-NEW_HERO = ('<img class="hero-photo" src="images/shimaseaside-palm-tee.jpg" alt="志摩シーサイドカンツリークラブ。ヤシの木の並ぶフェアウェイの先に海" fetchpriority="high">'
+NEW_HERO = ('<img class="hero-photo" src="images/shimaseaside-palm-tee.jpg" style="object-position:center 88%;" alt="志摩シーサイドカンツリークラブ。ヤシの木の並ぶフェアウェイの先に海" fetchpriority="high">'
             f'<!-- {MARKER} --><div style="position:absolute;right:12px;bottom:10px;z-index:3;font-size:11px;color:rgba(255,255,255,0.85);text-shadow:0 1px 3px rgba(0,0,0,0.6);">写真：{WHO}（2026年11月）</div>')
 
 

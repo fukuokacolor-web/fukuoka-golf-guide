@@ -4,6 +4,10 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 西戸崎シーサイドに利用者提供の写真1枚
+- Threads の @kumizo118 さん (2026-11-12 投稿) が「どうぞどうぞ」と掲載OK。スコア表示のある1枚目は使わない (オーナー指示)。`scripts/add_saitozaki_photo_2026_11.py` (MARKER `saitozaki-photos-v1`)。JA ヒーロー (`images/saitozaki-pine-tee.jpg`・クレジット付き) と「写真で見る西戸崎シーサイド」。外すときはヒーローを `images/saitozaki-bridge.webp` に戻す
+- 写真を差し替えるときは PC 幅 (横長) で空ばかりにならないか必ず見る (`object-position` を下寄せ)
+
 ### ✅ 2026-11-29 志摩シーサイドに利用者提供の写真2枚 (`42d4d22`)
 - Threads の @tommy.ebifly.golf さん (2026-11-03 投稿) にオーナーが依頼し、掲載OKの返信をもらった。条件は「志摩シーサイド側が問題なければ」。**コースや本人から申し出があれば即外す** (`scripts/add_shima_photos_2026_11.py` の MARKER `shima-photos-v1` 部分を削除し、ヒーローを `images/itoshima-sea.webp` に戻す)
 - JA ヒーローの別地点イメージ写真 → `images/shimaseaside-palm-tee.jpg` (撮影者クレジット付き)。「魅力」の後に「写真で見る志摩シーサイド」(2枚)。スコア画面は載せていない。EN/KO のヒーローは据え置き

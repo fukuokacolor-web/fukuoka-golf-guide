@@ -4,6 +4,13 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 熊本 (北部8コース) のまとめと個別ページ (オーナー指示「熊本のページも作っていこう」)
+- `kumamoto-from-fukuoka.html` (`build_kumamoto_page_2026.py`) + `course-kumamoto-{kodaisan,greenland,forest-nankan,tsukasa-kikusui,tsukasa-royal,tamana,kao,kahoku}.html` (`build_kumamoto_course_data_2026.py` → `kumamoto_courses.json` → `build_kumamoto_course_pages_2026.py`)。大分のスクリプトを元にした。JA のみ・sitemap 189 URL
+- 選定: 楽天 c_id 430001〜430042 (`scripts/.cache/kumamoto/g*.html`・`build_kumamoto_guide_2026.py`) とじゃらん gc02410〜02452 (`info*.html`) を照合し、九州道 南関・菊水・植木IC の北部。荒尾・南関: 小岱山 (02412/430015)・グリーンランド36H (02411/430037)・フォレスト南関 (02427/430034) / 玉名・和水: 司菊水 (02426/430012・楽天はリクエストのみ)・司ロイヤル (02414/430016)・玉名CC (02415/430030) / 山鹿: KAO (じゃらん掲載なし/430010)・鹿北 (02428/430011)。**見送り**: 植木CC 20H (楽天に直近の空きなし・じゃらん掲載なし)。温泉 (両サイト一致): グリーンランド・鹿北
+- 玉名CC のじゃらん「ラウンドスタイル: キャディ付き」は予約プラン (セルフ) と食い違うので非表示。KAO はじゃらんが無いのでページの文言を「楽天GORA」だけに (builder の `sites`)
+- リンク: index のエリアチップ (大分の後)・area-chikugo の関連・oita-from-fukuoka の関連 (builder に直接)。サイト内検索の候補にも追加 (112件)
+- SNS の評判・埋め込み・GSC 登録リクエストはまだ。**判定 (12/27・大分と同じ基準)**: kumamoto-from-fukuoka と course-kumamoto-* の click_affiliate を別々に数える。月次の料金更新に `jalan_floor.py 02411 02412 02427 02426 02414 02415 02428`・`gora_floor.py 430015 430037 430034 430012 430016 430030 430010 430011` を追加
+
 ### ⏳ 2026-11-29 サイト内検索 (試験導入・全ページ展開はオーナー承認待ち)
 - `site-search.js` (`scripts/build_site_search_2026.py` で生成・約20KB): 名前で探して飛ぶ検索。外部サービスなし。候補 = course-*.html 72件 (h1・JSON-LD の addressLocality・読みがな KANA・略称 ALIAS) + 特集/エリア31件。カタカナ→ひらがな・NFKC で正規化。最初のヒーロー (日本語ブロック優先) の直後に検索欄を差し込む。GA4: `search` (search_term・0件は result=none) と `select_content` (content_type=site_search, item_id=飛び先)
 - 試験: index.html・course-fukuokakokusai.html (`20b46ac`)。全ページ: `scripts/add_site_search_2026.py --apply` (dry-run 177件・en/ko/book-wakamiya-ko/seo-meta は対象外)。**コースを追加したら build_site_search_2026.py を再実行** (KANA に読みを足す)

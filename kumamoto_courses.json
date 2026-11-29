@@ -1,0 +1,291 @@
+{
+ "_meta": {
+  "created": "2026-11-29",
+  "note": "熊本の個別コースページ用。じゃらん・楽天GORAのコース情報から作成。course_data.json とは別管理。"
+ },
+ "courses": {
+  "kodaisan": {
+   "name": "九州ゴルフ倶楽部 小岱山コース",
+   "city": "荒尾市",
+   "area": "arao",
+   "jalan_id": "02412",
+   "rakuten_cid": "430015",
+   "addr": "熊本県荒尾市金山字丸山2001",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,721",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "120",
+   "design": "加藤俊輔",
+   "rating": {
+    "tee": "バック",
+    "rate": "72.9",
+    "yard": "6,645"
+   },
+   "access": [
+    "九州自動車道・南関 20km以内"
+   ],
+   "open": "1992年5月12日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：10打席 / 距離：300ヤード / 料金：24球 \\378 / 芝から直接打てる：不可 / アプローチ練習場有 / ドライバー使用可",
+   "bath": "あり / サウナあり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02412/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430015"
+   },
+   "checked": "2026-11-29"
+  },
+  "greenland": {
+   "name": "グリーンランドリゾートゴルフコース",
+   "city": "荒尾市",
+   "area": "arao",
+   "jalan_id": "02411",
+   "rakuten_cid": "430037",
+   "addr": "熊本県荒尾市下井手1308番地グリーンランドリゾートゴルフコース",
+   "holes": "36",
+   "par": "144",
+   "yard": "12,401",
+   "kind": "その他",
+   "greens": "2グリーン",
+   "green": "高麗,ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "150",
+   "design": "三井グリーンランド, 松尾建設",
+   "rating": {
+    "tee": "バック",
+    "rate": "71.0",
+    "yard": "6,515"
+   },
+   "access": [
+    "九州自動車道・南関 15km以内"
+   ],
+   "open": "1966年9月1日",
+   "round_style": null,
+   "practice": "打席数：7打席 / 距離：15ヤード / 使用球：レンジボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり / 温泉あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02411/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430037"
+   },
+   "checked": "2026-11-29"
+  },
+  "forest-nankan": {
+   "name": "フォレスト南関ゴルフクラブ（旧 中九州カントリークラブ）",
+   "city": "玉名郡南関町",
+   "area": "arao",
+   "jalan_id": "02427",
+   "rakuten_cid": "430034",
+   "addr": "熊本県玉名郡南関町下坂下4737",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,542",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "高麗",
+   "slope": "適度なアップダウン",
+   "area_m2": "149",
+   "design": "汐待久記",
+   "rating": null,
+   "access": [
+    "九州自動車道・南関 15km以内",
+    "九州自動車道・菊水 15km以内"
+   ],
+   "open": "1970年11月3日",
+   "round_style": "セルフプレー",
+   "practice": "あり",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02427/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430034"
+   },
+   "checked": "2026-11-29"
+  },
+  "tsukasa-kikusui": {
+   "name": "司菊水ゴルフクラブ",
+   "city": "玉名郡和水町",
+   "area": "tamana",
+   "jalan_id": "02426",
+   "rakuten_cid": "430012",
+   "addr": "熊本県玉名郡和水町米渡尾1380",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,578",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント,高麗",
+   "slope": "フラット",
+   "area_m2": "80",
+   "design": "佐藤 健",
+   "rating": {
+    "tee": "バック",
+    "rate": "71.9",
+    "yard": "6,643"
+   },
+   "access": [
+    "九州自動車道・菊水 5km以内"
+   ],
+   "open": "1974年10月21日",
+   "round_style": null,
+   "practice": "打席数：10打席 / 距離：70ヤード / 料金：24球 \\260 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02426/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430012"
+   },
+   "checked": "2026-11-29"
+  },
+  "tsukasa-royal": {
+   "name": "司ロイヤルゴルフクラブ",
+   "city": "玉名市",
+   "area": "tamana",
+   "jalan_id": "02414",
+   "rakuten_cid": "430016",
+   "addr": "熊本県玉名市箱谷1500",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,834",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "132",
+   "design": "ロバート・トレント・ジョーンズＪｒ．",
+   "rating": {
+    "tee": "ゴールド",
+    "rate": "74.0",
+    "yard": "6,856"
+   },
+   "access": [
+    "九州自動車道・菊水 10km以内"
+   ],
+   "open": "2004年5月1日",
+   "round_style": null,
+   "practice": "あり",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02414/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430016"
+   },
+   "checked": "2026-11-29"
+  },
+  "tamana": {
+   "name": "玉名カントリークラブ",
+   "city": "玉名市",
+   "area": "tamana",
+   "jalan_id": "02415",
+   "rakuten_cid": "430030",
+   "addr": "熊本県玉名市石貫3987",
+   "holes": "18",
+   "par": "72",
+   "yard": "7,096",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント",
+   "slope": "フラット",
+   "area_m2": "100",
+   "design": "福高観光開発, 照山岩男",
+   "rating": {
+    "tee": "バック",
+    "rate": "74.9",
+    "yard": "7,091"
+   },
+   "access": [
+    "九州自動車道・菊水 10km以内"
+   ],
+   "open": "1976年10月3日",
+   "round_style": null,
+   "practice": "打席数：16打席 / 距離：270ヤード / 料金：30球 \\408 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02415/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430030"
+   },
+   "checked": "2026-11-29"
+  },
+  "kao": {
+   "name": "KAOゴルフ倶楽部",
+   "city": "山鹿市",
+   "area": "yamaga",
+   "jalan_id": null,
+   "rakuten_cid": "430010",
+   "addr": "熊本県山鹿市鹿央町仁王堂837",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,790",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "107",
+   "design": "不動建設株式会社",
+   "rating": null,
+   "access": [
+    "九州自動車道・植木 10km以内",
+    "九州自動車道・菊水 10km以内"
+   ],
+   "open": null,
+   "round_style": null,
+   "practice": null,
+   "bath": null,
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": null,
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430010"
+   },
+   "checked": "2026-11-29"
+  },
+  "kahoku": {
+   "name": "鹿北ゴルフ倶楽部",
+   "city": "山鹿市",
+   "area": "yamaga",
+   "jalan_id": "02428",
+   "rakuten_cid": "430011",
+   "addr": "熊本県山鹿市鹿北町岩野1259-2",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,689",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "135",
+   "design": "吉崎満雄",
+   "rating": {
+    "tee": "バック",
+    "rate": "72.7",
+    "yard": "6,701"
+   },
+   "access": [
+    "九州自動車道・八女 30km以内",
+    "九州自動車道・植木 30km以内"
+   ],
+   "open": "1998年9月16日",
+   "round_style": null,
+   "practice": "打席数：12打席 / 距離：260ヤード / 料金：25球 \\300 / 使用球：コースボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり / 温泉あり / 露天風呂あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02428/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430011"
+   },
+   "checked": "2026-11-29"
+  }
+ }
+}

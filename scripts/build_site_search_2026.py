@@ -43,6 +43,10 @@ KANA = {  # slug: 読み (ひらがな)
     "oita-jyoujima": "きじまこうげんごるふくらぶ じょうじま", "oita-kuju": "くじゅうこうげんごるふくらぶ", "oita-laurel-hita": "ろーれるひたかんとりーくらぶ ひた",
     "oita-nakatsu": "なかつかんとりーくらぶ", "oita-ougiyama": "べっぷおうぎやまごるふくらぶ", "oita-sunnyhill": "おおいたさにーひるごるふくらぶ",
     "oita-yufukogen": "ゆふこうげんごるふくらぶ ゆふいん",
+    "kumamoto-kodaisan": "きゅうしゅうごるふくらぶ しょうだいさんこーす", "kumamoto-greenland": "ぐりーんらんどりぞーとごるふこーす",
+    "kumamoto-forest-nankan": "ふぉれすとなんかんごるふくらぶ なかきゅうしゅうかんとりーくらぶ", "kumamoto-tsukasa-kikusui": "つかさきくすいごるふくらぶ",
+    "kumamoto-tsukasa-royal": "つかさろいやるごるふくらぶ", "kumamoto-tamana": "たまなかんとりーくらぶ", "kumamoto-kao": "かおごるふくらぶ",
+    "kumamoto-kahoku": "かほくごるふくらぶ",
 }
 ALIAS = {  # slug: 略称・旧名・よく使われる呼び方
     "aburayama": "油山 ララヒルズ 油山ゴルフクラブ ショートコース", "fukuokacc": "福岡CC 和白", "fukuokakokusai": "福岡国際 国際カントリー",
@@ -52,6 +56,7 @@ ALIAS = {  # slug: 略称・旧名・よく使われる呼び方
     "lakeside": "レイクサイド", "century": "センチュリー", "pheasant": "フェザント", "chisan-onga": "チサン 遠賀", "jruchino": "JR内野 内野",
     "saga-bridgestone": "ブリヂストン ブリジストン", "saga-sagacc": "佐賀CC", "oita-jyoujima": "城島高原 城島", "oita-laurel-hita": "ローレル 日田",
     "oita-kuju": "久住 くじゅう", "oita-sunnyhill": "サニーヒル", "oita-beppu": "別府GC 鶴見",
+    "kumamoto-kodaisan": "小岱山 九州GC 荒尾", "kumamoto-greenland": "グリーンランド 荒尾", "kumamoto-forest-nankan": "南関 中九州", "kumamoto-tsukasa-kikusui": "菊水 和水", "kumamoto-tsukasa-royal": "司 玉名", "kumamoto-kao": "KAO 山鹿 鹿央",
 }
 SUB_FIX = {"century": "福岡県朝倉市"}  # ページに addressLocality が無い → 楽天GORA c_id 400042 の住所 (朝倉市板屋1-1・2026-11-29)
 GUIDES = [  # (ファイル, 表示名, 検索語)
@@ -71,6 +76,7 @@ GUIDES = [  # (ファイル, 表示名, 検索語)
     ("hub-munakata.html", "宗像市のゴルフ場", "宗像 むなかた"), ("hub-chikushino.html", "筑紫野市のゴルフ場", "筑紫野 ちくしの"),
     ("saga-near-fukuoka.html", "福岡から近い佐賀のゴルフ場", "佐賀 鳥栖 さが"), ("saga-meimon.html", "佐賀の名門ゴルフ場", "佐賀 名門 唐津"),
     ("oita-from-fukuoka.html", "福岡から行く大分のゴルフ場", "大分 別府 湯布院 日田 おおいた"),
+    ("kumamoto-from-fukuoka.html", "福岡から行く熊本のゴルフ場", "熊本 荒尾 南関 玉名 山鹿 くまもと"),
     ("golf-dresscode.html", "ゴルフのドレスコード", "ドレスコード 服装"), ("golf-manner.html", "ゴルフのマナー", "マナー"),
     ("golf-wear.html", "初心者のゴルフウェア選び", "ウェア 服"), ("report-index.html", "編集部のラウンドレポート", "体験記 レポート レビュー 口コミ"),
     ("course-quiz.html", "3つの質問でゴルフ場を診断", "診断 おすすめ"),

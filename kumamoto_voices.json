@@ -1,8 +1,174 @@
 {
   "_meta": {
     "created": "2026-11-29",
-    "policy": "oita_voices.json と同じ。まだ調べていない"
+    "source": "Threads の公開投稿 (コース名で検索・「上位」「最近」) と Instagram の位置情報ページの投稿の説明文。編集部が原文を読んで確認 (2026-11-29)",
+    "policy": "oita_voices.json と同じ。編集部の言葉で要約し、同じ趣旨の投稿数を添える。ユーザー名・投稿文の転載はしない。伝聞 (「過去にトーナメント開催」等)・宣伝目的の紹介文・同じ人の取引先ラウンドの記録は数えない。感想を書いた人が3人分未満のコースは載せない (小岱山・司ロイヤル・司菊水は2人分、KAOは1人分、鹿北は0件で見送り)",
+    "embed_note": "2026-11-29 に Instagram の位置情報ページ (小岱山 172793363・グリーンランド 646453903・中九州CC(フォレスト南関) 117469290・司ロイヤル 4306661・司菊水 264717067・玉名CC 10835151・KAO 236048526・鹿北 545473729) を目視で確認し、風景が中心の投稿を選んだ。位置IDは公式アカウントの投稿の位置タグと、Google の site:instagram.com/explore/locations 検索で特定。司ロイヤルは風景だけの投稿が見つからず (人物が写る) 埋め込みなし"
   },
-  "courses": {},
-  "embeds": {}
+  "courses": {
+    "forest-nankan": {
+      "total": 17,
+      "period": "2016年9月〜2026年11月",
+      "src": "Threads 9件・Instagram 8件",
+      "checked": "2026年11月29日",
+      "good": [
+        {
+          "text": "難しいけれど、毎回楽しく回れるという声",
+          "count": 1
+        }
+      ],
+      "care": [
+        {
+          "text": "高麗グリーンが難しいという声",
+          "count": 3
+        },
+        {
+          "text": "ティーショットが見えないブラインドホールが多いという声",
+          "count": 2
+        },
+        {
+          "text": "打ち上げ・打ち下ろしが多いという声",
+          "count": 1
+        },
+        {
+          "text": "フェアウェイが狭く、ドッグレッグが多いという声",
+          "count": 1
+        }
+      ],
+      "fit": "起伏のあるコースで、攻め方を考えるのが好きな人に。初めてなら、ブラインドホールの狙いどころをコース図で確かめておくと安心です。"
+    },
+    "greenland": {
+      "total": 8,
+      "period": "2020年9月〜2026年4月",
+      "src": "Threads 2件・Instagram 6件",
+      "checked": "2026年11月29日",
+      "good": [
+        {
+          "text": "観覧車が見え、遊園地の音が聞こえる非日常感が楽しいという声",
+          "count": 1
+        },
+        {
+          "text": "カートでフェアウェイに乗り入れでき、快適に回れたという声",
+          "count": 1
+        },
+        {
+          "text": "春は桜を見ながら回れたという声",
+          "count": 1
+        }
+      ],
+      "care": [
+        {
+          "text": "意外と難しいという声",
+          "count": 1
+        }
+      ],
+      "fit": "いつもと違う景色の中で、気軽に回りたい人に。隣の遊園地の音が聞こえるのも、このコースならではです。"
+    },
+    "tamana": {
+      "total": 9,
+      "period": "2015年8月〜2024年3月",
+      "src": "Threads 1件・Instagram 8件",
+      "checked": "2026年11月29日",
+      "good": [
+        {
+          "text": "昼食がおいしいという声",
+          "count": 2
+        },
+        {
+          "text": "距離が長く、回りごたえがあって楽しいという声",
+          "count": 1
+        },
+        {
+          "text": "コースがきれいという声",
+          "count": 1
+        },
+        {
+          "text": "キャディのライン読みが頼りになったという声",
+          "count": 1
+        }
+      ],
+      "care": [
+        {
+          "text": "グリーンが難しいという声",
+          "count": 1
+        },
+        {
+          "text": "バンカーで苦戦したという声",
+          "count": 1
+        }
+      ],
+      "fit": "距離のあるコースを楽しみたい人に。グリーンが難しいという声があるので、パットの距離感を合わせてから回ると安心です。"
+    }
+  },
+  "embeds": {
+    "kodaisan": [
+      {
+        "url": "https://www.instagram.com/p/C7linw9RBUS/",
+        "label": "この投稿をInstagramで見る",
+        "note": "クラブハウス（2024年5月の投稿）"
+      }
+    ],
+    "greenland": [
+      {
+        "url": "https://www.instagram.com/p/CW5J0OyPikS/",
+        "label": "この投稿をInstagramで見る",
+        "note": "グリーンとピン（2021年11月の投稿）"
+      }
+    ],
+    "forest-nankan": [
+      {
+        "url": "https://www.instagram.com/p/BKsYsbrAlsA/",
+        "label": "この投稿をInstagramで見る",
+        "note": "クラブハウスとグリーン（2016年9月の投稿）"
+      }
+    ],
+    "tsukasa-kikusui": [
+      {
+        "url": "https://www.instagram.com/p/CUP58OgFts3/",
+        "label": "この投稿をInstagramで見る",
+        "note": "ヤシの木とグリーン（2021年9月の投稿）"
+      },
+      {
+        "url": "https://www.instagram.com/p/B2eFq4KF4tz/",
+        "label": "この投稿をInstagramで見る",
+        "note": "林の中のフェアウェイ（2019年9月の投稿）"
+      }
+    ],
+    "tamana": [
+      {
+        "url": "https://www.instagram.com/p/52_0mUjIzV/",
+        "label": "この投稿をInstagramで見る",
+        "note": "グリーンと夏空（2015年8月の投稿）"
+      },
+      {
+        "url": "https://www.instagram.com/p/CsDo9J-vyaB/",
+        "label": "この投稿をInstagramで見る",
+        "note": "カート道と木立（2023年5月の投稿）"
+      }
+    ],
+    "kao": [
+      {
+        "url": "https://www.instagram.com/p/-7ixh2uRLp/",
+        "label": "この投稿をInstagramで見る",
+        "note": "谷あいに広がるコース（2015年12月の投稿）"
+      },
+      {
+        "url": "https://www.instagram.com/p/BapkUiHn02O/",
+        "label": "この投稿をInstagramで見る",
+        "note": "山に囲まれたグリーン（2017年10月の投稿）"
+      }
+    ],
+    "kahoku": [
+      {
+        "url": "https://www.instagram.com/p/BBMA249h4kf/",
+        "label": "この投稿をInstagramで見る",
+        "note": "山並みとフェアウェイ（2016年1月の投稿）"
+      },
+      {
+        "url": "https://www.instagram.com/p/4vUZcQI2-K/",
+        "label": "この投稿をInstagramで見る",
+        "note": "カート道と山並み（2015年7月の投稿）"
+      }
+    ]
+  }
 }

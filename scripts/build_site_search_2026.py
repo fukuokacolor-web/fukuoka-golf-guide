@@ -58,6 +58,15 @@ ALIAS = {  # slug: 略称・旧名・よく使われる呼び方
     "oita-kuju": "久住 くじゅう", "oita-sunnyhill": "サニーヒル", "oita-beppu": "別府GC 鶴見",
     "kumamoto-kodaisan": "小岱山 九州GC 荒尾", "kumamoto-greenland": "グリーンランド 荒尾", "kumamoto-forest-nankan": "南関 中九州", "kumamoto-tsukasa-kikusui": "菊水 和水", "kumamoto-tsukasa-royal": "司 玉名", "kumamoto-kao": "KAO 山鹿 鹿央",
 }
+# 各ページ下部の「季節のおすすめ・新着」(2026-11-29 追加・オーナー案)。季節が変わったらここを書き換えて再生成する。
+FEATURED = [  # (ファイル, 見出し, 説明, ラベル, 日付)
+    ("book-fukuoka-yearend.html", "年末年始に予約できる福岡のゴルフ場", "12/29〜1/3の空きと料金を、じゃらん・楽天GORAで確認。", "季節のおすすめ", "2026-11-29"),
+    ("kumamoto-from-fukuoka.html", "福岡から行く熊本のゴルフ場", "荒尾・南関・玉名・山鹿の8コース。", "新着", "2026-11-29"),
+    ("hub-compe.html", "福岡のゴルフコンペ（幹事向け）", "やることリストと、コンペプランのある20コース。", "更新", "2026-11-29"),
+    ("shortcourse-fukuoka.html", "福岡のショートコースと9ホールのゴルフ場", "予約なしで回れるコースも。", "新着", "2026-11-29"),
+    ("oita-from-fukuoka.html", "福岡から行く大分のゴルフ場", "日田・中津と、別府・湯布院の温泉ゴルフ。", "新着", "2026-11-29"),
+]
+FEATURED_TRIAL = ["/", "/index.html", "/course-fukuokakokusai.html"]  # 試験表示するパス。全ページに出すときは [] にする
 SUB_FIX = {"century": "福岡県朝倉市"}  # ページに addressLocality が無い → 楽天GORA c_id 400042 の住所 (朝倉市板屋1-1・2026-11-29)
 GUIDES = [  # (ファイル, 表示名, 検索語)
     ("shortcourse-fukuoka.html", "福岡のショートコースと9ホールのゴルフ場", "ショートコース 9ホール ハーフ 大岳 秋月 不知火 しょーとこーす"),
@@ -116,7 +125,7 @@ for f, n, k in GUIDES:
 data = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
 JS = r"""/* site-search v1 — 名前で探して飛ぶサイト内検索 (scripts/build_site_search_2026.py で生成) */
 (function(){
-var D=__DATA__;
+var D=__DATA__;var F=__FEAT__;var FT=__FEATTRIAL__;
 function n(s){s=(s||'').normalize('NFKC').toLowerCase();var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);o+=(c>=0x30a1&&c<=0x30f6)?String.fromCharCode(c-0x60):s[i];}return o.replace(/[\s・･\-ー＆&（）()「」　]/g,'');}
 var IDX=D.map(function(e){return{e:e,nm:n(e[0]),k:n(e[0]+' '+e[3])};});
 function find(q){q=n(q);if(!q)return[];var r=[];IDX.forEach(function(x,i){var s=-1;if(x.nm.indexOf(q)===0)s=0;else if(x.nm.indexOf(q)>0)s=1;else if(x.k.indexOf(q)>=0)s=2;if(s>=0)r.push([s+(x.e[2]==='特集・まとめ'?0.5:0),i,x.e]);});r.sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});return r.slice(0,8).map(function(a){return a[2];});}
@@ -148,9 +157,19 @@ function mount(){
   document.addEventListener('click',function(ev){if(!w.contains(ev.target))ul.className='ss-list';});
   inp.addEventListener('blur',function(){var q=inp.value.trim();if(q&&q!==last&&!find(q).length){last=q;ga('search',{search_term:q,result:'none'});}});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+function feat(){
+  if(document.querySelector('.wn-wrap'))return;var p=location.pathname.replace(/\.html$/,'')||'/';
+  if(FT.length&&FT.map(function(x){return x.replace(/\.html$/,'')}).indexOf(p)<0)return;
+  var cur=location.pathname.split('/').pop()||'index.html';var items=F.filter(function(f){return f[0]!==cur;}).slice(0,4);if(!items.length)return;
+  var st=document.createElement('style');st.textContent='.wn-wrap{background:#f6f2ea;border-top:1px solid #e4ddcf;padding:28px 16px}.wn-in{max-width:1100px;margin:0 auto}.wn-h{font-size:12px;letter-spacing:.12em;color:#7a7468;margin-bottom:4px}.wn-t{font-weight:700;font-size:18px;color:#1f2a24;margin-bottom:14px}.wn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.wn-card{display:block;background:#fff;border:1px solid #e4ddcf;border-radius:14px;padding:14px 16px;text-decoration:none;color:#1f2a24}.wn-card:hover{border-color:#1a5c38}.wn-card.wn-hot{border:2px solid #c9a24a}.wn-lab{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-bottom:6px;background:#eef5ef;color:#1a5c38}.wn-hot .wn-lab{background:#c9a24a;color:#fff}.wn-ct{font-weight:700;font-size:14.5px;line-height:1.5;margin-bottom:4px}.wn-cd{font-size:12.5px;color:#6b665c;line-height:1.6}';document.head.appendChild(st);
+  var w=document.createElement('section');w.className='wn-wrap';
+  w.innerHTML='<div class="wn-in"><div class="wn-h">— WHAT’S NEW</div><div class="wn-t">季節のおすすめ・新着ページ</div><div class="wn-grid">'+items.map(function(f){return '<a class="wn-card'+(f[3]==='季節のおすすめ'?' wn-hot':'')+'" href="'+f[0]+'" data-u="'+f[0]+'"><span class="wn-lab">'+f[3]+'</span><div class="wn-ct">'+f[1]+'</div><div class="wn-cd">'+f[2]+'</div></a>';}).join('')+'</div></div>';
+  w.addEventListener('click',function(ev){var a=ev.target.closest('a.wn-card');if(a)ga('select_content',{content_type:'whats_new',item_id:a.getAttribute('data-u')});});
+  var ft=document.querySelector('footer');if(ft&&ft.parentNode)ft.parentNode.insertBefore(w,ft);else document.body.appendChild(w);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',mount);document.addEventListener('DOMContentLoaded',feat);}else{mount();feat();}
 })();
-""".replace("__DATA__", data)
+""".replace("__DATA__", data).replace("__FEAT__", json.dumps([list(x) for x in FEATURED], ensure_ascii=False)).replace("__FEATTRIAL__", json.dumps(FEATURED_TRIAL))
 
 for root in ROOTS:
     p = os.path.join(root, OUT)

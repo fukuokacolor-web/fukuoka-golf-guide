@@ -4,6 +4,11 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 福岡国際CCに利用者提供の写真1枚
+- Threads の @k_trgrm さん (2026-11-29 投稿) が「どぞどぞ！！」と掲載OK。2枚目 (キャラクターのヘッドカバーが主役) は使わない。`scripts/add_kokusai_photo_2026_11.py` (MARKER `kokusai-photos-v1`)。JA ヒーロー (`images/fukuokakokusai-autumn.jpg`) と「写真で見る福岡国際CC」(アクセスの前)。外すときはヒーローを `images/fukuoka-overview.webp` に戻す
+- ついでに志摩・西戸崎の写真セクションの見出しラベルのクラス名を修正 (`eyebrow` → サイト共通の `sec-eyebrow`)
+- 提供写真の運用: スコア表示・人物が主役・キャラクターものは載せない。木の種類やホール番号など写真から確かめられないことは書かない
+
 ### ✅ 2026-11-29 西戸崎シーサイドに利用者提供の写真1枚
 - Threads の @kumizo118 さん (2026-11-12 投稿) が「どうぞどうぞ」と掲載OK。スコア表示のある1枚目は使わない (オーナー指示)。`scripts/add_saitozaki_photo_2026_11.py` (MARKER `saitozaki-photos-v1`)。JA ヒーロー (`images/saitozaki-pine-tee.jpg`・クレジット付き) と「写真で見る西戸崎シーサイド」。外すときはヒーローを `images/saitozaki-bridge.webp` に戻す
 - 写真を差し替えるときは PC 幅 (横長) で空ばかりにならないか必ず見る (`object-position` を下寄せ)

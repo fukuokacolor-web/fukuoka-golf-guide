@@ -29,7 +29,7 @@ def fig(src, alt, cap):
 
 
 SECTION = (f'<!-- {MARKER} -->\n  <section class="section">\n  <div class="container">\n'
-           '    <div class="eyebrow">Photos</div>\n    <h2 class="sec-title">写真で見る志摩シーサイド</h2>\n'
+           '    <div class="sec-eyebrow">— Photos</div>\n    <h2 class="sec-title">写真で見る志摩シーサイド</h2>\n'
            '    <p class="sec-desc">2026年11月にプレーした方の写真です。海沿いの起伏と、コースのあちこちに立つヤシの木が印象的です。</p>\n'
            '    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:24px;">'
            + fig("shimaseaside-sea-hole.jpg", "志摩シーサイドカンツリークラブ。ティーグラウンドから見下ろすフェアウェイと海岸", "ティーから見下ろすホール。右手はすぐ海岸")

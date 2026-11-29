@@ -24,7 +24,7 @@ NEW_HERO = (f'<img class="hero-photo" src="images/{IMG}" style="object-position:
             f'<!-- {MARKER} --><div style="position:absolute;right:12px;bottom:10px;z-index:3;font-size:11px;color:rgba(255,255,255,0.85);text-shadow:0 1px 3px rgba(0,0,0,0.6);">写真：{WHO}（2026年11月）</div>')
 
 SECTION = (f'<!-- {MARKER} -->\n  <section class="section">\n  <div class="container">\n'
-           '    <div class="eyebrow">Photos</div>\n    <h2 class="sec-title">写真で見る西戸崎シーサイド</h2>\n'
+           '    <div class="sec-eyebrow">— Photos</div>\n    <h2 class="sec-title">写真で見る西戸崎シーサイド</h2>\n'
            '    <p class="sec-desc">2026年11月にプレーした方の写真です。松林に挟まれたフェアウェイと、ところどころに立つヤシの木が見えます。</p>\n'
            f'    <figure style="margin:24px auto 0;max-width:640px;"><img src="images/{IMG}" alt="{ALT}" loading="lazy" width="1600" height="1600" '
            'style="width:100%;height:auto;border-radius:12px;display:block;">'

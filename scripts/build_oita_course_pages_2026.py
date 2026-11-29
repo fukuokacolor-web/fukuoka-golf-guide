@@ -17,8 +17,9 @@ R0 = ROOTS[0]
 DATA = json.load(open(os.path.join(R0, "oita_courses.json"), encoding="utf-8"))["courses"]
 JF = json.load(open(os.path.join(R0, "scripts", ".cache", "jalan_floor.json"), encoding="utf-8"))
 GF = json.load(open(os.path.join(R0, "scripts", ".cache", "gora_floor.json"), encoding="utf-8"))
-VOICES = {}  # SNS の評判・埋め込みは大分ではまだ調べていない
-EMBEDS = {}  # 公式埋め込み (風景中心・編集部が目視で選定)  # SNS の評判 (編集部要約・3人分以上のコースだけ)
+_OV = json.load(open(os.path.join(R0, "oita_voices.json"), encoding="utf-8"))
+VOICES = _OV["courses"]  # SNS の評判 (編集部要約・3人分以上のコースだけ)
+EMBEDS = _OV.get("embeds", {})  # 公式埋め込み (風景中心・編集部が目視で選定)
 HUB = "oita-from-fukuoka.html"
 AREA = {"hita": ("日田・天瀬", HUB, ("area-chikuho.html", "筑豊・朝倉エリア（福岡県）")),
         "nakatsu": ("中津", HUB, ("area-kitakyushu.html", "北九州エリア（福岡県）")),
@@ -188,14 +189,14 @@ def page(slug, c, idx):
         parts = ['<section class="section section-pale"><div class="sec-eyebrow">— Voices on SNS</div>',
                  f'<h2 class="sec-title">{"SNSでの評判。" if v else "SNSに投稿されたコースの風景。"}</h2>']
         if v:
-            parts += [f'<p class="sec-desc">ThreadsとInstagramの公開投稿のうち、{c["name"]}について書かれた{v["total"]}件（{v["src"]}・{v["period"]}）を編集部が読み、'
+            parts += [f'<p class="sec-desc">SNSの公開投稿のうち、{c["name"]}について書かれた{v["total"]}件（{v["src"]}・{v["period"]}）を編集部が読み、'
                       '同じ趣旨の感想をまとめました。数字は同じ趣旨の投稿の数です。投稿の文章やユーザー名は載せていません。</p>',
                       '<div class="sc-voices">',
                       f'<div class="sc-vbox"><div class="sc-vh">よかったという声</div><ul>{li(v["good"])}</ul></div>',
                       f'<div class="sc-vbox"><div class="sc-vh">気をつけたいという声</div><ul>{li(v["care"])}</ul></div>',
                       '</div>',
                       f'<p class="sc-vfit"><strong>編集部のまとめ：</strong>{v["fit"]}</p>',
-                      '<p class="sec-desc" style="font-size:12px;">個人の感想で、回った日の天候やコースの状態によって変わります。2026年11月28日に確認した投稿です。</p>']
+                      f'<p class="sec-desc" style="font-size:12px;">個人の感想で、回った日の天候やコースの状態によって変わります。{v["checked"]}に確認した投稿です。</p>']
         else:
             parts += [f'<p class="sec-desc">{c["name"]}で撮られた、SNSの公開投稿から風景の写真を選びました。</p>']
         if emb:

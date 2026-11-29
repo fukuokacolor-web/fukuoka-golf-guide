@@ -7,7 +7,8 @@
 ### ✅ 2026-11-29 大分の個別コースページ 10件 (オーナー指示で 12/27 判定を待たずに作成)
 - `course-oita-{amagase,laurel-hita,nakatsu,jyoujima,ougiyama,yufukogen,beppunomori,beppu,sunnyhill,kuju}.html` (JA)。データ `oita_courses.json` ← `scripts/build_oita_course_data_2026.py` (`scripts/.cache/oita/` の楽天 g{c_id}.html + じゃらん info{gc}.html)。生成 `scripts/build_oita_course_pages_2026.py` (佐賀の builder を元に・料金は jalan_floor/gora_floor のキャッシュ)
 - 各項目に出典 (楽天GORA/じゃらん)。公式での確認はしていない (verified は空)。お風呂の行: 温泉は両サイトに温泉ありの6コースだけ「温泉」。別府GC の開場は「1930年（鶴見コース）」(じゃらん 1930/8/1・楽天紹介文「鶴見コース：1930年に開場」)。楽天紹介文の「九州で2番目に古い」は未確認なので載せない
-- アクセスは近いICがあれば「31km以上」の遠いICを出さない。ヒーローは福岡のコースの写真で「○○の写真ではありません」と明記。SNS の評判・埋め込みはまだ (VOICES/EMBEDS 空)
+- アクセスは近いICがあれば「31km以上」の遠いICを出さない。ヒーローは福岡のコースの写真で「○○の写真ではありません」と明記
+- **SNSの評判欄 (11/29)**: `oita_voices.json` (builder が読む・形式は saga_voices.json と同じ + `checked` 日付)。Threads のコース名検索 (上位・最近) を原文で読んで要約。掲載は**久住高原 (7件)・ローレル日田 (24件)・城島高原 (5件)** のみ。見送り: 天瀬・別府扇山 (0件)・中津・別府の森・別府GC (感想2人分)・湯布高原・サニーヒル (1人分)。宣伝目的のアカウント (楽天リンクつきのコース紹介) は数えない。別府GC の「高麗は苦手」投稿は楽天GORA がベントと記載しているので数えない。城島の「名物ホールが橋の改修で短くなる」は伝聞なので載せない。生データ `scripts/.cache/oita/threads_raw.json`。**埋め込み (Instagram 位置情報ページ) と Instagram 説明文はまだ見ていない** → 見送りコースは Instagram で3人分に届く可能性あり
 - oita-from-fukuoka のカードに「コース詳細 →」。sitemap 179 URL (priority 0.7)
 - GSC 登録リクエスト (11/29): amagase・laurel-hita・nakatsu の3件 (どれも「未登録」だった)。jyoujima で**1日の割り当て超過** → 残り7件 (jyoujima・ougiyama・yufukogen・beppunomori・beppu・sunnyhill・kuju) は翌日以降にリクエスト
 - **判定**: 12/27 は oita-from-fukuoka と course-oita-* の click_affiliate を別々に数える (基準は上の大分ページの数字を流用)

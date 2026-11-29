@@ -4,6 +4,10 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 志摩シーサイドに利用者提供の写真2枚 (`42d4d22`)
+- Threads の @tommy.ebifly.golf さん (2026-11-03 投稿) にオーナーが依頼し、掲載OKの返信をもらった。条件は「志摩シーサイド側が問題なければ」。**コースや本人から申し出があれば即外す** (`scripts/add_shima_photos_2026_11.py` の MARKER `shima-photos-v1` 部分を削除し、ヒーローを `images/itoshima-sea.webp` に戻す)
+- JA ヒーローの別地点イメージ写真 → `images/shimaseaside-palm-tee.jpg` (撮影者クレジット付き)。「魅力」の後に「写真で見る志摩シーサイド」(2枚)。スコア画面は載せていない。EN/KO のヒーローは据え置き
+
 ### ✅ 2026-11-29 「季節のおすすめ・新着」欄 (全ページ・オーナー承認)
 - `site-search.js` に同梱 (`build_site_search_2026.py` の `FEATURED`・`FEATURED_TRIAL`)。フッター直前に4枚 (1枚目「季節のおすすめ」=年末年始ページを金枠で強調、残りは新着・更新)。今見ているページは出さない。GA4 `select_content` (content_type=whats_new)
 - 全ページ表示 (`FEATURED_TRIAL = []`)。試験表示に戻すときはパスを入れる。今見ているページは .html の有無を問わず除外。**季節が変わったら FEATURED を書き換える** (1月=年末年始を外す)

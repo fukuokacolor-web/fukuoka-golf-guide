@@ -67,7 +67,7 @@ GUIDES = [  # (ファイル, 表示名, 検索語)
     ("hub-traveler.html", "旅行者向けの福岡のゴルフ場", "旅行 観光 絶景"), ("book-fukuoka-onsen.html", "温泉・宿泊つきの福岡のゴルフ", "温泉 宿泊 1泊2日 おんせん"),
     ("book-fukuoka-solo.html", "ひとりで予約できる福岡のゴルフ場", "一人 1人 ひとり ソロ"), ("book-fukuoka-tomorrow.html", "当日・明日でも予約できる福岡のゴルフ場", "当日 明日 今日"),
     ("book-fukuoka-afternoon.html", "福岡の午後スルー", "午後 午後スルー 半日"), ("book-fukuoka-27holes.html", "27ホール回れる福岡のゴルフ場", "27ホール 1.5ラウンド"),
-    ("book-fukuoka-yearend.html", "年末年始に回れる福岡のゴルフ場", "年末 年始 正月"), ("hub-compe.html", "コンペプランのある福岡のゴルフ場", "コンペ 幹事"),
+    ("book-fukuoka-yearend.html", "年末年始に回れる福岡のゴルフ場", "年末 年始 正月"), ("hub-compe.html", "福岡のゴルフコンペ（幹事のやることリスト・コンペプラン）", "コンペ 幹事 こんぺ コンペルーム"),
     ("gourmet-fukuoka-golf.html", "福岡のゴルフ場ランチ", "ランチ 食事 昼食 グルメ"), ("airport-access-top5.html", "福岡空港から近いゴルフ場", "空港 近い"),
     ("book-fukuoka-access.html", "駅・空港から行きやすい福岡のゴルフ場", "アクセス 駅 電車"),
     ("area-fukuokacity.html", "福岡市エリアのゴルフ場", "福岡市 博多 天神 早良 東区"), ("area-itoshima.html", "糸島エリアのゴルフ場", "糸島 いとしま 二丈 志摩"),

@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-29 コンペページを作り直し (`hub-compe.html`・URL据え置き・オーナー依頼)
+- `scripts/compe_scan_2026.py` (福岡50コース: じゃらん直近14日の「コンペ」プラン・じゃらん/楽天のコンペルーム → `scripts/.cache/compe_scan.json`) → `scripts/build_compe_page_2026.py`
+- 中身: 幹事のやることリスト (2〜3か月前〜後日・印刷用CSS) / 費用を抑える (楽天GORA コンペクーポン 2組6名1,300円・5組18名5,000円 先着・予約1/31まで・プレー4/30まで、早期予約 3組9名2か月先 人数×最大300pt、コンペデスク10組37名 8,000円・11/29 公式確認) / コンペプランのある20コースの表 (組数条件・平日/土日最安・プラン名の特典・コンペルーム) / コンペルームのみ18コース / FAQ (FAQPage)
+- 旧ページの誤り削除: フェザント=糸島・セントラル=筑豊 (正: 田川郡・筑紫野市)、「じゃらんは幹事に人数分ポイント」(じゃらん公式のコンペ特集に記載なし)。オープンコンペ・CUP は一般参加なので除外。「大抽選会ボール付」はじゃらんのキャンペーン表示なので特典に数えない。公式のみ10コースは対象外
+- **月次で再スキャン** (プランは月替わり): `compe_scan_2026.py` → `build_compe_page_2026.py --apply`。楽天のクーポン期間 (1/31) が切れたら費用欄を更新
+
 ### ✅ 2026-11-29 ロゴ・ファビコン (オーナー作成・`e708742`)
 - **オーナーが送った画像だけを使う** (Claude 作の簡易版は不採用・オーナー指示)。元画像 (Web ロゴとファビコンを並べた JPG) から円形に切り出し
 - `favicon.svg` = オーナーのファビコンを128pxで埋め込んだ SVG (全ページが既に `<link rel="icon" href="favicon.svg">` を持つので差し替えだけ)・`favicon.ico` (16/32/48)・`apple-touch-icon.png` (180・白背景)・`icon-192.png`・`icon-512.png`・`images/logo.png` (Web ロゴ 512px)。index/en/ko にアイコン指定を追加 (`add_brand_icons_2026.py`)、index に Organization の logo

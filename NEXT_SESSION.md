@@ -4,9 +4,9 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
-### ⏳ 2026-11-29 「季節のおすすめ・新着」欄 (試験中・全ページ展開はオーナー承認待ち)
+### ✅ 2026-11-29 「季節のおすすめ・新着」欄 (全ページ・オーナー承認)
 - `site-search.js` に同梱 (`build_site_search_2026.py` の `FEATURED`・`FEATURED_TRIAL`)。フッター直前に4枚 (1枚目「季節のおすすめ」=年末年始ページを金枠で強調、残りは新着・更新)。今見ているページは出さない。GA4 `select_content` (content_type=whats_new)
-- 試験: index と course-fukuokakokusai のみ (`FEATURED_TRIAL`)。全ページにするときは `FEATURED_TRIAL = []` にして再生成するだけ (HTML は触らない)。**季節が変わったら FEATURED を書き換える** (1月=年末年始を外す)
+- 全ページ表示 (`FEATURED_TRIAL = []`)。試験表示に戻すときはパスを入れる。今見ているページは .html の有無を問わず除外。**季節が変わったら FEATURED を書き換える** (1月=年末年始を外す)
 - **12/1 にやること (オーナー了承)**: 月次の料金チェックのデータで「福岡ゴルフ場 料金定点観測 (2026年12月)」記事を作り、Threads 用に2〜3投稿を用意 (前月比が出せるかを先に確認・無ければ今月を基準とし「値上がり/値下がり」は書かない)。公開したら FEATURED に追加
 
 ### ✅ 2026-11-29 専門家会議 (収益力・成長・活用) → 名門・接待ハブの出口

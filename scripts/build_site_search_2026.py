@@ -66,7 +66,7 @@ FEATURED = [  # (ファイル, 見出し, 説明, ラベル, 日付)
     ("shortcourse-fukuoka.html", "福岡のショートコースと9ホールのゴルフ場", "予約なしで回れるコースも。", "新着", "2026-11-29"),
     ("oita-from-fukuoka.html", "福岡から行く大分のゴルフ場", "日田・中津と、別府・湯布院の温泉ゴルフ。", "新着", "2026-11-29"),
 ]
-FEATURED_TRIAL = ["/", "/index.html", "/course-fukuokakokusai.html"]  # 試験表示するパス。全ページに出すときは [] にする
+FEATURED_TRIAL = []  # 試験表示するパス。全ページに出すときは [] にする
 SUB_FIX = {"century": "福岡県朝倉市"}  # ページに addressLocality が無い → 楽天GORA c_id 400042 の住所 (朝倉市板屋1-1・2026-11-29)
 GUIDES = [  # (ファイル, 表示名, 検索語)
     ("shortcourse-fukuoka.html", "福岡のショートコースと9ホールのゴルフ場", "ショートコース 9ホール ハーフ 大岳 秋月 不知火 しょーとこーす"),
@@ -160,7 +160,7 @@ function mount(){
 function feat(){
   if(document.querySelector('.wn-wrap'))return;var p=location.pathname.replace(/\.html$/,'')||'/';
   if(FT.length&&FT.map(function(x){return x.replace(/\.html$/,'')}).indexOf(p)<0)return;
-  var cur=location.pathname.split('/').pop()||'index.html';var items=F.filter(function(f){return f[0]!==cur;}).slice(0,4);if(!items.length)return;
+  var cur=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');var items=F.filter(function(f){return f[0].replace(/\.html$/,'')!==cur;}).slice(0,4);if(!items.length)return;
   var st=document.createElement('style');st.textContent='.wn-wrap{background:#f6f2ea;border-top:1px solid #e4ddcf;padding:28px 16px}.wn-in{max-width:1100px;margin:0 auto}.wn-h{font-size:12px;letter-spacing:.12em;color:#7a7468;margin-bottom:4px}.wn-t{font-weight:700;font-size:18px;color:#1f2a24;margin-bottom:14px}.wn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.wn-card{display:block;background:#fff;border:1px solid #e4ddcf;border-radius:14px;padding:14px 16px;text-decoration:none;color:#1f2a24}.wn-card:hover{border-color:#1a5c38}.wn-card.wn-hot{border:2px solid #c9a24a}.wn-lab{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-bottom:6px;background:#eef5ef;color:#1a5c38}.wn-hot .wn-lab{background:#c9a24a;color:#fff}.wn-ct{font-weight:700;font-size:14.5px;line-height:1.5;margin-bottom:4px}.wn-cd{font-size:12.5px;color:#6b665c;line-height:1.6}';document.head.appendChild(st);
   var w=document.createElement('section');w.className='wn-wrap';
   w.innerHTML='<div class="wn-in"><div class="wn-h">— WHAT’S NEW</div><div class="wn-t">季節のおすすめ・新着ページ</div><div class="wn-grid">'+items.map(function(f){return '<a class="wn-card'+(f[3]==='季節のおすすめ'?' wn-hot':'')+'" href="'+f[0]+'" data-u="'+f[0]+'"><span class="wn-lab">'+f[3]+'</span><div class="wn-ct">'+f[1]+'</div><div class="wn-cd">'+f[2]+'</div></a>';}).join('')+'</div></div>';

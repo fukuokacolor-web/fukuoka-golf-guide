@@ -7,6 +7,8 @@
 ### ✅ 2026-11-29 ロゴ・ファビコン (オーナー作成・`e708742`)
 - **オーナーが送った画像だけを使う** (Claude 作の簡易版は不採用・オーナー指示)。元画像 (Web ロゴとファビコンを並べた JPG) から円形に切り出し
 - `favicon.svg` = オーナーのファビコンを128pxで埋め込んだ SVG (全ページが既に `<link rel="icon" href="favicon.svg">` を持つので差し替えだけ)・`favicon.ico` (16/32/48)・`apple-touch-icon.png` (180・白背景)・`icon-192.png`・`icon-512.png`・`images/logo.png` (Web ロゴ 512px)。index/en/ko にアイコン指定を追加 (`add_brand_icons_2026.py`)、index に Organization の logo
+- **Google 検索結果のアイコン (地球マークだった)**: 原因はトップに icon 指定が無かったこと。`884fd26` で index に `icon-192.png` (48の倍数) の指定と WebSite 構造化データ (name=福岡ゴルフ場ガイド) を追加し、トップのインデックス登録をリクエスト。反映は Google の再クロール次第 (数日〜数週間)
+- **GSC 登録リクエスト (11/29 午後・14件)**: トップ・kumamoto-from-fukuoka・大分7 (jyoujima/ougiyama/yufukogen/beppunomori/beppu/sunnyhill/kuju)・shortcourse-fukuoka・熊本4 (greenland/kodaisan/forest-nankan/tsukasa-kikusui)。tsukasa-royal で割り当て超過 → **残り: course-kumamoto-{tsukasa-royal,tamana,kao,kahoku}・course-fukuokakokusai・course-kokura** を翌日以降。手順: 検索窓 (460,20) に URL → Enter → 10秒 → (1040,232) の「インデックス登録をリクエスト」→ 約40秒待つ (途中でページを移ると取り消される)
 - 元データが約500px なので、オーナーから高解像度 (1000px 以上・透明背景) をもらえたら差し替える
 
 ### ✅ 2026-11-29 熊本 (北部8コース) のまとめと個別ページ (オーナー指示「熊本のページも作っていこう」)
@@ -40,7 +42,7 @@
 - **SNSの評判欄 (11/29)**: `oita_voices.json` (builder が読む・形式は saga_voices.json と同じ + `checked` 日付)。Threads のコース名検索 (上位・最近) を原文で読んで要約。掲載は**久住高原 (7件)・ローレル日田 (24件)・城島高原 (5件)** のみ。見送り: 天瀬・別府扇山 (0件)・中津・別府の森・別府GC (感想2人分)・湯布高原・サニーヒル (1人分)。宣伝目的のアカウント (楽天リンクつきのコース紹介) は数えない。別府GC の「高麗は苦手」投稿は楽天GORA がベントと記載しているので数えない。城島の「名物ホールが橋の改修で短くなる」は伝聞なので載せない。生データ `scripts/.cache/oita/threads_raw.json`。**Instagram 追加 (同日)**: 位置情報ページの説明文も読み、**天瀬 (IG 16件)・中津 (Threads 2+IG 10件)** を追加 → 評判欄は5コース。久住・ローレルの件数も更新。伝聞 (「ステーキが有名らしい」) と公式アカウントの投稿は数えない。生データ `scripts/.cache/oita/ig_raw.json`。位置ID: 久住 260523305・天瀬 90855788・ローレル 922769873・中津 110452929635431・別府の森 5425297 (Instagram の検索窓は場所を出さないので、コース公式アカウントの投稿の位置タグから辿る)
 - **風景の埋め込み**: 久住2・天瀬2・ローレル2・中津1・城島2 (城島は位置情報ページが見つからず、公式 kijimakogengolfclub の風景投稿・ラベルに「コース公式アカウントの投稿」と明記)。埋め込みなし: 別府の森 (人物とスコア表示ばかり・公式は告知画像)・別府扇山 (公式は表彰・告知)・湯布高原・別府GC・サニーヒル (位置情報ページ未発見)
 - oita-from-fukuoka のカードに「コース詳細 →」。sitemap 179 URL (priority 0.7)
-- GSC 登録リクエスト (11/29): amagase・laurel-hita・nakatsu の3件 (どれも「未登録」だった)。jyoujima で**1日の割り当て超過** → 残り7件 (jyoujima・ougiyama・yufukogen・beppunomori・beppu・sunnyhill・kuju) は翌日以降にリクエスト
+- GSC 登録リクエスト: amagase・laurel-hita・nakatsu (11/29 午前)、残り7件も 11/29 午後に送信済み
 - **判定**: 12/27 は oita-from-fukuoka と course-oita-* の click_affiliate を別々に数える (基準は上の大分ページの数字を流用)
 
 ### ✅ 2026-11-29 福岡から行く大分のゴルフ場 (`oita-from-fukuoka.html`・JA)

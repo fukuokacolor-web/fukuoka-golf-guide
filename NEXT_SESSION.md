@@ -11,7 +11,9 @@
 - リンク: index のエリアチップ (大分の後)・area-chikugo の関連・oita-from-fukuoka の関連 (builder に直接)。サイト内検索の候補にも追加 (112件)
 - SNS の評判・埋め込み・GSC 登録リクエストはまだ。**判定 (12/27・大分と同じ基準)**: kumamoto-from-fukuoka と course-kumamoto-* の click_affiliate を別々に数える。月次の料金更新に `jalan_floor.py 02411 02412 02427 02426 02414 02415 02428`・`gora_floor.py 430015 430037 430034 430012 430016 430030 430010 430011` を追加
 
-### ⏳ 2026-11-29 サイト内検索 (試験導入・全ページ展開はオーナー承認待ち)
+### ✅ 2026-11-29 サイト内検索 (全188ページに展開・オーナー承認) とトップの文言修正
+- **トップ (`fix_home_hero_2026_11.py`)**: H1・タイトルは 12/7 の効果測定まで据え置き。説明文を「福岡県の50コースを、料金・エリア・予約のしやすさで…毎月確かめています」に、数字を 50 福岡県 / 29 佐賀・大分・熊本 / 毎月 料金を確認 に (旧 3 Languages・30min From Airport は根拠なし)。「コースを探す →」ボタンを検索欄 (`<div class="ss-mount">`) に置き換え。「完全網羅」「3言語対応」「100% Independent」を削除 (秋月・不知火など未掲載コースがある)。area-chikuho の社内向けバッジ「29コース完全網羅 — Plan A 完結編」を削除。**近県の数 (29) は県を増やしたらスクリプトの NEAR を更新**
+- 全ページ展開: `add_site_search_2026.py --apply` (186件追加・計188・en/ko/book-wakamiya-ko/seo-meta は対象外)。builder が book-fukuoka-tomorrow.html のフッターを流用するので、今後生成するページにも入る
 - `site-search.js` (`scripts/build_site_search_2026.py` で生成・約20KB): 名前で探して飛ぶ検索。外部サービスなし。候補 = course-*.html 72件 (h1・JSON-LD の addressLocality・読みがな KANA・略称 ALIAS) + 特集/エリア31件。カタカナ→ひらがな・NFKC で正規化。最初のヒーロー (日本語ブロック優先) の直後に検索欄を差し込む。GA4: `search` (search_term・0件は result=none) と `select_content` (content_type=site_search, item_id=飛び先)
 - 試験: index.html・course-fukuokakokusai.html (`20b46ac`)。全ページ: `scripts/add_site_search_2026.py --apply` (dry-run 177件・en/ko/book-wakamiya-ko/seo-meta は対象外)。**コースを追加したら build_site_search_2026.py を再実行** (KANA に読みを足す)
 - 発見: `course_data.json` の所在地が3件誤り (北九州CC=若松区→正は飯塚市鹿毛馬・麻生飯塚=飯塚市→正は嘉穂郡桂川町・九州GC=八幡西区→正は八幡東区・いずれも楽天GORA)。ページ側は正しい。course_data.json は上書き禁止なので未修正

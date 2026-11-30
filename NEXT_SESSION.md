@@ -8,6 +8,7 @@
 - Threads の @hisatsugu.ueno.nkmr.desire さん (2026-11-30 投稿) に「風景の画像」の使用を依頼し「大丈夫ですよ。」。人物の写る2枚は使わない。`scripts/add_kitakyushu_photos_2026_11.py` (MARKER `kitakyushu-photos-v1`)。JA ヒーロー (`images/kitakyushu-mountain-view.jpg`) と「写真で見る北九州CC」(2枚・評判の前)。外すときはヒーローを `images/island-view.webp` に戻す
 - 画像の縮小は PowerShell の System.Drawing で 1200px・品質80 (この環境に PIL は無い)
 - 「魅力」欄の写真 (`.character-img`・背景画像) も別地点のイメージ写真だった → 4コースとも実写に差し替え (`scripts/swap_character_img_2026_11.py`・MARKER `character-photo-v1`)。**次に提供写真を載せるときは、ヒーロー・魅力欄・写真欄の3か所を一度に替える**
+- 英語・韓国語セクションのヒーローと魅力欄も同じ実写に替えた (`scripts/swap_en_ko_photos_2026_11.py`・MARKER `en-ko-photo-v1`・`f667937`・クレジットは「Photo: @…」「사진: @…」)。写真セクションは JA のみ。**今後は EN/KO のヒーロー・魅力欄も同時に替える**
 
 ### ✅ 2026-11-29 福岡国際CCに利用者提供の写真1枚
 - Threads の @k_trgrm さん (2026-11-29 投稿) が「どぞどぞ！！」と掲載OK。2枚目 (キャラクターのヘッドカバーが主役) は使わない。`scripts/add_kokusai_photo_2026_11.py` (MARKER `kokusai-photos-v1`)。JA ヒーロー (`images/fukuokakokusai-autumn.jpg`) と「写真で見る福岡国際CC」(アクセスの前)。外すときはヒーローを `images/fukuoka-overview.webp` に戻す

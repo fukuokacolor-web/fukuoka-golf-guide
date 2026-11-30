@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 📊 2026-11-30 成長・収益・ページ別・検索順位の分析 (GA4/A8/GSC・コード変更なし)
+- 週セッション: 4月ほぼ0 → 10/26週352 → 11/23週394。直近4週1,348 (前4週1,233)・自然検索は1,070 vs 1,069 で横ばい
+- A8 発生 6月¥994/7月¥2,500/8月¥1,618/9月¥3,962/10月¥4,608/11月¥2,927 (11月は全件楽天)。累計 確定¥2,788・キャンセル¥4,327・未確定¥9,494。click_affiliate のユーザーは9月末から週35〜45人で横ばい
+- ページ別 (11/2〜29): hub-business 383表示/30クリック・トップ 200/2・hub-beginner 83/4・airport-access-top5 44/1・hub-traveler 31/0。押される: onsen 42/23・aburayama 59/21・solo 14/14・access 14/13
+- **GSC「福岡 ゴルフ場」(1,352表示・10位) と「福岡ゴルフ場」(1,059・9位) で出ているのは hub-business (名門・接待ハブ・8.8位・CTR0.8%)。トップページは21位**。一覧ページとして上げるならトップかエリア一覧を育てる必要あり。8〜20位の語は115件 (門司380・ララヒルズ油山344・クイーンズヒル290・糸島 ゴルフ場217・小倉201・瀬板の森175・久留米132 等)
+
 ### ✅ 2026-11-30 北九州CCに利用者提供の写真2枚
 - Threads の @hisatsugu.ueno.nkmr.desire さん (2026-11-30 投稿) に「風景の画像」の使用を依頼し「大丈夫ですよ。」。人物の写る2枚は使わない。`scripts/add_kitakyushu_photos_2026_11.py` (MARKER `kitakyushu-photos-v1`)。JA ヒーロー (`images/kitakyushu-mountain-view.jpg`) と「写真で見る北九州CC」(2枚・評判の前)。外すときはヒーローを `images/island-view.webp` に戻す
 - 画像の縮小は PowerShell の System.Drawing で 1200px・品質80 (この環境に PIL は無い)

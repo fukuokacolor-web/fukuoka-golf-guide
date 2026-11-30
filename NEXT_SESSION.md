@@ -4,6 +4,10 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### ✅ 2026-11-30 北九州CCに利用者提供の写真2枚
+- Threads の @hisatsugu.ueno.nkmr.desire さん (2026-11-30 投稿) に「風景の画像」の使用を依頼し「大丈夫ですよ。」。人物の写る2枚は使わない。`scripts/add_kitakyushu_photos_2026_11.py` (MARKER `kitakyushu-photos-v1`)。JA ヒーロー (`images/kitakyushu-mountain-view.jpg`) と「写真で見る北九州CC」(2枚・評判の前)。外すときはヒーローを `images/island-view.webp` に戻す
+- 画像の縮小は PowerShell の System.Drawing で 1200px・品質80 (この環境に PIL は無い)
+
 ### ✅ 2026-11-29 福岡国際CCに利用者提供の写真1枚
 - Threads の @k_trgrm さん (2026-11-29 投稿) が「どぞどぞ！！」と掲載OK。2枚目 (キャラクターのヘッドカバーが主役) は使わない。`scripts/add_kokusai_photo_2026_11.py` (MARKER `kokusai-photos-v1`)。JA ヒーロー (`images/fukuokakokusai-autumn.jpg`) と「写真で見る福岡国際CC」(アクセスの前)。外すときはヒーローを `images/fukuoka-overview.webp` に戻す
 - ついでに志摩・西戸崎の写真セクションの見出しラベルのクラス名を修正 (`eyebrow` → サイト共通の `sec-eyebrow`)

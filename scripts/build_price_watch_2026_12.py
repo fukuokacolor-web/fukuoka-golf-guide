@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+「福岡のゴルフ場 料金定点観測」price-watch.html を作る (日本語のみ・2026-12-02・毎月更新するページの初回)。
+  データ: price_watch_2026-12.json (このリポジトリ・同日作成)
+    12月: scripts/jalan_floor.py を 2026-12-02 に実行 (12/3〜12/16 の14日間・18ホールプランの最安・税込総額) — 33コース
+    11月: 同じ方法で 2026-11-20 に取った値 (11/20〜12/3)。12/2 の料金更新 (2501cca) の直前に各コースページに出ていた額
+  比べ方: 平日・土日祝それぞれの「最安」。最安は2週間に出ていたプランのいちばん安いものなので、安いプランが売り切れても上がる。
+  原因の推測 (年末需要など) は書かない。数字と事実だけ。
+Usage: python scripts/build_price_watch_2026_12.py [--apply]
+"""
+import json, os, re, statistics, sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOTS = ["C:/Users/Owner/fukuoka-golf-guide", "C:/Users/Owner/Documents/新しいPJ"]
+APPLY = "--apply" in sys.argv
+OUT = "price-watch.html"
+URL = "https://fukuoka-golf-guide.com/" + OUT
+ROWS = json.load(open(os.path.join(ROOTS[0], "price_watch_2026-12.json"), encoding="utf-8"))
+AREA_FIX = {"century": "筑後・筑紫"}  # 朝倉市 (エリアページに未掲載・CLAUDE.md §13 は筑後)
+for r in ROWS:
+    r["name"] = re.sub(r"^[^\w（]+", "", r["name"]).replace(" COURSE", "").strip()
+    if r["slug"] in AREA_FIX:
+        r["area"] = AREA_FIX[r["slug"]]
+    if r["slug"] == "pheasant":  # ¥6,490 → ¥6,489 は1円差なので「変わらず」と同じ扱いの表記にする
+        r["note"] = "1円差"
+
+N = len(ROWS)
+WK = [r["wk"] for r in ROWS]
+OWK = [r["old_wk"] for r in ROWS]
+WE = [r["we"] for r in ROWS if r["we"]]
+OWE = [r["old_we"] for r in ROWS if r["old_we"]]
+both_we = [r for r in ROWS if r["we"] and r["old_we"]]
+up_wk = sorted([r for r in ROWS if r["wk"] - r["old_wk"] > 1], key=lambda r: r["old_wk"] - r["wk"])
+dn_wk = sorted([r for r in ROWS if r["old_wk"] - r["wk"] > 1], key=lambda r: r["wk"] - r["old_wk"])
+same_wk = N - len(up_wk) - len(dn_wk)
+up_we = sorted([r for r in both_we if r["we"] > r["old_we"]], key=lambda r: r["old_we"] - r["we"])
+dn_we = sorted([r for r in both_we if r["we"] < r["old_we"]], key=lambda r: r["we"] - r["old_we"])
+no_we = [r for r in ROWS if not r["we"]]
+gap = [r["we"] - r["wk"] for r in ROWS if r["we"]]
+cheap = sorted(ROWS, key=lambda r: (r["wk"], r["name"]))
+under9 = sum(w <= 9000 for w in WK)
+STATS = dict(n=N, med_wk=int(statistics.median(WK)), med_owk=int(statistics.median(OWK)),
+             med_we=int(statistics.median(WE)), med_owe=int(statistics.median(OWE)), n_we=len(WE),
+             up_wk=len(up_wk), dn_wk=len(dn_wk), same_wk=same_wk, n_both_we=len(both_we),
+             up_we=len(up_we), dn_we=len(dn_we), same_we=len(both_we) - len(up_we) - len(dn_we),
+             under9=under9, med_gap=int(statistics.median(gap)))
+print(STATS)
+
+Y = lambda v: f"¥{v:,}" if v else "—"
+
+
+def diff(new, old):
+    if not new or not old:
+        return '<span class="pw-flat">—</span>'
+    d = new - old
+    if abs(d) <= 1:
+        return '<span class="pw-flat">変わらず</span>'
+    cls = "pw-up" if d > 0 else "pw-dn"
+    return f'<span class="{cls}">{"+" if d > 0 else "−"}¥{abs(d):,}</span>'
+
+
+def links(rs):
+    return "・".join(f'<a href="{r["file"]}">{r["name"]}</a>' for r in rs)
+
+
+def names(rs, key_new, key_old):
+    return "・".join(f'<a href="{r["file"]}">{r["name"]}</a>（{Y(r[key_old])}→{Y(r[key_new])}）' for r in rs)
+
+
+FAQ = [
+    ("福岡のゴルフ場の平日料金の相場はいくらですか？",
+     f"じゃらんゴルフで予約できる福岡県の{N}コースを2026年12月2日に調べたところ、平日の18ホール最安（税込総額）の中央値は¥{STATS['med_wk']:,}でした。"
+     f"{N}コース中{under9}コースが¥9,000以下です。"),
+    ("12月は土日祝の料金が高くなりますか？",
+     f"11月20日と12月2日の調査を比べると、土日祝の最安が上がったのは{STATS['up_we']}コース、下がったのは{STATS['dn_we']}コース、変わらなかったのは{STATS['same_we']}コースでした（両方の日に土日祝の値があった{STATS['n_both_we']}コース）。"
+     f"土日祝の最安の中央値は¥{STATS['med_owe']:,}から¥{STATS['med_we']:,}になっています。"),
+    ("いちばん安く回れる福岡のゴルフ場はどこですか？",
+     f"2026年12月2日の調査では、平日の最安は{cheap[0]['name']}の¥{cheap[0]['wk']:,}、次が{cheap[1]['name']}の¥{cheap[1]['wk']:,}でした。"
+     "最安は日付とプランで変わるので、予約サイトで確かめてください。"),
+    ("この料金はどうやって調べていますか？",
+     "じゃらんゴルフの各コースの予約ページから、調査日の翌日から2週間に出ている18ホールのプランを集め、平日と土日祝それぞれでいちばん安い税込総額を記録しています。"
+     "ハーフ・薄暮・コンペ・年齢や性別を限ったプランは除いています。毎月はじめに同じ方法で調べて、このページを更新します。"),
+]
+
+
+def head(tpl):
+    i = tpl.find("  <!-- Google Analytics -->")
+    j = tpl.find("</style>", i) + len("</style>")
+    common = tpl[i:j]
+    desc = (f"福岡県のゴルフ場{N}コースの料金を毎月同じ方法で記録する定点観測。2026年12月2日のじゃらん18ホール最安（税込総額）は平日の中央値¥{STATS['med_wk']:,}・"
+            f"土日祝¥{STATS['med_we']:,}。11月20日と比べて土日祝は{STATS['up_we']}コースで上昇。全コースの平日・土日祝の最安と前回比の一覧。")
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "福岡ゴルフ場ガイド", "item": "https://fukuoka-golf-guide.com/"},
+        {"@type": "ListItem", "position": 2, "name": "福岡ゴルフ場の料金を比較", "item": "https://fukuoka-golf-guide.com/fees.html"},
+        {"@type": "ListItem", "position": 3, "name": "料金定点観測", "item": URL}]}
+    art = {"@context": "https://schema.org", "@type": "Article",
+           "headline": f"福岡のゴルフ場 料金定点観測（2026年12月）{N}コースのじゃらん最安",
+           "description": desc, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "ja",
+           "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/spring-forest.webp",
+           "author": {"@type": "Organization", "name": "福岡ゴルフ場ガイド編集部", "url": "https://fukuoka-golf-guide.com/"},
+           "publisher": {"@type": "Organization", "name": "福岡ゴルフ場ガイド", "url": "https://fukuoka-golf-guide.com/"}}
+    ld = "\n".join(f'  <script type="application/ld+json">\n  {json.dumps(x, ensure_ascii=False)}\n  </script>' for x in (bc, art, faq_ld))
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.google-analytics.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer-when-downgrade">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{desc}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>福岡のゴルフ場 料金定点観測【2026年12月】{N}コースの平日・土日祝の最安と前回比</title>
+  <link rel="canonical" href="{URL}" />
+  <link rel="alternate" hreflang="ja" href="{URL}">
+  <link rel="alternate" hreflang="x-default" href="{URL}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="{URL}">
+  <meta property="og:site_name" content="福岡ゴルフ場ガイド">
+  <meta property="og:title" content="福岡のゴルフ場 料金定点観測（2026年12月）">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/spring-forest.webp">
+{ld}
+
+{common}
+
+  <style>
+    .pw-stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:14px; max-width:1000px; }}
+    .pw-stat {{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }}
+    .pw-stat-label {{ font-size:12.5px; color:var(--muted); }}
+    .pw-stat-num {{ font-family:var(--num); font-weight:700; font-size:26px; color:var(--forest-dark); margin:2px 0; }}
+    .pw-stat-sub {{ font-size:12.5px; color:var(--charcoal); line-height:1.6; }}
+    .pw-tablewrap {{ overflow-x:auto; max-width:1000px; }}
+    .pw-table {{ border-collapse:collapse; width:100%; min-width:620px; font-size:13.5px; background:#fff; }}
+    .pw-table th, .pw-table td {{ border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:middle; }}
+    .pw-table th {{ background:#f3efe6; font-weight:700; white-space:nowrap; }}
+    .pw-table td.num {{ font-family:var(--num); white-space:nowrap; text-align:right; }}
+    .pw-table a {{ color:var(--ocean-dark); font-weight:600; }}
+    .pw-up {{ color:#b3261e; font-weight:700; }}
+    .pw-dn {{ color:#1a6b3c; font-weight:700; }}
+    .pw-flat {{ color:var(--muted); }}
+    .pw-list {{ font-size:14px; line-height:1.9; max-width:860px; padding-left:20px; }}
+    .pw-list a {{ color:var(--ocean-dark); font-weight:600; }}
+    .pw-filter {{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 12px; }}
+    .pw-filter button {{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; }}
+    .pw-filter button.on {{ background:var(--forest-dark); color:#fff; border-color:var(--forest-dark); }}
+  </style>
+</head>
+"""
+
+
+def body():
+    s = STATS
+    o = ['<body>',
+         '<style>.ad-disclosure{background:#f4f1ea;color:#555;font-size:11.5px;line-height:1.6;padding:8px 16px;text-align:center;border-bottom:1px solid #e3ddcf;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;}.ad-disclosure strong{color:#333;}.ad-disclosure a{color:#555;text-decoration:underline;}body>.back-link,body>.lang-switcher{top:46px;}@media (max-width:900px){.ad-disclosure{font-size:11px;padding:7px 12px;}.ad-disclosure .ad-d-long{display:none;}}</style>',
+         '<div class="ad-disclosure" role="note"><strong>【PR】</strong>本ページはアフィリエイト広告を含みます。<span class="ad-d-long">掲載している予約サイト等のリンクから予約・購入されると、当サイトに報酬が支払われる場合があります。</span><a href="editorial-policy.html">詳しく</a></div>',
+         '', '<a href="/" class="back-link">← Top</a>', '',
+         '<section class="hero">',
+         '  <img class="hero-photo" src="images/spring-forest.webp" alt="イメージ写真（福岡県の緑の風景）" fetchpriority="high">',
+         '  <div class="hero-img"></div>',
+         '  <div class="hero-inner">',
+         '    <div class="hero-eyebrow">— Fukuoka Golf Price Watch</div>',
+         '    <h1 class="hero-title">福岡のゴルフ場、<br>料金定点観測。</h1>',
+         f'    <p class="hero-sub">じゃらんゴルフで予約できる福岡県の{s["n"]}コースの料金を、毎月はじめに同じ方法で記録しています。今回は<strong>2026年12月2日</strong>の調査。前回（11月20日）からの変化も並べました。</p>',
+         '    <div class="hero-badges">',
+         f'      <span class="hero-badge">⛳ {s["n"]}コース</span>',
+         '      <span class="hero-badge">💴 18ホール最安・税込総額</span>',
+         '      <span class="hero-badge">📅 2026年12月2日調査</span>',
+         '    </div>', '  </div>', '</section>', '']
+    # 要点
+    o += ['<section class="section">',
+          '  <div class="sec-eyebrow">— Summary</div>',
+          '  <h2 class="sec-title">12月の要点。</h2>',
+          '  <div class="pw-stats">',
+          f'    <div class="pw-stat"><div class="pw-stat-label">平日の最安（中央値）</div><div class="pw-stat-num">¥{s["med_wk"]:,}</div><div class="pw-stat-sub">前回 ¥{s["med_owk"]:,}。{s["n"]}コース中 {s["same_wk"]} が同じ額、{s["up_wk"]} が上がり、{s["dn_wk"]} が下がりました。</div></div>',
+          f'    <div class="pw-stat"><div class="pw-stat-label">土日祝の最安（中央値）</div><div class="pw-stat-num">¥{s["med_we"]:,}</div><div class="pw-stat-sub">前回 ¥{s["med_owe"]:,}。比べられる{s["n_both_we"]}コースのうち {s["up_we"]} が上がり、{s["dn_we"]} が下がりました。</div></div>',
+          f'    <div class="pw-stat"><div class="pw-stat-label">平日 ¥9,000 以下で回れる</div><div class="pw-stat-num">{s["under9"]}<span style="font-size:15px;"> / {s["n"]}コース</span></div><div class="pw-stat-sub">最安は{cheap[0]["name"]}の ¥{cheap[0]["wk"]:,}。</div></div>',
+          f'    <div class="pw-stat"><div class="pw-stat-label">土日祝と平日の差（中央値）</div><div class="pw-stat-num">¥{s["med_gap"]:,}</div><div class="pw-stat-sub">土日祝の値がある{s["n_we"]}コースで計算。平日に回せるとこれだけ安くなります。</div></div>',
+          '  </div>',
+          '  <ul class="pw-list" style="margin-top:18px;">',
+          f'    <li><strong>平日が下がったコース</strong>：{names(dn_wk, "wk", "old_wk")}</li>',
+          f'    <li><strong>平日が上がったコース</strong>：{names(up_wk, "wk", "old_wk")}</li>',
+          f'    <li><strong>土日祝が大きく上がったコース</strong>（¥3,000以上）：{names([r for r in up_we if r["we"] - r["old_we"] >= 3000], "we", "old_we")}</li>',
+          f'    <li><strong>12月3日〜16日に土日祝の18ホールプランがじゃらんに出ていなかったコース</strong>：{links([r for r in no_we if r["old_we"]])}（前回はあり）</li>',
+          '  </ul>',
+          '  <p style="font-size:12.5px;color:var(--muted);max-width:860px;">※ ここでの「最安」は、その2週間にじゃらんに出ていた18ホールのプランのいちばん安いものです。料金表そのものが変わったときだけでなく、安いプランが売り切れたり、新しいプランが出たりしても動きます。</p>',
+          '</section>', '']
+    # 全コース表
+    o += ['<section class="section section-pale">',
+          '  <div class="sec-eyebrow">— All Courses</div>',
+          f'  <h2 class="sec-title">{s["n"]}コースの一覧（平日が安い順）。</h2>',
+          '  <p class="sec-desc">コース名から各コースのページへ。予約ボタンと料金カードはそれぞれのページにあります。「前回比」は11月20日の調査との差です。</p>',
+          '  <div class="pw-filter" role="group" aria-label="エリアで絞り込む"><button class="on" data-area="">すべて</button>'
+          + "".join(f'<button data-area="{a}">{a}</button>' for a in ["福岡市・近郊", "糸島", "北九州・宗像", "筑後・筑紫", "筑豊"]) + '</div>',
+          '  <div class="pw-tablewrap"><table class="pw-table"><thead><tr><th>コース</th><th>エリア</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
+    for r in cheap:
+        we_cell = Y(r["we"]) if r["we"] else '<span class="pw-flat">出ていない</span>'
+        o.append(f'    <tr data-area="{r["area"]}"><td><a href="{r["file"]}">{r["name"]}</a></td><td>{r["area"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td></tr>')
+    o += ['  </tbody></table></div>',
+          '  <p style="font-size:12.5px;color:var(--muted);margin-top:10px;max-width:860px;">「出ていない」= 12月3日〜16日に、じゃらんで土日祝の18ホールプランが見つからなかったコース。楽天GORAや公式サイトでは予約できることがあります。楽天GORAだけ・公式サイトだけで予約できるコースはこの表に入っていません（<a href="fees.html">料金比較のページ</a>を見てください）。</p>',
+          '</section>', '']
+    # 調べ方
+    o += ['<section class="section">',
+          '  <div class="sec-eyebrow">— Method</div>',
+          '  <h2 class="sec-title">調べ方。</h2>',
+          '  <ul class="pw-list">',
+          '    <li>じゃらんゴルフの各コースの予約ページを、調査日の翌日から14日分（今回は2026年12月3日〜16日）読み、18ホールのプランの<strong>税込総額</strong>を集めました。</li>',
+          '    <li>平日と土日祝それぞれで、いちばん安い額を「最安」としています。ハーフ・薄暮・ナイター・コンペ・年齢や性別を限ったプランは除いています。</li>',
+          '    <li>前回は2026年11月20日に、同じ方法で調べた値です（11月20日からの2週間）。</li>',
+          '    <li>毎月はじめに調べ直して、このページを更新します。予約するときの料金は、日付・人数・プランで変わるので、予約サイトで確かめてください。</li>',
+          '  </ul>',
+          '</section>', '']
+    # FAQ
+    o += ['<section class="section section-pale">', '  <div class="sec-eyebrow">— FAQ</div>', '  <h2 class="sec-title">よくある質問。</h2>', '  <div class="faq-list">']
+    for q, a in FAQ:
+        o.append(f'    <div class="faq-item"><p class="faq-q">{q}</p><p class="faq-a">{a}</p></div>')
+    o += ['  </div>', '</section>', '']
+    o += ['<section class="section section-warm">',
+          '  <div class="sec-eyebrow">— Related Pages</div>',
+          '  <h2 class="sec-title">関連ページ。</h2>',
+          '  <div class="related-grid">',
+          '    <a href="fees.html" class="related-card"><span class="related-name">💴 福岡の全コースの料金比較</span><span class="related-arrow">→</span></a>',
+          '    <a href="book-fukuoka-cheap.html" class="related-card"><span class="related-name">💰 平日¥8,000以下で回れるコース</span><span class="related-arrow">→</span></a>',
+          '    <a href="hub-budget.html" class="related-card"><span class="related-name">🎯 コスパ重視のゴルフ場</span><span class="related-arrow">→</span></a>',
+          '    <a href="/" class="related-card"><span class="related-name">🏠 福岡の全50コースを比べる</span><span class="related-arrow">→</span></a>',
+          '  </div>', '</section>', '',
+          '<footer>', '  ⛳ 福岡ゴルフ場ガイド ｜ Fukuoka Golf Guide<br>', '  <small><a href="/">トップへ戻る</a></small>',
+          '  <!-- privacy-link-v1 --><div style="margin-top:6px;"><small><a href="privacy.html">プライバシーポリシー</a></small></div>',
+          '</footer>', '',
+          '<button id="btt" onclick="window.scrollTo({top:0,behavior:\'smooth\'})" aria-label="トップに戻る">▲</button>', '',
+          '<script>',
+          '  (function(){',
+          "    var btn = document.getElementById('btt');",
+          "    window.addEventListener('scroll', function(){ btn.classList.toggle('show', window.scrollY > 400); }, {passive:true});",
+          "    var bs = document.querySelectorAll('.pw-filter button');",
+          "    bs.forEach(function(b){ b.addEventListener('click', function(){",
+          "      bs.forEach(function(x){ x.classList.toggle('on', x === b); });",
+          "      var a = b.getAttribute('data-area');",
+          "      document.querySelectorAll('.pw-table tbody tr').forEach(function(tr){ tr.style.display = (!a || tr.getAttribute('data-area') === a) ? '' : 'none'; });",
+          "    }); });",
+          '  })();',
+          '</script>', '',
+          '<!-- site-search-v1 --><script src="site-search.js" defer></script>',
+          '</body>', '</html>']
+    return "\n".join(o) + "\n"
+
+
+tpl = open(os.path.join(ROOTS[0], "shortcourse-fukuoka.html"), "rb").read().decode("utf-8").replace("\r\n", "\n")
+html = head(tpl) + body()
+assert "G-PENH0Z4VT7" in html
+for root in ROOTS:
+    p = os.path.join(root, OUT)
+    st = "same" if os.path.exists(p) and open(p, "rb").read().decode("utf-8").replace("\r\n", "\n") == html else ("update" if os.path.exists(p) else "create")
+    print(root[-6:], OUT, st, len(html), "chars")
+    if APPLY and st != "same":
+        open(p, "wb").write(html.encode("utf-8"))
+print("APPLIED" if APPLY else "DRY-RUN")

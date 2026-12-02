@@ -99,7 +99,7 @@ def head(tpl):
     art = {"@context": "https://schema.org", "@type": "Article",
            "headline": f"福岡のゴルフ場の料金相場（2026年12月）平日・土日祝の最安を{N}コースで比較",
            "description": desc, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "ja",
-           "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/spring-forest.webp",
+           "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/kurume-downhill.webp",
            "author": {"@type": "Organization", "name": "福岡ゴルフ場ガイド編集部", "url": "https://fukuoka-golf-guide.com/"},
            "publisher": {"@type": "Organization", "name": "福岡ゴルフ場ガイド", "url": "https://fukuoka-golf-guide.com/"}}
     ld = "\n".join(f'  <script type="application/ld+json">\n  {json.dumps(x, ensure_ascii=False)}\n  </script>' for x in (bc, art, faq_ld))
@@ -126,7 +126,7 @@ def head(tpl):
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
   <meta property="og:title" content="福岡のゴルフ場の料金相場（2026年12月）平日・土日祝の最安を{N}コースで比較">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/spring-forest.webp">
+  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/kurume-downhill.webp">
 {ld}
 
 {common}
@@ -163,7 +163,7 @@ def body():
          '<div class="ad-disclosure" role="note"><strong>【PR】</strong>本ページはアフィリエイト広告を含みます。<span class="ad-d-long">掲載している予約サイト等のリンクから予約・購入されると、当サイトに報酬が支払われる場合があります。</span><a href="editorial-policy.html">詳しく</a></div>',
          '', '<a href="/" class="back-link">← Top</a>', '',
          '<section class="hero">',
-         '  <img class="hero-photo" src="images/spring-forest.webp" alt="イメージ写真（福岡県の緑の風景）" fetchpriority="high">',
+         '  <img class="hero-photo" src="images/kurume-downhill.webp" alt="久留米カントリークラブのティーグラウンドからの眺め（編集部撮影の実写真）" fetchpriority="high">',
          '  <div class="hero-img"></div>',
          '  <div class="hero-inner">',
          '    <div class="hero-eyebrow">— Fukuoka Golf Price Watch</div>',

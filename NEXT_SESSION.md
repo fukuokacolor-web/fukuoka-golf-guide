@@ -4,6 +4,13 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 🔎 2026-12-02 GSC インデックス未登録の対応 — `25e88da`
+- GSC (URL プレフィックス https://fukuoka-golf-guide.com/ で見る。sc-domain は権限なし): 登録 115 / 未登録 48 (検出-未登録 24・クロール済-未登録 23・canonical 1)。未登録の約半分は access-*.html。ページのインデックス登録レポートは数日遅れ (佐賀5・グルメは表示回数が出始めている)
+- 予約可コースを URL 検査: asoiizuka / kyushugc / sunlake / jruchino は実際は登録済み。**未登録7件に登録リクエスト送信**: sevenmillion / moonlake / kitakyushu / yasukogen / yamejoyo / ito / mission
+- 他コースページからの被リンクが 0 だった yasukogen・yamejoyo に「近くのコースも見る」(日本語ブロック) のカードを追加: ogori・chikushino・century → yasukogen / kurume・ukiha → yamejoyo (`scripts/add_related_unindexed_2026_12.py`・MARKER related-add-v1)。sitemap lastmod 12-02
+- 表示回数: 11/29 1,649・11/30 1,843 (前週 ~1,100)。131 ページほぼ全部が少しずつ増加+新ページ (access.html・saga-meimon・佐賀/大分/熊本コース) が表示開始。平均順位 9.5→10.8 は新ページ分
+- 次: 12/9 ごろ7件を URL 検査で再確認。未登録のままなら中身 (料金・FAQ) の厚さを見る
+
 ### ♨️ 2026-12-01 脇田温泉 × WAKAMIYA ページ (onsen-wakita-wakamiya.html・日本語のみ) — `5766eed`
 - オーナー指示「脇田温泉のやつ進めよう」。温泉地別ページの1本目。
 - 内容: 楽天トラベル 脇田温泉 (OK01120) 掲載の宿5軒 = 古民家煉り 183098 / 宮若虎の湯 183533 / HOTEL Tsmart 196360 / 楠水閣 14607 / ルートイングランティア福岡宮若 75193。評価・最安料金 (税込・12/1)・お風呂の説明 (楽天の宿ページ・楠水閣は県公式)・WAKAMIYA (乙野1121) から車で 2/3/5/6/6分 (Googleマップ 12/1)

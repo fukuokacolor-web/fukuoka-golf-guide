@@ -88,16 +88,16 @@ def head(tpl):
     i = tpl.find("  <!-- Google Analytics -->")
     j = tpl.find("</style>", i) + len("</style>")
     common = tpl[i:j]
-    desc = (f"福岡県のゴルフ場{N}コースの料金を毎月同じ方法で記録する定点観測。2026年12月2日のじゃらん18ホール最安（税込総額）は平日の中央値¥{STATS['med_wk']:,}・"
+    desc = (f"福岡のゴルフ場の料金相場を{N}コースで比較（毎月同じ方法で記録する定点観測）。2026年12月2日のじゃらん18ホール最安（税込総額）は平日の中央値¥{STATS['med_wk']:,}・"
             f"土日祝¥{STATS['med_we']:,}。11月20日と比べて土日祝は{STATS['up_we']}コースで上昇。全コースの平日・土日祝の最安と前回比の一覧。")
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "福岡ゴルフ場ガイド", "item": "https://fukuoka-golf-guide.com/"},
         {"@type": "ListItem", "position": 2, "name": "福岡ゴルフ場の料金を比較", "item": "https://fukuoka-golf-guide.com/fees.html"},
-        {"@type": "ListItem", "position": 3, "name": "料金定点観測", "item": URL}]}
+        {"@type": "ListItem", "position": 3, "name": "料金相場（2026年12月）", "item": URL}]}
     art = {"@context": "https://schema.org", "@type": "Article",
-           "headline": f"福岡のゴルフ場 料金定点観測（2026年12月）{N}コースのじゃらん最安",
+           "headline": f"福岡のゴルフ場の料金相場（2026年12月）平日・土日祝の最安を{N}コースで比較",
            "description": desc, "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "ja",
            "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/spring-forest.webp",
            "author": {"@type": "Organization", "name": "福岡ゴルフ場ガイド編集部", "url": "https://fukuoka-golf-guide.com/"},
@@ -116,7 +116,7 @@ def head(tpl):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="{desc}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>福岡のゴルフ場 料金定点観測【2026年12月】{N}コースの平日・土日祝の最安と前回比</title>
+  <title>福岡のゴルフ場の料金相場【2026年12月】平日・土日祝の最安を{N}コースで比較</title>
   <link rel="canonical" href="{URL}" />
   <link rel="alternate" hreflang="ja" href="{URL}">
   <link rel="alternate" hreflang="x-default" href="{URL}">
@@ -124,7 +124,7 @@ def head(tpl):
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="{URL}">
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
-  <meta property="og:title" content="福岡のゴルフ場 料金定点観測（2026年12月）">
+  <meta property="og:title" content="福岡のゴルフ場の料金相場（2026年12月）平日・土日祝の最安を{N}コースで比較">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://fukuoka-golf-guide.com/images/spring-forest.webp">
 {ld}
@@ -167,7 +167,7 @@ def body():
          '  <div class="hero-img"></div>',
          '  <div class="hero-inner">',
          '    <div class="hero-eyebrow">— Fukuoka Golf Price Watch</div>',
-         '    <h1 class="hero-title">福岡のゴルフ場、<br>料金定点観測。</h1>',
+         '    <h1 class="hero-title">福岡のゴルフ場、<br>料金の相場。</h1>',
          f'    <p class="hero-sub">じゃらんゴルフで予約できる福岡県の{s["n"]}コースの料金を、毎月はじめに同じ方法で記録しています。今回は<strong>2026年12月2日</strong>の調査。前回（11月20日）からの変化も並べました。</p>',
          '    <div class="hero-badges">',
          f'      <span class="hero-badge">⛳ {s["n"]}コース</span>',

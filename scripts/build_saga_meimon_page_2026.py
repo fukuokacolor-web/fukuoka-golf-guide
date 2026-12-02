@@ -54,6 +54,8 @@ COURSES = [
          note="5コースのなかで、全国規模の公式競技（日本ゴルフ協会主催）の会場になったことを確認できたのはここだけです。"),
 ]
 CHECKED = "2026年11月28日"
+_y, _m, _d = JF[COURSES[0]["jid"]]["checked"].split("-")
+PRICE_CHECKED = f"{int(_y)}年{int(_m)}月{int(_d)}日"  # 料金・予約可否の確認日 (キャッシュの取得日)。CHECKED は事実確認の日
 P = JF[COURSES[0]["jid"]]["period"].split("/")
 PERIOD = "〜".join(f"{int(x[5:7])}/{int(x[8:10])}" for x in P)
 
@@ -107,7 +109,7 @@ faq = [
     ("佐賀でいちばん古いゴルフ場は？",
      "このページで確認した5コースのなかでは、1937年（昭和12年）開場の唐津ゴルフ倶楽部がいちばん古いコースです。佐賀県内のすべてのゴルフ場と比べた資料は見つかっていません。"),
     ("この5コースはビジターでも予約できますか？",
-     f"5コースとも、じゃらん・楽天GORAでネット予約ができます（{CHECKED}確認）。プランの条件は予約画面で確認してください。"),
+     f"5コースとも、じゃらん・楽天GORAでネット予約ができます（{PRICE_CHECKED}確認）。プランの条件は予約画面で確認してください。"),
 ]
 faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}, ensure_ascii=False, indent=1)
@@ -204,7 +206,7 @@ html = f"""<!DOCTYPE html>
 <section class="section">
   <div class="sec-eyebrow">— Compare</div>
   <h2 class="sec-title">5コースを一覧で比べる。</h2>
-  <p class="sec-desc">開場の古い順。料金は{CHECKED}に確認した直近14日（{PERIOD}）の平日18ホール最安（税込総額・じゃらん／楽天GORAの安い方）です。</p>
+  <p class="sec-desc">開場の古い順。料金は{PRICE_CHECKED}に確認した直近14日（{PERIOD}）の平日18ホール最安（税込総額・じゃらん／楽天GORAの安い方）です。</p>
   <div class="sm-wrap"><table class="sm-table"><thead><tr><th>コース</th><th>開場</th><th>設計</th><th>公式競技</th><th>平日</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 </section>
 

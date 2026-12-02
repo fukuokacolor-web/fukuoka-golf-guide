@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 💴 2026-12-02 12月の料金点検 (コース33ページ・エリア/ハブのカード) — `2501cca`
+- **12/1 の定期タスクのレポートは使えなかった**: build_price_audit.py / fix_booking_price_tags.py はプラン料金基準 (11/20 から総額表示に変えた後も旧手順のまま) → そのまま反映すると金額と注記が食い違う。**定期タスクの手順を書き換え済** (33コース取得 → 読み取り専用の新 `scripts/compare_site_prices.py YYYY-MM-DD` で差分)
+- じゃらん 33コースを 12/2 に取得 (12/3〜12/16・18H 税込総額) → `scripts/fix_course_prices_2026_12.py` (カード・予約カード・固定ボタン・注記・meta・JSON-LD priceRange・本文「平日¥X〜」・日付 11/20→12/2) と `scripts/fix_card_prices_2026_12.py` (エリア5・ハブ4・foreigner)。22コースで額が変わった (久留米 9,180→7,500・麻生飯塚 10,500→9,000・ムーンレイク 7,490→8,500・ミッション 9,000→10,300・二丈 7,490→8,490 等)。土日祝の18Hプランが14日間に無かった かほ・小郡・瀬板の森・WAKAMIYA は土日祝カードを「予約サイトで確認」に。フェザントの「平日昼食付¥6,490」(12/2 の最安は昼食補助付¥6,489) は額だけの表記に
+- 楽天のみ5コースは 12/2 の gora_floor (〜1/10) がページの範囲内 (サンレイク¥8,500・西戸崎¥14,110・あかね¥12,000/17,000・夜須高原¥9,980/15,020) → 据え置き。サンレイクの土日祝¥11,000 は 12/31 の年末特別のみ
+- **未更新 (日付つきで載っているので誤りではない)**: エリア・ハブ本文の統計・FAQ (「11/20時点」平日最安¥5,300 等・`fix_area_hub_text_2026_11_20.py` は手書きの置換)、fees.html (10/24)、book-fukuoka-cheap / afternoon / index のランキング (11/1)。WAKAMIYA の「午後スルー 設定日限定・コスパ最強」カードは根拠未確認のまま残っている → 次に見る
+
 ### 🔎 2026-12-02 GSC インデックス未登録の対応 — `25e88da`
 - GSC (URL プレフィックス https://fukuoka-golf-guide.com/ で見る。sc-domain は権限なし): 登録 115 / 未登録 48 (検出-未登録 24・クロール済-未登録 23・canonical 1)。未登録の約半分は access-*.html。ページのインデックス登録レポートは数日遅れ (佐賀5・グルメは表示回数が出始めている)
 - 予約可コースを URL 検査: asoiizuka / kyushugc / sunlake / jruchino は実際は登録済み。**未登録7件に登録リクエスト送信**: sevenmillion / moonlake / kitakyushu / yasukogen / yamejoyo / ito / mission

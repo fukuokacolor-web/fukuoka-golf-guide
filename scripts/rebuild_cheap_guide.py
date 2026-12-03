@@ -24,8 +24,11 @@ FLOOR = REPO_ROOT / "scripts" / ".cache" / "jalan_floor.json"
 EVIDENCE = "cheap_guide_prices.json"
 
 THRESHOLD = 8000  # 総額 (円) — 見出しの「平日¥X以下」
-EXCLUDE = {"koga", "moji", "kyushugc", "fukuokacc", "wakamatsu", "genkai", "aburayama"}  # 予約不可・じゃらん枠なし
-RAKUTEN_EXCLUDE = {"fukuokacc", "wakamatsu", "akane", "genkai"}
+# 予約不可・じゃらん枠なし (CLAUDE.md §9.4・2026-12-03 に 10/24・10/26 追加分を反映)
+OFFICIAL_ONLY = {"fukuokacc", "wakamatsu", "genkai", "koga", "moji", "classic", "kokura", "queenshill", "raizan", "keya"}
+JALAN_NG = {"kyushugc", "saitozaki", "akane", "yasukogen", "sunlake", "aburayama"}  # 楽天のみ
+EXCLUDE = OFFICIAL_ONLY | JALAN_NG
+RAKUTEN_EXCLUDE = OFFICIAL_ONLY
 # course_data.json に無いコースの表示名・所在地 (各 course-*.html の title / addressLocality から)
 EXTRA = {"pheasant": ("福岡フェザントカントリークラブ", "田川郡"), "takaha": ("鷹羽ロイヤルカントリークラブ", "田川郡"),
          "ukiha": ("浮羽カントリークラブ", "うきは市"), "fukuokakokusai": ("福岡国際カントリークラブ", "宗像市"),
@@ -90,13 +93,31 @@ def load():
             skipped.append((slug, jid, "平日18H料金なし" if f else "未取得"))
             continue
         name, loc = (cd[slug]["name_ja"].replace("🌙", "").strip(), cd[slug]["locality"]) if slug in cd else EXTRA[slug]
+        loc = page_locality(slug) or loc  # 所在地はコースページの JSON-LD を優先 (11月の住所訂正は course_data.json に入っていない)
         wk, we = f["weekday"], f.get("weekend")
         rows.append(dict(slug=slug, jid=jid, name=name, loc=loc, checked=f["checked"], period=f["period"],
                          wk_total=wk["total"], wk_price=wk["price"], wk_ymd=wk["ymd"], wk_plan=wk["name"],
                          we_total=we["total"] if we else None, we_ymd=we["ymd"] if we else None,
                          cid=None if slug in RAKUTEN_EXCLUDE else rm.get("course-" + slug)))
+    latest = max(r["checked"] for r in rows)  # 古い取得日の値 (キャッシュに残った分) は混ぜない
+    skipped += [(r["slug"], r["jid"], f"取得日が古い {r['checked']}") for r in rows if r["checked"] != latest]
+    rows = [r for r in rows if r["checked"] == latest]
     rows.sort(key=lambda r: (r["wk_total"], r["wk_price"]))
     return rows, skipped
+
+
+def page_locality(slug):
+    p = REPO_ROOT / f"course-{slug}.html"
+    if not p.exists():
+        return None
+    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', p.read_text(encoding="utf-8"), re.S):
+        try:
+            j = json.loads(b)
+        except Exception:
+            continue
+        if isinstance(j, dict) and j.get("@type") == "GolfCourse":
+            return (j.get("address") or {}).get("addressLocality")
+    return None
 
 
 def cta(r, cls):
@@ -138,10 +159,10 @@ def build(rows):
          f"じゃらんゴルフの各コースの予約ページを日付ごとに開き、直近2週間で最も安い18ホールのプランを平日・土日祝に分けて記録しています（ハーフ・薄暮・ナイター、コンペ・年齢限定プラン等は除外）。"
          f"表示はじゃらんの「総額」です。確認日は{D}です。"),
         ("楽天GORAの料金は載っていないのですか?",
-         "楽天GORAは料金を当サイトで機械的に確認できないため、金額は掲載していません。楽天GORAのボタンからリンク先の予約画面で料金をご確認ください。"),
+         "この表は同じ基準で比べるため、じゃらんの総額だけで並べています。楽天GORAの料金は、楽天GORAのボタンからリンク先の予約画面でご確認ください。"),
         ("古賀ゴルフ・クラブや門司ゴルフ倶楽部が載っていないのはなぜですか?",
-         "2026年10月の確認時点で、じゃらんゴルフ・楽天GORAのどちらでもオンライン予約できなかったため、予約できるコースの比較から外しています。"
-         "福岡カンツリー倶楽部 和白コース・若松ゴルフ倶楽部・玄海ゴルフクラブなど、じゃらんに予約枠がないコースも掲載していません。各コースの公式サイトをご確認ください。"),
+         "じゃらんゴルフ・楽天GORAのどちらでもオンライン予約できないコース（古賀・門司・小倉・クラシック・クイーンズヒル・雷山・芥屋 など）は、予約できるコースの比較から外しています。"
+         "西戸崎シーサイド・あかね・夜須高原・サンレイク・九州GC八幡・ララヒルズ油山のように楽天GORAだけで予約できるコースも、じゃらんの料金で比べるこの表には入っていません。各コースのページで予約先をご確認ください。"),
         ("料金はいつ更新されますか?",
          "月1回を目安にじゃらんの料金を確認し直し、表と確認日を更新しています。"),
     ]
@@ -155,7 +176,7 @@ def build(rows):
     }
 
     body = f'''<section class="hero">
-  <img class="hero-photo" src="images/saitozaki-bridge.webp" alt="福岡ゴルフ、平日{T}以下で回れる{n}コースのコース風景" fetchpriority="high">
+  <img class="hero-photo" src="images/chisan-onga-play-4.webp" alt="イメージ写真（チサンカントリークラブ遠賀で編集部が撮影）" fetchpriority="high">
     <div class="hero-img"></div>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Smart Booking · Domestic Guide</div>

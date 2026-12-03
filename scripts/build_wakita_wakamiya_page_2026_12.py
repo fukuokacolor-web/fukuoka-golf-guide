@@ -99,7 +99,7 @@ def head(template):
     art = {"@context": "https://schema.org", "@type": "Article",
            "headline": "脇田温泉とWAKAMIYAでゴルフ＋温泉 1泊2日",
            "description": desc, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ja",
-           "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/spring-forest.webp",
+           "mainEntityOfPage": URL, "image": "https://fukuoka-golf-guide.com/images/kaho-play-1.webp",
            "author": {"@type": "Organization", "name": "福岡ゴルフ場ガイド編集部", "url": "https://fukuoka-golf-guide.com/"},
            "publisher": {"@type": "Organization", "name": "福岡ゴルフ場ガイド", "url": "https://fukuoka-golf-guide.com/"}}
     ld = "\n".join(f'  <script type="application/ld+json">\n  {json.dumps(x, ensure_ascii=False)}\n  </script>' for x in (bc, art, faq_ld))
@@ -126,7 +126,7 @@ def head(template):
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
   <meta property="og:title" content="脇田温泉 × WAKAMIYA ｜ゴルフ＋温泉 1泊2日">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/spring-forest.webp">
+  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/kaho-play-1.webp">
 {ld}
 
 {common}
@@ -166,7 +166,7 @@ def body():
     o.append('<a href="/" class="back-link">← Top</a>')
     o.append('')
     o.append('<section class="hero">')
-    o.append('  <img class="hero-photo" src="images/spring-forest.webp" alt="イメージ写真（福岡県の緑の風景。脇田温泉・WAKAMIYA の写真ではありません）" fetchpriority="high">')
+    o.append('  <img class="hero-photo" src="images/kaho-play-1.webp" alt="イメージ写真（かほゴルフクラブ・編集部撮影。脇田温泉・WAKAMIYA の写真ではありません）" fetchpriority="high">')
     o.append('  <div class="hero-img"></div>')
     o.append('  <div class="hero-inner">')
     o.append('    <div class="hero-eyebrow">— Wakita Onsen × WAKAMIYA</div>')

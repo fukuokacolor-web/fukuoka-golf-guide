@@ -4,6 +4,13 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 🎯 2026-12-03 予約の入り口を上に (オーナー「対策打てないかな」→「その順で」) — `9d8afcf` `f597597`
+- **きっかけ**: 12/2 に A8 のクリック 63 (GA4 の click_affiliate は 13)。差の約50はじゃらんへのクリックで GA4 に記録なし → ボット等の可能性が高い (発生への影響なし・こちらの作業でリンクは開いていない)。本当のクリックは直近1週 約16/日 (前は約7/日)。hub-business が1週22 (大半が公式サイトへ＝収益なし・東京/名古屋の PC)
+- **airport-access-top5 (`fix_airport_access_2026_12.py`・MARKER airport-quickbook-v1)**: 冒頭 (楽天帯の直後) に5コースの予約先と最安の表。古い料金を各コースページの値に (久山 ¥9,980/¥14,980・太宰府 ¥13,000/¥19,350・筑紫ヶ丘 ¥15,000/¥19,500・クイーンズヒル 公式 ¥21,800/¥30,200)。筑紫ヶ丘は約40分・那珂川市で5番目へ (3言語)。「30分圏内」→「40分圏内」・ヒーローの「午後スルー対応」「当日予約OK」(根拠なし) を外した
+- **area-fukuokacity・hub-beginner (`add_hub_quickbook_2026_12.py`・MARKER hub-quickbook-v1)**: 同じ表を、ページ自身のコースカードの料金・予約リンクから作る (平日が安い順・予約リンクの無いコースは表の下に名前だけ)
+- **計測**: この表のクリックは GA4 で cta_position = 'other'。リンク文言が「じゃらん」「楽天GORA」(絵文字なし) なので Link text で見分けられる
+- **★ 12/13 の判定のあとに (準備だけ済み・未適用)**: `scripts/expand_official_alt_2026_12.py` (MARKER official-alt-v1) = hub-business の「近くの予約できるコース」枠を、公式のみコースのカードがある6ページ (airport-access-top5・area-fukuokacity・area-itoshima・area-kitakyushu・hub-munakata・hub-traveler・計15枠) に広げる。芥屋・雷山の案内先は二丈・伊都を追加。**hub-business の判定が基準以上のときだけ** `--apply` (基準未満なら使わない)。12/3 の gora_floor で案内先12コースは全部予約枠あり。ただし西戸崎は14日中2日・土日なし → 適用前にもう一度 gora_floor を回し、弱ければ福岡CC の案内先を差し替える
+
 ### 📈 2026-12-02 料金定点観測ページ price-watch.html (日本語のみ・毎月更新) — `b2d7af0`
 - 会議の Tier2「月次の料金定点観測＋Threads」。**URL は固定で毎月上書き** (検索の評価をためる)。データ `price_watch_2026-12.json` (12/2 の jalan_floor と、12/2 更新直前のページの 11/20 値＝同じ方法)・生成 `scripts/build_price_watch_2026_12.py`
 - 中身: 要点4つ (平日中央値¥9,000 変わらず・土日祝中央値¥15,650→¥16,500・平日¥9,000以下 17/33・土日祝−平日の差 中央値¥6,910)、平日が下がった5/上がった8、土日祝+¥3,000以上、土日祝が出ていない4、33コース表 (エリア絞り込み)、調べ方、FAQ4。原因の推測は書かない。フェザントの1円差は「変わらず」扱い

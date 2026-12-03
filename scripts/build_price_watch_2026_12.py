@@ -47,6 +47,20 @@ STATS = dict(n=N, med_wk=int(statistics.median(WK)), med_owk=int(statistics.medi
              under9=under9, med_gap=int(statistics.median(gap)))
 print(STATS)
 
+# 近県 (佐賀・大分・熊本): price_watch_near_2026-12.json (scripts/make_price_watch_near_2026_12.py)。じゃらん・楽天GORA の安い方 (各コースページと同じ値)
+NEAR = json.load(open(os.path.join(ROOTS[0], "price_watch_near_2026-12.json"), encoding="utf-8"))
+for r in NEAR:
+    r["short"] = r["par"] < 60  # ショートコース (ウェルカムGC) は統計から外す
+NEAR_PREFS = ["佐賀", "大分", "熊本"]
+NEAR_STATS = {}
+for pf in NEAR_PREFS:
+    rs = [r for r in NEAR if r["pref"] == pf and not r["short"]]
+    we = [r["we"] for r in rs if r["we"]]
+    NEAR_STATS[pf] = dict(n=len(rs), med_wk=int(statistics.median([r["wk"] for r in rs])), med_we=int(statistics.median(we)), n_we=len(we),
+                          min=min(rs, key=lambda r: r["wk"]))
+NEAR_N = sum(v["n"] for v in NEAR_STATS.values())
+print(NEAR_STATS)
+
 Y = lambda v: f"¥{v:,}" if v else "—"
 
 
@@ -78,6 +92,10 @@ FAQ = [
     ("いちばん安く回れる福岡のゴルフ場はどこですか？",
      f"2026年12月2日の調査では、平日の最安は{cheap[0]['name']}の¥{cheap[0]['wk']:,}、次が{cheap[1]['name']}の¥{cheap[1]['wk']:,}でした。"
      "最安は日付とプランで変わるので、予約サイトで確かめてください。"),
+    ("佐賀・大分・熊本のゴルフ場は福岡より安いですか？",
+     "2026年12月3日に調べた平日の18ホール最安の中央値は、" + "・".join(f"{pf}¥{NEAR_STATS[pf]['med_wk']:,}（{NEAR_STATS[pf]['n']}コース）" for pf in NEAR_PREFS)
+     + f"でした。福岡県の{N}コースは¥{STATS['med_wk']:,}です。ただし近県はじゃらん・楽天GORAの安い方、福岡県はじゃらんの値なので、調べ方が少し違います。"
+     "近県は高速代・移動時間もかかるので、合計で比べてください。"),
     ("この料金はどうやって調べていますか？",
      "じゃらんゴルフの各コースの予約ページから、調査日の翌日から2週間に出ている18ホールのプランを集め、平日と土日祝それぞれでいちばん安い税込総額を記録しています。"
      "ハーフ・薄暮・コンペ・年齢や性別を限ったプランは除いています。毎月はじめに同じ方法で調べて、このページを更新します。"),
@@ -89,7 +107,7 @@ def head(tpl):
     j = tpl.find("</style>", i) + len("</style>")
     common = tpl[i:j]
     desc = (f"福岡のゴルフ場の料金相場を{N}コースで比較（毎月同じ方法で記録する定点観測）。2026年12月2日のじゃらん18ホール最安（税込総額）は平日の中央値¥{STATS['med_wk']:,}・"
-            f"土日祝¥{STATS['med_we']:,}。11月20日と比べて土日祝は{STATS['up_we']}コースで上昇。全コースの平日・土日祝の最安と前回比の一覧。")
+            f"土日祝¥{STATS['med_we']:,}。11月20日と比べて土日祝は{STATS['up_we']}コースで上昇。全コースの平日・土日祝の最安と前回比の一覧。佐賀・大分・熊本の{NEAR_N}コースも。")
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -168,7 +186,7 @@ def body():
          '  <div class="hero-inner">',
          '    <div class="hero-eyebrow">— Fukuoka Golf Price Watch</div>',
          '    <h1 class="hero-title">福岡のゴルフ場、<br>料金の相場。</h1>',
-         f'    <p class="hero-sub">じゃらんゴルフで予約できる福岡県の{s["n"]}コースの料金を、毎月はじめに同じ方法で記録しています。今回は<strong>2026年12月2日</strong>の調査。前回（11月20日）からの変化も並べました。</p>',
+         f'    <p class="hero-sub">じゃらんゴルフで予約できる福岡県の{s["n"]}コースの料金を、毎月はじめに同じ方法で記録しています。今回は<strong>2026年12月2日</strong>の調査。前回（11月20日）からの変化も並べました。<a href="#near" style="color:#fff;text-decoration:underline;">佐賀・大分・熊本の{len(NEAR)}コース</a>も載せています。</p>',
          '    <div class="hero-badges">',
          f'      <span class="hero-badge">⛳ {s["n"]}コース</span>',
          '      <span class="hero-badge">💴 18ホール最安・税込総額</span>',
@@ -197,14 +215,38 @@ def body():
           '  <div class="sec-eyebrow">— All Courses</div>',
           f'  <h2 class="sec-title">{s["n"]}コースの一覧（平日が安い順）。</h2>',
           '  <p class="sec-desc">コース名から各コースのページへ。予約ボタンと料金カードはそれぞれのページにあります。「前回比」は11月20日の調査との差です。</p>',
-          '  <div class="pw-filter" role="group" aria-label="エリアで絞り込む"><button class="on" data-area="">すべて</button>'
+          '  <div class="pw-filter" role="group" aria-label="エリアで絞り込む" data-target="pw-fukuoka"><button class="on" data-area="">すべて</button>'
           + "".join(f'<button data-area="{a}">{a}</button>' for a in ["福岡市・近郊", "糸島", "北九州・宗像", "筑後・筑紫", "筑豊"]) + '</div>',
-          '  <div class="pw-tablewrap"><table class="pw-table"><thead><tr><th>コース</th><th>エリア</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
+          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-fukuoka"><thead><tr><th>コース</th><th>エリア</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
     for r in cheap:
         we_cell = Y(r["we"]) if r["we"] else '<span class="pw-flat">出ていない</span>'
         o.append(f'    <tr data-area="{r["area"]}"><td><a href="{r["file"]}">{r["name"]}</a></td><td>{r["area"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td></tr>')
     o += ['  </tbody></table></div>',
           '  <p style="font-size:12.5px;color:var(--muted);margin-top:10px;max-width:860px;">「出ていない」= 12月3日〜16日に、じゃらんで土日祝の18ホールプランが見つからなかったコース。楽天GORAや公式サイトでは予約できることがあります。楽天GORAだけ・公式サイトだけで予約できるコースはこの表に入っていません（<a href="fees.html">料金比較のページ</a>を見てください）。</p>',
+          '</section>', '']
+    # 近県
+    o += ['<section class="section" id="near">',
+          '  <div class="sec-eyebrow">— Saga · Oita · Kumamoto</div>',
+          '  <h2 class="sec-title">佐賀・大分・熊本の料金相場。</h2>',
+          f'  <p class="sec-desc">福岡から車で行ける近県の{len(NEAR)}コースです。2026年12月3日に、じゃらん・楽天GORAの予約カレンダーで12月4日〜17日の18ホール最安（税込総額）を調べ、<strong>両サイトの安い方</strong>を載せています（各コースのページと同じ値）。</p>',
+          '  <div class="pw-stats">']
+    for pf in NEAR_PREFS:
+        v = NEAR_STATS[pf]
+        o.append(f'    <div class="pw-stat"><div class="pw-stat-label">{pf}（{v["n"]}コース）平日の最安・中央値</div><div class="pw-stat-num">¥{v["med_wk"]:,}</div><div class="pw-stat-sub">土日祝の中央値 ¥{v["med_we"]:,}（{v["n_we"]}コース）。平日の最安は{v["min"]["name"]}の ¥{v["min"]["wk"]:,}。</div></div>')
+    o += ['  </div>',
+          f'  <p style="font-size:12.5px;color:var(--muted);max-width:860px;margin-top:10px;">※ 福岡県の{N}コース（平日の中央値 ¥{s["med_wk"]:,}）はじゃらんだけの値なので、調べ方が少し違います。近県は高速代と移動時間もかかります。'
+          + "".join(f'ショートコースの<a href="{r["file"]}">{r["name"]}</a>（9ホール・パー{r["par"]}）は中央値に入れていません。' for r in NEAR if r["short"]) + '</p>',
+          '  <div class="pw-filter" role="group" aria-label="県で絞り込む" data-target="pw-near"><button class="on" data-area="">すべて</button>'
+          + "".join(f'<button data-area="{a}">{a}</button>' for a in NEAR_PREFS) + '</div>',
+          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-near"><thead><tr><th>コース</th><th>県・市町</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
+    for r in sorted(NEAR, key=lambda r: (r["wk"], r["name"])):
+        we_cell = Y(r["we"]) if r["we"] else '<span class="pw-flat">空きなし</span>'
+        nm = r["name"] + ('<br><span class="pw-flat" style="font-size:12px;">ショートコース</span>' if r["short"] else
+                          '<br><span class="pw-flat" style="font-size:12px;">9ホールを2周</span>' if r["holes"] == 9 else "")
+        o.append(f'    <tr data-area="{r["pref"]}"><td><a href="{r["file"]}">{nm}</a></td><td>{r["pref"]}・{r["city"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td></tr>')
+    o += ['  </tbody></table></div>',
+          '  <p style="font-size:12.5px;color:var(--muted);margin-top:10px;max-width:860px;">「前回比」は、佐賀は11月28日・大分と熊本は11月29日に同じ方法で調べた値との差です。「空きなし」= 12月4日〜17日に、両サイトとも土日祝の18ホールの空きが見つからなかったコース。'
+          '近県のまとめ: <a href="saga-near-fukuoka.html">福岡から近い佐賀</a>・<a href="oita-from-fukuoka.html">福岡から行く大分</a>・<a href="kumamoto-from-fukuoka.html">福岡から行く熊本</a></p>',
           '</section>', '']
     # 調べ方
     o += ['<section class="section">',
@@ -214,6 +256,7 @@ def body():
           '    <li>じゃらんゴルフの各コースの予約ページを、調査日の翌日から14日分（今回は2026年12月3日〜16日）読み、18ホールのプランの<strong>税込総額</strong>を集めました。</li>',
           '    <li>平日と土日祝それぞれで、いちばん安い額を「最安」としています。ハーフ・薄暮・ナイター・コンペ・年齢や性別を限ったプランは除いています。</li>',
           '    <li>前回は2026年11月20日に、同じ方法で調べた値です（11月20日からの2週間）。</li>',
+          '    <li>佐賀・大分・熊本は、じゃらんと楽天GORAの両方を同じ条件で調べ、安い方を載せています（2026年12月3日に、12月4日〜17日分）。</li>',
           '    <li>毎月はじめに調べ直して、このページを更新します。予約するときの料金は、日付・人数・プランで変わるので、予約サイトで確かめてください。</li>',
           '  </ul>',
           '</section>', '']
@@ -229,6 +272,8 @@ def body():
           '    <a href="fees.html" class="related-card"><span class="related-name">💴 福岡の全コースの料金比較</span><span class="related-arrow">→</span></a>',
           '    <a href="book-fukuoka-cheap.html" class="related-card"><span class="related-name">💰 平日¥8,000以下で回れるコース</span><span class="related-arrow">→</span></a>',
           '    <a href="hub-budget.html" class="related-card"><span class="related-name">🎯 コスパ重視のゴルフ場</span><span class="related-arrow">→</span></a>',
+          '    <a href="saga-near-fukuoka.html" class="related-card"><span class="related-name">🚗 福岡から近い佐賀のゴルフ場</span><span class="related-arrow">→</span></a>',
+          '    <a href="oita-from-fukuoka.html" class="related-card"><span class="related-name">♨️ 福岡から行く大分のゴルフ場</span><span class="related-arrow">→</span></a>',
           '    <a href="/" class="related-card"><span class="related-name">🏠 福岡の全50コースを比べる</span><span class="related-arrow">→</span></a>',
           '  </div>', '</section>', '',
           '<footer>', '  ⛳ 福岡ゴルフ場ガイド ｜ Fukuoka Golf Guide<br>', '  <small><a href="/">トップへ戻る</a></small>',
@@ -239,12 +284,14 @@ def body():
           '  (function(){',
           "    var btn = document.getElementById('btt');",
           "    window.addEventListener('scroll', function(){ btn.classList.toggle('show', window.scrollY > 400); }, {passive:true});",
-          "    var bs = document.querySelectorAll('.pw-filter button');",
-          "    bs.forEach(function(b){ b.addEventListener('click', function(){",
-          "      bs.forEach(function(x){ x.classList.toggle('on', x === b); });",
-          "      var a = b.getAttribute('data-area');",
-          "      document.querySelectorAll('.pw-table tbody tr').forEach(function(tr){ tr.style.display = (!a || tr.getAttribute('data-area') === a) ? '' : 'none'; });",
-          "    }); });",
+          "    document.querySelectorAll('.pw-filter').forEach(function(g){",
+          "      var bs = g.querySelectorAll('button'), t = document.getElementById(g.getAttribute('data-target'));",
+          "      bs.forEach(function(b){ b.addEventListener('click', function(){",
+          "        bs.forEach(function(x){ x.classList.toggle('on', x === b); });",
+          "        var a = b.getAttribute('data-area');",
+          "        t.querySelectorAll('tbody tr').forEach(function(tr){ tr.style.display = (!a || tr.getAttribute('data-area') === a) ? '' : 'none'; });",
+          "      }); });",
+          "    });",
           '  })();',
           '</script>', '',
           '<!-- site-search-v1 --><script src="site-search.js" defer></script>',

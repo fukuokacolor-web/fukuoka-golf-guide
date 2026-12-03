@@ -9,7 +9,8 @@
 - **book-fukuoka-cheap.html** (`scripts/rebuild_cheap_guide.py` を直して再実行): ¥8,000以下 **11→9コース**・最安 ¥5,400 (竜王)・title「…9コース【12月の実勢料金】」。スクリプトの修正: 除外を CLAUDE.md §9.4 の公式のみ10・楽天のみ6に / 取得日が古いキャッシュ値を混ぜない / 所在地はコースページの JSON-LD を優先 (course_data.json は古い) / FAQ の「楽天は機械確認できない」「10月の確認時点」を修正 / ヒーロー写真をゴルフ場の写真に (スクリプトに saitozaki-bridge が書き込まれていた)
 - 「11コース」のリンク文を9に (`scripts/fix_cheap_link_counts_2026_12.py`: solo・tomorrow・guide-index・hub-budget・sitemap-guide)。**index.html の「11コース比較」2か所と本文のランキング (11/1) は 12/7 のトップ測定後に直す**
 - 脇田温泉ページの写真 alt が「かほ…編集部撮影。福岡県の緑の風景。…」と混ざっていたのを修正。`build_wakita_wakamiya_page_2026_12.py` の写真も kaho-play-1 に (**このビルダーは料金文が 11/20 のままなので再実行しない**・再実行するなら料金文を 12/2 に直してから)
-- 残り: **book-fukuoka-afternoon.html** (11/1 の午後スルー調査のまま・`rewrite_afternoon_2026_11.py` は11月の値の埋め込み) → 12/3 の `thru_plans_2026-12.json` で書き直す
+- ✅ **book-fukuoka-afternoon.html** を12月の実データで書き直し (`scripts/rewrite_afternoon_2026_12.py`・`46bc0a6`・本番確認済): `thru_plans_2026-12.json` (じゃらん 12/3〜16 + 楽天GORA 12/4〜17・予約できる35コース)。**午後スルーあり5コース** (平日 皐月竜王 ¥7,000〜・チサン遠賀 ¥8,200〜・レイクサイド ¥9,400〜・北九州 ¥9,500〜／土日祝のみ 久山 ¥13,980〜) + 平日午前スルー¥8,000以下の かほ ¥7,490・セントラル ¥7,990。金額は両サイトの表示総額の最安・カードにサイト別の日数。固定ボタン→皐月竜王。ヒーロー写真 golf-mountain (出所不明) → chisan-onga-play-5。guide-index・sitemap-guide のリンク文も更新。**来月は COURSES の値を新しい scan で書き換え、冪等チェックの文字列 (「12月は5コースで設定あり」) も変えて実行**
+- 残り: area-fukuokacity・hub-budget の午後スルー文は「11月前半のじゃらんでは…」と日付つきのまま (誤りではない)・index の午後スルー FAQ は 12/7 にまとめて
 
 ### 💴 2026-12-03 エリア・ハブ本文の数字を 12/2 の料金に — `scripts/fix_area_hub_text_2026_12.py`
 - 11/20 のまま残っていた本文・統計・FAQ・meta を 12/2 じゃらん (カードと同じ値) に。エリア5・ハブ (初心者・コスパ)・外国人向け・脇田温泉×WAKAMIYA

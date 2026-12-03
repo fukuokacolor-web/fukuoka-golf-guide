@@ -15,6 +15,7 @@
 
 ### 🏠 2026-12-03 トップに近県29コースの一覧 (オーナー指示)
 - `scripts/add_near_courses_list_2026_12.py` (MARKER near-courses-list-v1): index.html JA の「全50コース一覧」の直後に「福岡から行ける 佐賀・大分・熊本のゴルフ場 29コース」(id=near-courses-ja)。県見出し→ saga-near / oita-from / kumamoto-from、コース名→各コースページ、市町村は各県 json の city。下に price-watch#near へのリンク。H1・title は触っていない (12/7 のトップ効果測定は title/H1 の変更が対象。内部リンク追加が少し混ざる点は判定時に注記)
+- **★ 12/7 の測定のあとにやる (オーナー了承済み 12/3)**: トップの title を「福岡のゴルフ場一覧50コース＋佐賀・大分・熊本29コース｜料金・エリアで比較【2026年版】」に変える。「福岡のゴルフ場」は先頭に残す (主KW「福岡 ゴルフ場」「福岡ゴルフ場」)。「福岡から行けるゴルフ場」を主役にしない (県外サイトに見えるため)。og:title・meta description も合わせ、H1 は据え置き。変えた日を GSC の比較開始日として記録
 
 ### 💴 2026-12-03 佐賀・大分・熊本の料金を更新 (33ページ) — `1d34e62`
 - jalan_floor 27 件・gora_floor 29 件を 12/3 に取得 (12/4〜12/17) → 既存 builder 7本 (saga/oita/kumamoto の course_pages・near/meimon・from) を `--apply`。変わったのは料金と日付だけ

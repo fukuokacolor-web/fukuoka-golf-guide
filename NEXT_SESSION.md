@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 📷 2026-12-03 ゴルフ場以外の写真をやめた (オーナー「できれば、ゴルフ場以外の写真を使わないで」)
+- 桜並木・森・糸島の海・鳥居・市街・草原など14枚 (itoshimatorii / spring-forest / fukuoka-overview / sakura-road / sakura-river / fukuoka-bay / itoshima-sea / itoshima-bay / keya-waves / saitozaki-bridge / island-view / aso-grassland / keya-rocks / sakura-blue) を全ページ (127) から外した。ヒーロー・カード背景・og:image・季節ページ・旅行ページすべて
+- `scripts/replace_stock_photos_2026_12.py`: 代わりは**オーナー撮影の6コースの写真だけ** (チサン遠賀・かほ・久留米・ミッション・小郡・センチュリー)。1枚ずつ対応 (例 sakura-road→kurume-fairway)。そのコース自身のページ・カードはそのコースの写真。ほかは alt / aria-label を「イメージ写真（{撮影場所}・編集部撮影。{コース}の写真ではありません）」に (EN/KO も)
+- **使わない写真**: 北九州・西戸崎・福岡国際・志摩シーサイドの写真 (提供者がそのコースのページ用に許可)・golf-mountain (出どころ不明)。料理の写真 (travel.html の bikkuri / ganso) はお店の紹介なので残した
+- ⚠️ `course_data.json` (上書き禁止) には古い写真名が残っている → これを読んでページを作り直すスクリプトを回すと戻る。新しいページ・新しいスクリプトでもゴルフ場以外の写真は使わない
+
 ### 🌤️ 2026-12-03 「午後スルー」のひな形表記を実データで直した (40コース・3言語)
 - 残っていた「WAKAMIYA の午後スルー 設定日限定・コスパ最強」カードを調べたら、同じひな形が16コースの価格カード・40コースの「プレースタイル」欄・特徴リストに残っていた
 - データ: `scripts/scan_thru_plans_2026_12.py` → `thru_plans_2026-12.json` (じゃらん 12/3〜16 は 12/2 取得のキャッシュ・楽天 12/4〜17 は 12/3 取得。プラン名に「スルー」)。**午後スルーがあったのは チサン遠賀・久山・北九州・レイクサイド・皐月竜王 の5コースだけ** (11月前半の調査と同じ顔ぶれ)。午前・早朝・時間指定なしのスルーのみ14コース・スルーなし21コース (公式のみ5コースを含む・公式のみページの c_id は「近くのコース」枠のものなので使わない)

@@ -156,7 +156,7 @@ html = f"""<!DOCTYPE html>
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
   <meta property="og:title" content="福岡から行く熊本のゴルフ場（荒尾・南関・玉名・山鹿）">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/chisan-onga-play-1.webp">
+  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/trial-minamiaso-play-6.webp">
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {{"@type":"ListItem","position":1,"name":"福岡ゴルフ場ガイド","item":"https://fukuoka-golf-guide.com/"}},
@@ -170,7 +170,7 @@ html = f"""<!DOCTYPE html>
 <body>{disclosure}<a href="/" class="back-link">← Top</a>
 
 <section class="hero">
-  <img class="hero-photo" src="images/chisan-onga-play-1.webp" alt="イメージ写真（福岡県のチサンカントリークラブ遠賀・編集部撮影）" fetchpriority="high">
+  <img class="hero-photo" src="images/trial-minamiaso-play-6.webp" alt="イメージ写真（熊本県のトライアルゴルフ＆リゾート 南阿蘇コース・編集部撮影）" fetchpriority="high">
   <div class="hero-img"></div>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Kumamoto Courses from Fukuoka</div>

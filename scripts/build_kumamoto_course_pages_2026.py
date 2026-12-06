@@ -23,7 +23,15 @@ EMBEDS = _OV.get("embeds", {})  # 公式埋め込み (風景中心・編集部�
 HUB = "kumamoto-from-fukuoka.html"
 AREA = {"arao": ("荒尾・南関", HUB, ("area-chikugo.html", "筑後・大牟田エリア（福岡県）")),
         "tamana": ("玉名・和水", HUB, ("area-chikugo.html", "筑後・大牟田エリア（福岡県）")),
-        "yamaga": ("山鹿", HUB, ("area-chikugo.html", "筑後・八女エリア（福岡県）"))}
+        "yamaga": ("山鹿", HUB, ("area-chikugo.html", "筑後・八女エリア（福岡県）")),
+        "aso": ("阿蘇", HUB, None)}
+# 編集部が実際にプレーしたコースの写真 (オーナー撮影・2026-12-06 受領・位置情報なしの WebP)。ホール番号や距離は書かない (§7)
+OWN = {"trial-minamiaso": [(f"trial-minamiaso-play-{i}.webp", t) for i, t in enumerate([
+    "松の木と山を背にしたティーインググラウンド", "阿蘇の山並みが正面に見えるティー", "紅葉の木と杉林に囲まれたグリーン",
+    "カート道に沿って奥へ伸びるホール", "杉林と山が水面に映る池", "青空の下の池とグリーン（奥に阿蘇の山並み）",
+    "山を背にしたフェアウェイ", "起伏のあるフェアウェイと山", "マウンドの多いホール",
+    "両側に林が続くホール", "池の横をカート道が通るホール", "杉林の向こうに山が見えるホール",
+    "池の横を抜けてグリーンへ向かうフェアウェイ", "杉林に挟まれたティー", "林の間をまっすぐ伸びるホール"], 1)]}
 OPEN_FIX = {}
 PHOTOS = [("kaho-play-1.webp", "福岡県のかほゴルフクラブ"), ("chisan-onga-play-1.webp", "福岡県のチサンカントリークラブ遠賀"),
           ("kaho-play-2.webp", "福岡県のかほゴルフクラブ"), ("chisan-onga-play-2.webp", "福岡県のチサンカントリークラブ遠賀"),
@@ -133,6 +141,18 @@ def page(slug, c, idx):
     f, days, per, checked = floor(c)
     area_name, hub, fk = AREA[c["area"]]
     photo, photo_alt = PHOTOS[idx % len(PHOTOS)]
+    own = OWN.get(slug)
+    hero_alt = f"イメージ写真（{photo_alt}・編集部撮影。{c['name']}の写真ではありません）"
+    play_html = ""
+    if own:
+        photo = own[1][0]
+        hero_alt = f"{c['name']}（編集部撮影）"
+        figs = "".join(f'<figure style="margin:0;"><img src="images/{fn}" alt="{c["name"]}：{cap}（編集部撮影）" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;"><figcaption style="font-size:12px;color:var(--muted);margin-top:4px;">{cap}</figcaption></figure>' for fn, cap in own)
+        play_html = ('<section class="section section-sand"><div class="sec-eyebrow">— Play Report</div>'
+                     '<h2 class="sec-title">編集部が実際にプレーしました。</h2>'
+                     '<p class="sec-desc"><span style="display:inline-block;background:var(--forest-dark);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;">🏌️ 一次体験・編集部が実際にプレー</span>'
+                     f'{c["name"]}を編集部が回ったときに撮った写真です（{len(own)}枚・すべて編集部撮影）。</p>'
+                     f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;">{figs}</div></section>')
     nine = c["holes"] == "9"
     cy, cm, cd_ = checked.split("-")
     checked_ja = f"{int(cy)}年{int(cm)}月{int(cd_)}日"
@@ -151,7 +171,7 @@ def page(slug, c, idx):
     row("所在地", c["addr"], "楽天GORA")
     spec = f"{c['holes']}ホール・パー{c['par']}・{c['yard']}ヤード" if c["yard"] else None
     row("コース", spec, "楽天GORA")
-    row("タイプ", "・".join(x for x in [c["kind"], c["slope"]] if x), "楽天GORA")
+    row("タイプ", "・".join(x for x in [c["kind"], c["slope"]] if x and x != "その他"), "楽天GORA")
     row("グリーン", "・".join(x for x in [c["greens"], c["green"]] if x), "楽天GORA")
     if "設計" in vfacts:
         row("設計", vfacts["設計"]["value"], vfacts["設計"]["source"])
@@ -234,6 +254,9 @@ def page(slug, c, idx):
     lead = (f"{c['city']}にある{c['holes']}ホールのコースです。{sites}で直近14日に空きがあったのは{days}日{few}。"
             if days else f"{c['city']}にある{c['holes']}ホールのコースです。")
     title = f"{c['name']}｜料金・予約・アクセス（熊本県{c['city']}）"
+    if own:
+        title = f"{c['name']}｜編集部の実プレー写真・料金・アクセス（熊本県{c['city']}）"
+        lead = lead + "編集部が実際にプレーしたときの写真も載せています。"
     desc = (f"{c['name']}（熊本県{c['city']}）の料金と予約。{sites}の直近14日の18ホール最安"
             f"（平日{yen(f['weekday'])}・土日祝{yen(f['weekend'])}、{checked_ja}確認）、コース情報、アクセスを出典つきでまとめました。")
     url = f"https://fukuoka-golf-guide.com/course-kumamoto-{slug}.html"
@@ -286,7 +309,7 @@ def page(slug, c, idx):
 <body>{disclosure}<a href="{hub}" class="back-link">← 熊本のコース一覧</a>
 
 <section class="hero">
-  <img class="hero-photo" src="images/{photo}" alt="イメージ写真（{photo_alt}・編集部撮影。{c['name']}の写真ではありません）" fetchpriority="high">
+  <img class="hero-photo" src="images/{photo}" alt="{hero_alt}" fetchpriority="high">
   <div class="hero-img"></div>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Kumamoto · {area_name}</div>
@@ -308,6 +331,8 @@ def page(slug, c, idx):
 </section>
 
 {facts_html}
+
+{play_html}
 
 <section class="section">
   <div class="sec-eyebrow">— Green Fee</div>

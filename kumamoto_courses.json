@@ -286,6 +286,39 @@
     "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430011"
    },
    "checked": "2026-11-29"
+  },
+  "trial-minamiaso": {
+   "name": "トライアルゴルフ＆リゾート 南阿蘇コース（旧 南阿蘇カントリークラブ）",
+   "city": "阿蘇郡南阿蘇村",
+   "area": "aso",
+   "jalan_id": "02437",
+   "rakuten_cid": "430039",
+   "addr": "熊本県阿蘇郡南阿蘇村大字河陰5254番地",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,888",
+   "kind": "その他",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "109",
+   "design": "戸張捷",
+   "rating": null,
+   "access": [
+    "九州自動車道・熊本 30km以内",
+    "九州自動車道・益城熊本空港 25km以内"
+   ],
+   "open": "1995年9月1日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：7打席 / 距離：10ヤード / 料金：30球 \\200 / 使用球：レンジボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02437/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/430039"
+   },
+   "checked": "2026-11-29"
   }
  }
 }

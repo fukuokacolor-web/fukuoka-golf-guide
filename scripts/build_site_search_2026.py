@@ -46,7 +46,7 @@ KANA = {  # slug: 読み (ひらがな)
     "kumamoto-kodaisan": "きゅうしゅうごるふくらぶ しょうだいさんこーす", "kumamoto-greenland": "ぐりーんらんどりぞーとごるふこーす",
     "kumamoto-forest-nankan": "ふぉれすとなんかんごるふくらぶ なかきゅうしゅうかんとりーくらぶ", "kumamoto-tsukasa-kikusui": "つかさきくすいごるふくらぶ",
     "kumamoto-tsukasa-royal": "つかさろいやるごるふくらぶ", "kumamoto-tamana": "たまなかんとりーくらぶ", "kumamoto-kao": "かおごるふくらぶ",
-    "kumamoto-kahoku": "かほくごるふくらぶ",
+    "kumamoto-kahoku": "かほくごるふくらぶ", "kumamoto-trial-minamiaso": "とらいあるごるふあんどりぞーと みなみあそこーす みなみあそかんとりーくらぶ",
 }
 ALIAS = {  # slug: 略称・旧名・よく使われる呼び方
     "aburayama": "油山 ララヒルズ 油山ゴルフクラブ ショートコース", "fukuokacc": "福岡CC 和白", "fukuokakokusai": "福岡国際 国際カントリー",
@@ -56,7 +56,7 @@ ALIAS = {  # slug: 略称・旧名・よく使われる呼び方
     "lakeside": "レイクサイド", "century": "センチュリー", "pheasant": "フェザント", "chisan-onga": "チサン 遠賀", "jruchino": "JR内野 内野",
     "saga-bridgestone": "ブリヂストン ブリジストン", "saga-sagacc": "佐賀CC", "oita-jyoujima": "城島高原 城島", "oita-laurel-hita": "ローレル 日田",
     "oita-kuju": "久住 くじゅう", "oita-sunnyhill": "サニーヒル", "oita-beppu": "別府GC 鶴見",
-    "kumamoto-kodaisan": "小岱山 九州GC 荒尾", "kumamoto-greenland": "グリーンランド 荒尾", "kumamoto-forest-nankan": "南関 中九州", "kumamoto-tsukasa-kikusui": "菊水 和水", "kumamoto-tsukasa-royal": "司 玉名", "kumamoto-kao": "KAO 山鹿 鹿央",
+    "kumamoto-kodaisan": "小岱山 九州GC 荒尾", "kumamoto-greenland": "グリーンランド 荒尾", "kumamoto-forest-nankan": "南関 中九州", "kumamoto-tsukasa-kikusui": "菊水 和水", "kumamoto-tsukasa-royal": "司 玉名", "kumamoto-kao": "KAO 山鹿 鹿央", "kumamoto-trial-minamiaso": "トライアル 南阿蘇 阿蘇 南阿蘇CC",
 }
 # 各ページ下部の「季節のおすすめ・新着」(2026-11-29 追加・オーナー案)。季節が変わったらここを書き換えて再生成する。
 FEATURED = [  # (ファイル, 見出し, 説明, ラベル, 日付)
@@ -103,9 +103,9 @@ def page_info(f):
     name = re.sub(r"<[^>]+>", "", name).strip()
     loc = re.search(r'"addressLocality"\s*:\s*"([^"]+)"', b)
     t = re.search(r"<title>(.*?)</title>", b, re.S).group(1)
-    pref = re.search(r"（((?:佐賀県|大分県)[^）]+)）", t)
+    pref = re.search(r"（((?:佐賀県|大分県|熊本県)[^）]+)）", t)
     sub = pref.group(1) if pref else (loc.group(1) if loc else "")
-    if sub and not sub.startswith(("佐賀県", "大分県", "福岡県")):
+    if sub and not sub.startswith(("佐賀県", "大分県", "熊本県", "福岡県")):
         sub = "福岡県" + sub
     return name, sub
 

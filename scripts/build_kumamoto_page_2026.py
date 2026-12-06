@@ -198,6 +198,15 @@ html = f"""<!DOCTYPE html>
 
 {"".join(sections)}
 
+<section class="section section-pale" id="aso">
+  <div class="sec-eyebrow">— Aso</div>
+  <h2 class="sec-title">番外編：阿蘇は編集部が回った1コース。</h2>
+  <p class="sec-desc">阿蘇は福岡から離れるため一覧には入れていませんが、編集部が実際にプレーした南阿蘇村のコースを、写真つきで別ページにまとめました。</p>
+  <div class="sn-grid"><div class="sn-card"><div class="sn-name">トライアルゴルフ＆リゾート 南阿蘇コース <a href="course-kumamoto-trial-minamiaso.html" style="font-size:12.5px;font-weight:700;color:#1a5fa0;">コース詳細 →</a></div>
+  <a href="course-kumamoto-trial-minamiaso.html"><img src="images/trial-minamiaso-play-2.webp" alt="トライアルゴルフ＆リゾート 南阿蘇コース（編集部撮影）" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:8px;display:block;"></a>
+  <p style="font-size:13px;color:var(--muted);margin:6px 0 0;">阿蘇郡南阿蘇村・18ホール（旧 南阿蘇カントリークラブ）。編集部撮影の写真15枚。</p></div></div>
+</section>
+
 <section class="section section-warm">
   <div class="sec-eyebrow">— Notes</div>
   <h2 class="sec-title">料金と情報について。</h2>
@@ -205,7 +214,7 @@ html = f"""<!DOCTYPE html>
     <li>料金は{CHECKED_JA}に、じゃらん・楽天GORAの予約カレンダーで確認した直近14日（{PERIOD}）の18ホール最安（税込総額）です。両サイトのうち安い方を載せています。団体向け（〇組〇名以上）・年齢や性別の限定・ハーフや薄暮のプランは除いています。プランの条件（人数・昼食・時間帯）は予約画面で確認してください。</li>
     <li>住所・ホール数・距離・パー・最寄りICは楽天GORAのコース情報によります。</li>
     <li>「温泉」と書いたのは、楽天GORAの施設情報とじゃらんのコース情報の両方に温泉ありと書かれているコースです。</li>
-    <li>熊本市・菊池・阿蘇・天草など、福岡から離れるコースは今回は載せていません。植木カントリークラブは、楽天GORAに直近の空きがなく、じゃらんにも掲載がないため載せていません。</li>
+    <li>熊本市・菊池・阿蘇・天草など、福岡から離れるコースは一覧に入れていません（阿蘇は、編集部が回った南阿蘇コースだけ番外編で紹介しています）。植木カントリークラブは、楽天GORAに直近の空きがなく、じゃらんにも掲載がないため載せていません。</li>
     <li>KAOゴルフ倶楽部はじゃらんに掲載がないため、料金は楽天GORAだけで見ています。</li>
   </ul>
 </section>

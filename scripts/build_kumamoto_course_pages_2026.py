@@ -339,9 +339,7 @@ def page(slug, c, idx):
   <table class="sc-table"><tbody>{"".join(rows)}</tbody></table>
 </section>
 
-{facts_html}
-
-{play_html}
+{facts_html}{play_html}
 
 <section class="section">
   <div class="sec-eyebrow">— Green Fee</div>

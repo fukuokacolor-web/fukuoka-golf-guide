@@ -153,7 +153,7 @@ def page(slug, c, idx):
         photo = own[1][0]
         hero_alt = f"{c['name']}（編集部撮影）"
         figs = "".join(f'<figure style="margin:0;"><img src="images/{fn}" alt="{c["name"]}：{cap}（編集部撮影）" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;"><figcaption style="font-size:12px;color:var(--muted);margin-top:4px;">{cap}</figcaption></figure>' for fn, cap in own)
-        play_html = ('<section class="section section-sand"><div class="sec-eyebrow">— Play Report</div>'
+        play_html = ('<section class="section section-sand" id="report"><div class="sec-eyebrow">— Play Report</div>'
                      '<h2 class="sec-title">編集部が実際にプレーしました。</h2>'
                      '<p class="sec-desc"><span style="display:inline-block;background:var(--forest-dark);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;">🏌️ 一次体験・編集部が実際にプレー</span>'
                      f'{c["name"]}を編集部が回ったときに撮った写真です（{len(own)}枚・すべて編集部撮影）。</p>'

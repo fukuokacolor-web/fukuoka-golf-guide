@@ -32,6 +32,11 @@ OWN = {"trial-minamiaso": [(f"trial-minamiaso-play-{i}.webp", t) for i, t in enu
     "山を背にしたフェアウェイ", "起伏のあるフェアウェイと山", "マウンドの多いホール",
     "両側に林が続くホール", "池の横をカート道が通るホール", "杉林の向こうに山が見えるホール",
     "池の横を抜けてグリーンへ向かうフェアウェイ", "杉林に挟まれたティー", "林の間をまっすぐ伸びるホール"], 1)]}
+# 編集部 (オーナー) の感想。オーナーの言葉をそのまま要約 (2026-12-06 受領)
+OWN_NOTE = {"trial-minamiaso": ("2026年12月5日", [
+    ("紅葉がきれい", "コースのまわりの木が色づいていて、紅葉がきれいでした。"),
+    ("グリーンの整備がよくなった", "去年も回りましたが、去年と比べてグリーンの整備がしっかりできていました。"),
+    ("フェアウェイは狭め", "全体的にフェアウェイは狭い印象です。ティーショットの方向には気をつけたいコースです。")])}
 OPEN_FIX = {}
 PHOTOS = [("kaho-play-1.webp", "福岡県のかほゴルフクラブ"), ("chisan-onga-play-1.webp", "福岡県のチサンカントリークラブ遠賀"),
           ("kaho-play-2.webp", "福岡県のかほゴルフクラブ"), ("chisan-onga-play-2.webp", "福岡県のチサンカントリークラブ遠賀"),
@@ -152,7 +157,11 @@ def page(slug, c, idx):
                      '<h2 class="sec-title">編集部が実際にプレーしました。</h2>'
                      '<p class="sec-desc"><span style="display:inline-block;background:var(--forest-dark);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:6px;">🏌️ 一次体験・編集部が実際にプレー</span>'
                      f'{c["name"]}を編集部が回ったときに撮った写真です（{len(own)}枚・すべて編集部撮影）。</p>'
-                     f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;">{figs}</div></section>')
+                     + (lambda n: (f'<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 18px;max-width:820px;">'
+                                   f'<div style="font-weight:700;color:var(--forest-dark);margin-bottom:6px;">体験メモ（{n[0]}にプレー）</div><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.9;">'
+                                   + "".join(f'<li><strong>{h}</strong>：{t}</li>' for h, t in n[1])
+                                   + '</ul><p style="font-size:12px;color:var(--muted);margin:8px 0 0;">編集部が回った日の個人の感想です。季節やコースの状態によって変わります。</p></div>') if n else "")(OWN_NOTE.get(slug))
+                     + f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;">{figs}</div></section>')
     nine = c["holes"] == "9"
     cy, cm, cd_ = checked.split("-")
     checked_ja = f"{int(cy)}年{int(cm)}月{int(cd_)}日"
@@ -255,7 +264,7 @@ def page(slug, c, idx):
             if days else f"{c['city']}にある{c['holes']}ホールのコースです。")
     title = f"{c['name']}｜料金・予約・アクセス（熊本県{c['city']}）"
     if own:
-        title = f"{c['name']}｜編集部の実プレー写真・料金・アクセス（熊本県{c['city']}）"
+        title = f"{c['name']}｜実プレーレビュー・写真・料金・アクセス（熊本県{c['city']}）" if slug in OWN_NOTE else f"{c['name']}｜編集部の実プレー写真・料金・アクセス（熊本県{c['city']}）"
         lead = lead + "編集部が実際にプレーしたときの写真も載せています。"
     desc = (f"{c['name']}（熊本県{c['city']}）の料金と予約。{sites}の直近14日の18ホール最安"
             f"（平日{yen(f['weekday'])}・土日祝{yen(f['weekend'])}、{checked_ja}確認）、コース情報、アクセスを出典つきでまとめました。")

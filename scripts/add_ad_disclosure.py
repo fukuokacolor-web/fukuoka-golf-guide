@@ -31,7 +31,7 @@ SNIPPET = (
     '.ad-disclosure strong{color:#333;}.ad-disclosure a{color:#555;text-decoration:underline;}'
     'body>.back-link,body>.lang-switcher{top:46px;}'
     # 900px 以下は1行に収める (説明文と英韓は省略・固定ボタンと重ならない高さに)
-    '@media (max-width:900px){.ad-disclosure{font-size:11px;padding:7px 12px;}.ad-disclosure .ad-d-long{display:none;}}'
+    '@media (max-width:900px){.ad-disclosure{font-size:11px;padding:7px 12px;}.ad-disclosure .ad-d-long{display:none;}body>.back-link,body>.lang-switcher{position:absolute;}}'
     '</style>\n'
     '<div class="ad-disclosure" role="note"><strong>【PR】</strong>本ページはアフィリエイト広告を含みます。'
     '<span class="ad-d-long">掲載している予約サイト等のリンクから予約・購入されると、当サイトに報酬が支払われる場合があります。</span>'

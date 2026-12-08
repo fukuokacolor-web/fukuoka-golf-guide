@@ -134,6 +134,23 @@ gcards = "".join(
     f'<div class="ye-card-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安 <strong>{yen(x["days"][DATES[3]]["low"])}〜</strong>（{"・".join(x["days"][DATES[3]]["sites"])}）</div>'
     f'<div class="ye-card-btns">{btns(x)}</div></div>' for x in g)
 
+
+# --- 先頭の早見 (元日の安い3コース・SNS から来て1画面目しか見ない人向け・2026-12-08) ---
+def quick_btns(x, d):
+    b = []
+    if "じゃらん" in x["days"][d]["sites"]:  # じゃらんはその日付のページへ
+        b.append(f'<a href="{jalan_url(x["jalan"], d)}" class="ye-btn ye-jal" target="_blank" rel="nofollow sponsored noopener">じゃらんで1/1の空きを見る →</a>')
+    if "楽天" in x["days"][d]["sites"]:
+        b.append(f'<a href="{rakuten_url(x["rakuten"])}" class="ye-btn ye-rak" target="_blank" rel="nofollow sponsored noopener">楽天GORA →</a>')
+    return "".join(b)
+
+
+quick_html = "".join(
+    f'<li class="yq-item"><span class="yq-rank">{i}</span><div><a class="yq-name" href="course-{x["slug"]}.html">{x["name"]}</a>'
+    f'<div class="yq-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安</div></div>'
+    f'<div class="yq-price">{yen(x["days"][DATES[3]]["low"])}<small>〜</small></div>'
+    f'<div class="yq-btns">{quick_btns(x, DATES[3])}</div></li>' for i, x in enumerate(g[:3], 1))
+
 # --- エリア別 ---
 area_html = []
 for a in AREA_ORDER:
@@ -208,6 +225,20 @@ EXTRA_CSS = """
     .ye-area-box a { color:var(--ocean-dark); font-weight:700; }
     .ye-note { font-size:13.5px; line-height:1.9; color:var(--charcoal); max-width:820px; }
     .ye-note li { margin-bottom:6px; }
+    .yq { max-width:1100px; margin:0 auto; padding:20px 16px 8px; }
+    .yq-h { font-size:17px; font-weight:700; margin:0 0 4px; }
+    .yq-sub { font-size:12px; color:var(--muted); margin:0 0 12px; }
+    .yq-list { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+    .yq-item { display:grid; grid-template-columns:32px 1fr auto; gap:4px 10px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .yq-rank { grid-row:span 2; font-weight:700; font-size:20px; color:var(--forest-dark); text-align:center; }
+    .yq-name { font-weight:700; font-size:15px; color:var(--forest-dark); }
+    .yq-meta { font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .yq-price { font-weight:700; font-size:20px; white-space:nowrap; }
+    .yq-price small { font-size:12px; font-weight:400; }
+    .yq-btns { grid-column:2/4; display:flex; flex-wrap:wrap; gap:6px; }
+    .yq-btns .ye-btn { font-size:13px; padding:9px 12px; border-radius:999px; margin:0; }
+    .yq-more { display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--ocean-dark); }
+    a.hero-badge { color:#fff; text-decoration:none; }
   </style>"""
 
 html = f"""<!DOCTYPE html>
@@ -256,11 +287,18 @@ html = f"""<!DOCTYPE html>
     <h1 class="hero-title">年末年始に、福岡で回れるゴルフ場。<br>12/29〜1/3 の空き{N}コース。</h1>
     <p class="hero-sub">2026年12月29日〜2027年1月3日に、じゃらん・楽天GORAでネット予約できるコースを日付ごとにまとめました。空きと料金は{CHECKED}に両サイトの予約カレンダーで確認した18ホールの最安（税込総額）です。</p>
     <div class="hero-badges">
-      <span class="hero-badge">📅 6日間の空き一覧</span>
-      <span class="hero-badge">🎍 元日 {n_ganjitsu}コース</span>
-      <span class="hero-badge">💴 最安 {yen(low_all)}〜</span>
+      <a class="hero-badge" href="#avail">📅 6日間の空き一覧</a>
+      <a class="hero-badge" href="#ganjitsu">🎍 元日 {n_ganjitsu}コース</a>
+      <a class="hero-badge" href="#avail">💴 最安 {yen(low_all)}〜</a>
     </div>
   </div>
+</section>
+
+<section class="yq ftv-cta-strip" aria-label="元日に回れる安い3コース">
+  <h2 class="yq-h">元日（1/1）に回れる安い3コース</h2>
+  <p class="yq-sub">{CHECKED}確認・18ホールの最安（税込総額）。空きは日々変わるので、予約画面で最新をご確認ください。</p>
+  <ol class="yq-list">{quick_html}</ol>
+  <a class="yq-more" href="#avail">12/29〜1/3 の{N}コースの空き一覧を見る ↓</a>
 </section>
 
 <div class="stats-band">
@@ -272,7 +310,7 @@ html = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<section class="section">
+<section class="section" id="avail">
   <div class="sec-eyebrow">— Availability</div>
   <h2 class="sec-title">日付ごとの空き（18ホール）。</h2>
   <p class="sec-desc">○ はじゃらんか楽天GORAに空きがあった日で、金額はその日の18ホール最安（税込総額）です。空きの多い順に並べています。マスの「じゃらん」「楽天」を押すと予約ページに移動します（じゃらんはその日付のページ）。日ごとの空き：{day_line}。表は縦横にスクロールでき、日付とコース名は固定されます。</p>
@@ -280,7 +318,7 @@ html = f"""<!DOCTYPE html>
   <p class="sec-desc" style="margin-top:14px;margin-bottom:0;font-size:13px;">ハーフ・薄暮・コンペ・年齢や会員の限定プランは除いています。最安だったのは {low_row["name"]}（{LABEL[low_row["low_d"]]}・{yen(low_row["low"])}〜）。</p>
 </section>
 
-<section class="section section-warm">
+<section class="section section-warm" id="ganjitsu">
   <div class="sec-eyebrow">— New Year's Day</div>
   <h2 class="sec-title">元日（1/1）に予約できる{n_ganjitsu}コース。</h2>
   <p class="sec-desc">1月1日に空きがあったコースを、安い順に並べました。</p>

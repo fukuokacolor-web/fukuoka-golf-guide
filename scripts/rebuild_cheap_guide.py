@@ -137,6 +137,38 @@ def tr(i, r):
             f'<td class="cmp-meta">{we}</td><td>{cta(r, "cmp-cta")}</td></tr>')
 
 
+def quick(rows):  # ヒーロー直後の「平日最安トップ3」早見 (SNS から来て最初の画面しか見ない人向け・2026-12-08)
+    top = rows[:3]
+    li = []
+    for i, r in enumerate(top, 1):
+        tg = tags(r["wk_plan"])
+        btn = (f'<a class="ftv-cta-btn qt-btn" href="{JALAN.format(jid=r["jid"])}" target="_blank" rel="nofollow sponsored noopener">じゃらんで空きを見る →</a>')
+        if r["cid"]:
+            btn += (f'<a class="ftv-cta-btn qt-btn qt-rak" href="{RAKUTEN.format(cid=r["cid"])}" target="_blank" '
+                    f'rel="nofollow sponsored noopener" data-rakcid="{r["cid"]}">楽天GORA →</a>')
+        li.append(f'    <li class="qt-item"><span class="qt-rank">{i}</span><div class="qt-body">'
+                  f'<a class="qt-name" href="course-{r["slug"]}.html">{html.escape(r["name"])}</a>'
+                  f'<div class="qt-meta">{html.escape(r["loc"])}・{md(r["wk_ymd"])}{"・" + tg if tg else ""}</div></div>'
+                  f'<div class="qt-price">{yen(r["wk_total"])}<small>〜</small></div><div class="qt-btns">{btn}</div></li>')
+    tie = [r for r in rows[3:] if r["wk_total"] == top[-1]["wk_total"]]
+    note = (f'{"・".join(html.escape(r["name"]) for r in tie)}も同額（{yen(top[-1]["wk_total"])}）。' if tie else "")
+    return ('<section class="quick-top ftv-cta-strip" aria-label="平日最安トップ3">\n'
+            '  <style>.quick-top{max-width:1100px;margin:0 auto;padding:20px 16px 8px}.qt-h{font-size:17px;font-weight:700;margin:0 0 4px}'
+            '.qt-sub{font-size:12px;color:#666;margin:0 0 12px}.qt-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}'
+            '.qt-item{display:grid;grid-template-columns:32px 1fr auto;gap:4px 10px;align-items:center;background:#fff;border:1px solid #e3ddcf;border-radius:12px;padding:12px}'
+            '.qt-rank{grid-row:span 2;font-weight:700;font-size:20px;color:var(--ocean-dark,#1f4e5f);text-align:center}'
+            '.qt-name{font-weight:700;font-size:15px;color:inherit}.qt-meta{font-size:11.5px;color:#666;margin-top:2px}'
+            '.qt-price{font-weight:700;font-size:20px;white-space:nowrap}.qt-price small{font-size:12px;font-weight:400}'
+            '.qt-btns{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px}'
+            '.qt-btn{display:inline-block;padding:9px 14px;border-radius:999px;background:#e8501a;color:#fff;font-size:13px;font-weight:700;text-decoration:none}'
+            '.qt-rak{background:#bf0000}.qt-more{display:inline-block;margin-top:12px;font-size:13px;font-weight:700}</style>\n'
+            f'  <h2 class="qt-h">平日最安トップ3（じゃらん総額）</h2>\n'
+            f'  <p class="qt-sub">{jdate(max(r["checked"] for r in rows))}確認・直近2週間の平日18ホール。料金は日々変わるので、予約画面で最新をご確認ください。</p>\n'
+            '  <ol class="qt-list">\n' + "\n".join(li) + '\n  </ol>\n'
+            f'  <a class="qt-more" href="#full-table">{note}全{len([r for r in rows if r["wk_total"] <= THRESHOLD])}コースの比較表を見る ↓</a>\n'
+            '</section>\n\n')
+
+
 def build(rows):
     checked = max(r["checked"] for r in rows)
     p0, p1 = rows[0]["period"].split("/")
@@ -191,7 +223,7 @@ def build(rows):
   </div>
 </section>
 
-<div class="stats-band">
+{quick(rows)}<div class="stats-band">
   <div class="stats-band-inner">
     <div class="stats-band-item">
       <div class="stats-band-num">{n}<span class="unit">courses</span></div>
@@ -222,7 +254,7 @@ def build(rows):
   </div>
 </section>
 
-<section class="section section-pale">
+<section class="section section-pale" id="full-table">
   <div class="sec-eyebrow">— Full Comparison</div>
   <h2 class="sec-title">平日{T}以下の{n}コース 安い順比較表。</h2>
   <p class="sec-desc">じゃらんゴルフ・{span}の18ホール最安（総額）。{D}確認。料金は日々変わるため、最新は予約画面でご確認ください。</p>

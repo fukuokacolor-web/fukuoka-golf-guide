@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 📣 2026-12-07〜08 Threads 投稿・A8 予約・格安ページ先頭にトップ3
+- **Threads 投稿 (12/7・オーナー)**: 格安ランキング (book-fukuoka-cheap) の12月最安。12/7 は 119 セッション (11/30 は 61)・Referral 59 (threads)・格安ページ 65表示57人。ただし Referral のエンゲージ率 13.6%・平均1秒 → ほぼ即離脱。click_affiliate は 9 (11/30 は 17)。**12/7〜8 に A8 で予約1件発生** (オーナー報告・プログラムと日時は未確認 → 分かれば経路を GA4 で照合)
+- **対策 (12/8)**: `scripts/rebuild_cheap_guide.py` に `quick(rows)` を追加 → ヒーロー直後に「平日最安トップ3（じゃらん総額）」(順位・コース・市町村・日付/条件・総額・じゃらん/楽天ボタン・同額の注記・`#full-table` へのリンク)。ボタンは `ftv-cta-btn` (GA4 の cta_position=ftv)。スマホで検索欄の直後・1画面目に竜王が見える。**効果は click_affiliate の cta_position=ftv と格安ページのクリック率で見る**
+- Threads で交流する候補 (12/7 調査): toru_n219 (久山)・sasuke_wicky (雷山)・tomipe1258 (北九州CC)・miki_golf2525 / hina.hime.gram (セヴンヒルズ)・__yui_y・fkutsr_yk・ranka._.02・tanaka.4410・satsuki__0520・fukugolf59。コメントにURLは貼らない
+- 次の投稿候補: 年末年始ページ (12/29〜1/3・34コース)
+
 ### 📏 2026-12-07 トップ効果測定 → タイトル変更を実施
 - **測定 (GA4・11/23〜12/6 vs 11/9〜11/22)**: 自然検索セッション 523→**565 (+8%)**・エンゲージ率 68.5→69.2%・平均 58秒→1分04秒。全体 614→788 (Direct 69→157・Referral 8→46 は threads 等)。トップ「/」表示 65→127 (12/6 取得)。**GSC の「福岡 ゴルフ場」順位は未取得** (Chrome のログイン中アカウントに GSC 権限なし・オーナーが GSC を持つアカウントで確認する)
 - **実施**: `python scripts/fix_index_2026_12.py --apply` (title・コスパTop5・FAQ Q1/Q4・筑豊カード・土日祝1.75倍・11→9コース) + og:title・meta description・og:description に「佐賀・大分・熊本の29コース」を追記 (H1 据え置き)。**GSC の比較開始日 = 2026-12-07**。2〜4週後 (12/21〜1/4) に自然検索と順位を見る

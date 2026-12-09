@@ -131,7 +131,7 @@ table = ('<div class="sn-tablewrap"><table class="sn-table"><thead><tr><th>コ�
          + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>" for a, b, c, d, e in ROWS)
          + "</tbody></table></div>")
 
-title = "福岡のショートコースと9ホールのゴルフ場｜料金・予約なしで回れるか【油山・大岳・秋月ほか】"
+title = "福岡のショートコースと9ホール（ハーフ）のゴルフ場｜料金・予約なしで回れるか【油山・大岳・秋月ほか】"
 desc = ("福岡県のショートコース（ララヒルズ油山・大岳ショートコースなど）と、9ホールで18ホール回れる秋月CC・不知火ゴルフ場をまとめました。"
         f"料金・予約が要るか・1人で回れるかを、公式サイトと予約サイトで確認（{CHECKED_JA}）。")
 
@@ -182,7 +182,7 @@ html = f"""<!DOCTYPE html>
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://fukuoka-golf-guide.com/{OUT}">
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
-  <meta property="og:title" content="福岡のショートコースと9ホールのゴルフ場">
+  <meta property="og:title" content="福岡のショートコースと9ホール（ハーフ）のゴルフ場">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://fukuoka-golf-guide.com/images/kaho-play-2.webp">
   <script type="application/ld+json">
@@ -203,7 +203,7 @@ html = f"""<!DOCTYPE html>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Short Courses in Fukuoka</div>
     <h1 class="hero-title">福岡のショートコースと、<br>9ホールのゴルフ場。</h1>
-    <p class="hero-sub">コースデビューの前の練習や、半日で気軽に回りたい日に。福岡市内のショートコースから、9ホールで18ホール回れるゴルフ場まで、料金と予約が要るかを公式サイト・予約サイトで確かめてまとめました。</p>
+    <p class="hero-sub">コースデビューの前の練習や、半日で気軽に回りたい日に。福岡市内のショートコースから、9ホール（ハーフ）を2周して18ホール回れるゴルフ場まで、料金と予約が要るかを公式サイト・予約サイトで確かめてまとめました。</p>
     <div class="hero-badges">
       <span class="hero-badge">⛳ ショート3・9ホール2</span>
       <span class="hero-badge">🚶 予約なし・1人OKのコースも</span>

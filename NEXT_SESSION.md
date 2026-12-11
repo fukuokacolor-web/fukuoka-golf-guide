@@ -4,6 +4,11 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 🔎 2026-12-11 GA4 (28日・〜12/10) — Threads 流入は見かけほど来ていない
+- ページ別表示: book-fukuoka-cheap 485 (平均エンゲージ **2秒**)・hub-business 355 (1分12秒)・トップ 216・hub-beginner 84・福岡国際 58・yearend 57
+- 参照元: google 596 (エンゲージ率65%・1分)・**l.threads.com 483 セッション (エンゲージ率16%・平均4秒・新規79)**・yahoo 283・direct 277・bing 160・openai 19 (3分43秒)
+- → book-fukuoka-cheap の「2秒」はページの問題ではなく Threads からの即離脱 (アプリ内ブラウザの先読み・すぐ閉じる)。ページはスマホで1画面目に予約ボタンあり (確認済)。**Threads の効果は「エンゲージのあったセッション」(約80/28日) で見る**。収益の柱は検索 (google+yahoo+bing ≒ 1,040)
+
 ### 💸 2026-12-11 料金相場ページ (price-watch) に予約ボタン列 — `357696f`
 - price-watch はアフィリンク0本だった (Threads から何度も誘導しているのに出口なし)。福岡33コース表と近県29コース表に「予約」列 (楽天・じゃらん)
 - ボタンは `build_price_watch_2026_12.py` の `book_links()` が**各コースページに実際にある A8 リンクをそのまま拾う**ので、予約不可・除外コースには出ない (無いときは「公式サイト」と表示)。楽天62・じゃらん60

@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 💸 2026-12-11 料金相場ページ (price-watch) に予約ボタン列 — `357696f`
+- price-watch はアフィリンク0本だった (Threads から何度も誘導しているのに出口なし)。福岡33コース表と近県29コース表に「予約」列 (楽天・じゃらん)
+- ボタンは `build_price_watch_2026_12.py` の `book_links()` が**各コースページに実際にある A8 リンクをそのまま拾う**ので、予約不可・除外コースには出ない (無いときは「公式サイト」と表示)。楽天62・じゃらん60
+- A8 の広告掲載URLにも提出済 (じゃらん・楽天)。**1/1 の月次更新で新しいビルダーを作るときも `book_links()` を引き継ぐ**
+- 効果は GA4 の click_affiliate (page=price-watch.html) で 12/25 ごろに見る
+
 ### 💰 2026-12-11 A8 の新しい広告 (オーナー「景品市場とキャロウェイ申し込んで」)
 - A8 を「ゴルフ・レンタカー・ホテル・福岡」で検索して候補を出した (◎景品いちば/会員権/スカイレンタカー/キャロウェイ・○RIZAPゴルフ(提携済・12月20,000円)/TEEREX/SMART GOLF/agoda(提携済))
 - **景品いちば** (s00000009453003・購入7.6%・90日) = 即時提携 → hub-compe の「やることリスト」の下に賞品手配カード (`7bea7da`・MARKER compe-prize-a8-v1・a8mat 4BIO5N+7BR1RM+20XU+HV7V6)。A8 の広告掲載URL管理に hub-compe を提出済 (12/11 19:26・画面は media-console.a8.net/ad-site-url-manager/index)

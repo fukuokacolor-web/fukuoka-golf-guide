@@ -14,7 +14,8 @@
 - ✅ 12/11 **個別コースページ14本** `course-yamaguchi-{kanmon-kikugawa,toyotako,shimonoseki-golden,asa,sanyo-green,sanyo-kokusai,choyo,president-sanyo,centralpark,lakeswan-mine,island-ube,ube72,sensuibara,yuda}.html` (`159cb13`)。データ `yamaguchi_courses.json` ← `build_yamaguchi_course_data_2026.py` (じゃらん info は `.cache/yamaguchi/info{gc}.html`) → `build_yamaguchi_course_pages_2026.py` (熊本版が元)。宇部72 は subs に4コース・コース別の料金と予約ボタンの表。タイプ/グリーン/設計/開場は江畑池の値なので宇部72では出さない。湯田CC は両サイトに温泉ありで「温泉」表示。まとめページのカードに「コース詳細 →」。sitemap 207 URL。GSC の個別登録リクエストはしていない (sitemap で拾われる)
 - ✅ 12/11 月次の定期タスク (fukuoka-golf-monthly-price-check) の E に山口の じゃらん18・楽天17 ID と builder 2本を追加 (9本に)。熊本・大分のまとめページの関連に山口 (`0d86521`・リンク1行だけの差分を確認)
 - **price-watch の近県欄への山口追加は 1/1 の月次更新でやる** (12月版は佐賀・大分・熊本が 12/3 確認で、山口だけ 12/9 になり前回比もないため)
-- **まだやっていない**: SNS の評判欄・トップの近県一覧と title「佐賀・大分・熊本29コース」への山口追加 (トップは 12/21〜 に title の効果測定中なので、それまで触らない)・price-watch の近県欄・月次の料金更新に山口の ID を追加・Threads 投稿 (「山口は平日の真ん中が¥6,115」)
+- 12/11 **Threads の評判を14コース調査 → 評判欄はどこも作らない** (熊本と同じ「感想3人分以上」の基準に届かない)。コース名を含む投稿だけを JS で抽出: プレジデント山陽2人 (狭い・ドライバーが難しい／距離がありバンカーが多い・混んでいない・安い)、山陽グリーン1 (感想なし)、山陽国際1 (感想なし)、関門菊川1 (韓国語・昼食込み¥12,500)、セントラルパーク1 (大会)、宇部72 1 (ジュニア大会)、他8コースは0件。Threads 検索はあいまい一致で無関係な投稿が多いので、取るなら Instagram の位置情報ページか、オーナーの実プレーで。Chrome は Browser 2 (deviceId a5f0ec79…) が Threads ログイン済・Browser 1 は未ログイン
+- **まだやっていない**: トップの近県一覧と title「佐賀・大分・熊本29コース」への山口追加 (トップは 12/21〜 に title の効果測定中なので、それまで触らない)・price-watch の近県欄・月次の料金更新に山口の ID を追加・Threads 投稿 (「山口は平日の真ん中が¥6,115」)
 - 判定: 1/9 ごろ GSC の表示回数・GA4 の click_affiliate を見る
 
 ### 📣 2026-12-07〜08 Threads 投稿・A8 予約・格安ページ先頭にトップ3

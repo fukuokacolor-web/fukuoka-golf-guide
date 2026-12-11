@@ -179,7 +179,7 @@ html = f"""<!DOCTYPE html>
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
   <meta property="og:title" content="福岡から行く山口のゴルフ場（下関・山陽小野田・美祢・宇部）">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/chisan-onga-play-2.webp">
+  <meta property="og:image" content="https://fukuoka-golf-guide.com/images/yamaguchi-sea-1.webp">
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
     {{"@type":"ListItem","position":1,"name":"福岡ゴルフ場ガイド","item":"https://fukuoka-golf-guide.com/"}},
@@ -193,7 +193,7 @@ html = f"""<!DOCTYPE html>
 <body>{disclosure}<a href="/" class="back-link">← Top</a>
 
 <section class="hero">
-  <img class="hero-photo" src="images/chisan-onga-play-2.webp" alt="イメージ写真（福岡県のチサンカントリークラブ遠賀・編集部撮影。山口県のゴルフ場の写真ではありません）" fetchpriority="high">
+  <img class="hero-photo" src="images/yamaguchi-sea-1.webp" alt="山口県の海（編集部撮影。ゴルフ場の写真ではありません）" fetchpriority="high">
   <div class="hero-img"></div>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Yamaguchi Courses from Fukuoka</div>
@@ -205,6 +205,14 @@ html = f"""<!DOCTYPE html>
       <span class="hero-badge">📅 {CHECKED_JA}確認</span>
     </div>
   </div>
+</section>
+
+<section class="section" style="padding-top:28px;padding-bottom:8px;">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;max-width:980px;margin:0 auto;">
+    <img src="images/yamaguchi-sea-2.webp" alt="山口県の海（編集部撮影。ゴルフ場の写真ではありません）" loading="lazy" width="1600" height="1200" style="width:100%;height:auto;border-radius:10px;display:block;">
+    <img src="images/yamaguchi-sea-3.webp" alt="山口県の海（編集部撮影。ゴルフ場の写真ではありません）" loading="lazy" width="1600" height="1200" style="width:100%;height:auto;border-radius:10px;display:block;">
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px;">山口県の海（編集部撮影）。写真はゴルフ場ではありません。</p>
 </section>
 
 <section class="section section-warm" id="cheap">

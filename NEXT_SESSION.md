@@ -12,6 +12,8 @@
 - **jalan_floor.py / gora_floor.py の除外語を追加**: `ハーフ(?!休)`・`0.5Ｒ` (全角)・`〇歳以下/以上`・`U-39`・`【初】`・`初回` (山口で漏れていた。来月以降、他県の最安が少し上がる場合あり)
 - リンク: トップのエリア欄「山口（下関・宇部）」・area-kitakyushu の関連 (`link_yamaguchi_page_2026.py`)・サイト内検索と新着 (熊本の新着枠と入れ替え)・sitemap 193 URL。GSC 登録リクエスト済
 - ✅ 12/11 **個別コースページ14本** `course-yamaguchi-{kanmon-kikugawa,toyotako,shimonoseki-golden,asa,sanyo-green,sanyo-kokusai,choyo,president-sanyo,centralpark,lakeswan-mine,island-ube,ube72,sensuibara,yuda}.html` (`159cb13`)。データ `yamaguchi_courses.json` ← `build_yamaguchi_course_data_2026.py` (じゃらん info は `.cache/yamaguchi/info{gc}.html`) → `build_yamaguchi_course_pages_2026.py` (熊本版が元)。宇部72 は subs に4コース・コース別の料金と予約ボタンの表。タイプ/グリーン/設計/開場は江畑池の値なので宇部72では出さない。湯田CC は両サイトに温泉ありで「温泉」表示。まとめページのカードに「コース詳細 →」。sitemap 207 URL。GSC の個別登録リクエストはしていない (sitemap で拾われる)
+- ✅ 12/11 月次の定期タスク (fukuoka-golf-monthly-price-check) の E に山口の じゃらん18・楽天17 ID と builder 2本を追加 (9本に)。熊本・大分のまとめページの関連に山口 (`0d86521`・リンク1行だけの差分を確認)
+- **price-watch の近県欄への山口追加は 1/1 の月次更新でやる** (12月版は佐賀・大分・熊本が 12/3 確認で、山口だけ 12/9 になり前回比もないため)
 - **まだやっていない**: SNS の評判欄・トップの近県一覧と title「佐賀・大分・熊本29コース」への山口追加 (トップは 12/21〜 に title の効果測定中なので、それまで触らない)・price-watch の近県欄・月次の料金更新に山口の ID を追加・Threads 投稿 (「山口は平日の真ん中が¥6,115」)
 - 判定: 1/9 ごろ GSC の表示回数・GA4 の click_affiliate を見る
 

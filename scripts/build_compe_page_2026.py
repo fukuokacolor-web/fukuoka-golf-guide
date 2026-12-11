@@ -178,7 +178,7 @@ CSS = """
     .cp-faq .q { font-family:var(--serif); font-weight:700; color:var(--forest); margin-bottom:6px; }
     .cp-faq .a { font-size:14px; line-height:1.85; color:#4b5563; }
     .cp-list { font-size:13.5px; line-height:1.9; max-width:880px; padding-left:20px; }
-    @media print { .hero, .site-header, footer, .back-link, .ss-wrap, .cp-bt { display:none !important; } }
+    @media print { .hero, .site-header, footer, .back-link, .ss-wrap, .cp-bt, .cp-prize { display:none !important; } }
   </style>"""
 
 html = f"""<!DOCTYPE html>
@@ -237,6 +237,12 @@ html = f"""<!DOCTYPE html>
   <h2 class="sec-title">幹事のやることリスト。</h2>
   <p class="sec-desc">印刷して、終わったものにチェックを入れながら使えます（印刷するときは、ページ上部の写真や予約ボタンは省かれます）。</p>
   <div class="cp-steps">{task_html}</div>
+  <div class="cp-card cp-prize" style="max-width:900px;margin-top:16px;"><!-- compe-prize-a8-v1 -->
+    <h3>🎁 賞品の手配</h3>
+    <p>賞品をネットでまとめて頼むなら、ゴルフコンペ・二次会向けの景品の専門店もあります。目録とパネルをつけて届けてくれる景品があり、当日に重い賞品を運ばなくて済みます。</p>
+    <p style="margin-top:8px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BIO5N+7BR1RM+20XU+HV7V6" target="_blank" rel="nofollow sponsored noopener" style="color:var(--ocean);border-bottom:1px solid var(--ocean);font-weight:700;">景品いちば（ゴルフコンペの景品）を見る →</a><img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIO5N+7BR1RM+20XU+HV7V6" alt="" style="display:inline;"></p>
+    <p style="font-size:12px;color:var(--muted);margin-top:6px;">広告リンクです。届くまでの日数・送料は購入ページで確認してください。</p>
+  </div>
 </section>
 
 <section class="section section-pale">

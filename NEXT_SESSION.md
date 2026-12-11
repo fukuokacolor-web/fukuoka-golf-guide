@@ -4,6 +4,12 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 🛒 2026-12-11 Amazon リンク撤去 → 楽天市場へ — `c85237e`
+- オーナー「Amazon アソシエイトは売れなくて駄目になってるかも」(売上なしで失効の可能性)。サイト内の Amazon は golf-wear (amzn.to 10本) と rental-and-transport (タグなし amazon.co.jp 検索) のみだった
+- golf-wear: Amazon ボタン9個+「ゴルフウェアTOP」を外し楽天市場ボタンだけに。広告表記を「楽天市場など」に。rental-and-transport (JA): トラベルカバー・インナーケースの2ボタンを楽天市場検索に。EN/KO 部分は据え置き (アフィリタグなしの普通のリンク)
+- `scripts/replace_amazon_with_rakuten_2026_12.py` (MARKER amazon-to-rakuten-v1)。rental-and-transport も A8 楽天の広告掲載URLに提出済
+- Amazon アソシエイトのアカウント状態はオーナーが確認 (Claude は未確認)
+
 ### 👕 2026-12-11 golf-wear に楽天市場ボタン — `03042a1`
 - GSC 28日 (URL プレフィックスのプロパティ・ドメインプロパティは権限なし): hub-business 5,600表示/7.5位・hub-beginner 1,745・aburayama 1,499・wakamatsu 1,344 (0.5%)・moji 924・area-itoshima 922・area-fukuokacity 920・fukuokakokusai 862・seitanomori 827 (12.1位)・genkai 776・kokura 740・keya 729・**golf-wear 699 (10.1位)**・27holes 675・ukiha 661・raizan 689
 - golf-wear は商品リンクが Amazon だけ (楽天0) → Amazon ボタン9個それぞれの下に「○○を楽天市場で見る」(楽天市場の検索結果へ・A8 楽天アフィリエイト)。`scripts/add_rakuten_wear_2026_12.py` (MARKER rakuten-wear-v1)。リダイレクトが楽天市場の検索に届くことを curl で確認。A8 広告掲載URLも提出済

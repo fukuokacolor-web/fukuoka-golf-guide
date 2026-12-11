@@ -1,0 +1,25 @@
+{
+ "_meta": {
+  "created": "2026-12-11",
+  "source": "オーナーの Threads 投稿「福岡の名門ゴルフ場って言ったら、みんなどこ思い浮かべる？」(@fukuoka_golfer88/post/DgvzQIrnHTC・2026-12-10 投稿) へのリプライ。12/11 に編集部が全件を読んで集計",
+  "policy": "1人1票ではなく、名前を挙げた人の数を数える (複数挙げた人はそれぞれに1)。オーナー本人の投稿・返信は数えない。ユーザー名と原文は載せない。『入れるか悩む』は数えない。否定的な一言 (キャディの対応・大衆コース) は件数に入れず、メモに残す。ページに出すときは「Threadsで12人に聞いた結果」と人数と日付を書く",
+  "repliers": 14,
+  "repliers_naming_courses": 12,
+  "checked": "2026-12-11"
+ },
+ "votes": [
+  {"course": "古賀ゴルフ・クラブ", "page": "course-koga.html", "count": 6},
+  {"course": "門司ゴルフ倶楽部", "page": "course-moji.html", "count": 6},
+  {"course": "小倉カンツリー倶楽部", "page": "course-kokura.html", "count": 3},
+  {"course": "若松ゴルフ倶楽部", "page": "course-wakamatsu.html", "count": 3},
+  {"course": "福岡カンツリー倶楽部 和白コース", "page": "course-fukuokacc.html", "count": 3},
+  {"course": "麻生飯塚ゴルフ倶楽部", "page": "course-asoiizuka.html", "count": 2},
+  {"course": "小郡カンツリー倶楽部", "page": "course-ogori.html", "count": 2, "note": "1人は「小郡グループ」と回答"},
+  {"course": "志摩シーサイドカンツリークラブ", "page": "course-shimaseaside.html", "count": 1, "note": "回答は「志摩」"},
+  {"course": "雷山ゴルフ倶楽部", "page": "course-raizan.html", "count": 1},
+  {"course": "芥屋ゴルフ倶楽部", "page": "course-keya.html", "count": 1},
+  {"course": "玄海ゴルフ倶楽部", "page": "course-genkai.html", "count": 1}
+ ],
+ "undecided": ["あかね (1人が『入れるか悩む』)", "麻生飯塚 (同上)", "クイーンズヒル (同上)"],
+ "notes": ["麻生飯塚は「大衆コース」という声も1件", "古賀は「20年ほど前にキャディの対応が悪かったので玄海に行っている」という声が1件・「芝が枯れている」という声が1件", "「ネット予約がなかなか取れないところが名門」という意見が1件"]
+}

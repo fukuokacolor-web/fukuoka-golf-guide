@@ -4,6 +4,11 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 👕 2026-12-11 golf-wear に楽天市場ボタン — `03042a1`
+- GSC 28日 (URL プレフィックスのプロパティ・ドメインプロパティは権限なし): hub-business 5,600表示/7.5位・hub-beginner 1,745・aburayama 1,499・wakamatsu 1,344 (0.5%)・moji 924・area-itoshima 922・area-fukuokacity 920・fukuokakokusai 862・seitanomori 827 (12.1位)・genkai 776・kokura 740・keya 729・**golf-wear 699 (10.1位)**・27holes 675・ukiha 661・raizan 689
+- golf-wear は商品リンクが Amazon だけ (楽天0) → Amazon ボタン9個それぞれの下に「○○を楽天市場で見る」(楽天市場の検索結果へ・A8 楽天アフィリエイト)。`scripts/add_rakuten_wear_2026_12.py` (MARKER rakuten-wear-v1)。リダイレクトが楽天市場の検索に届くことを curl で確認。A8 広告掲載URLも提出済
+- 楽天リンクが無い公開ページ (残り): travel・rental-and-transport (185表示/8.8位)・course-quiz・report-kokura・faq・rules-japan・guide-index ほか
+
 ### 🔎 2026-12-11 GA4 (28日・〜12/10) — Threads 流入は見かけほど来ていない
 - ページ別表示: book-fukuoka-cheap 485 (平均エンゲージ **2秒**)・hub-business 355 (1分12秒)・トップ 216・hub-beginner 84・福岡国際 58・yearend 57
 - 参照元: google 596 (エンゲージ率65%・1分)・**l.threads.com 483 セッション (エンゲージ率16%・平均4秒・新規79)**・yahoo 283・direct 277・bing 160・openai 19 (3分43秒)

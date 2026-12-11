@@ -21,6 +21,7 @@ C = os.path.join(R0, "scripts", ".cache")
 JF = json.load(open(os.path.join(C, "jalan_floor.json"), encoding="utf-8"))
 GF = json.load(open(os.path.join(C, "gora_floor.json"), encoding="utf-8"))
 RG = json.load(open(os.path.join(C, "yamaguchi", "yamaguchi_rakuten_guide.json"), encoding="utf-8"))
+SLUG = {v["rakuten_cid"]: k for k, v in json.load(open(os.path.join(R0, "yamaguchi_courses.json"), encoding="utf-8"))["courses"].items()}
 FUKUOKA_MED = (9000, 16500, "2026年12月2日")  # price-watch.html (じゃらん・福岡県33コースの中央値)
 
 COURSES = [  # (名前, エリア, [(じゃらんID, 楽天c_id)...], アクセス, ひとこと or None)  先頭のペアを予約ボタンに使う
@@ -95,7 +96,8 @@ def card(name, pairs, access, note):
             f'<a href="{jalan_url(jid)}" class="sn-btn sn-jal" target="_blank" rel="nofollow sponsored noopener">じゃらんで予約</a>')
     holes = "72ホール" if len(pairs) == 4 else g["holes"]
     spec = holes if len(pairs) == 4 or not g["yard"] else f"{holes}・パー{g['par']}・{g['yard']}"
-    return (f'<div class="sn-card"><div class="sn-name">{name}</div>'
+    detail = f' <a href="course-yamaguchi-{SLUG[cid]}.html" style="font-size:12.5px;font-weight:700;color:#1a5fa0;">コース詳細 →</a>' if cid in SLUG else ""
+    return (f'<div class="sn-card"><div class="sn-name">{name}{detail}</div>'
             f'<div class="sn-meta">{g["addr"].replace("山口県 ", "山口県")}｜{spec}</div>'
             f'<div class="sn-meta">🚗 {access}</div>'
             + (f'<div class="sn-note">{note}</div>' if note else "")

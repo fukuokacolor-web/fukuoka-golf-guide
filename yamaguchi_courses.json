@@ -1,0 +1,549 @@
+{
+ "_meta": {
+  "created": "2026-12-11",
+  "note": "山口の個別コースページ用。じゃらん・楽天GORAのコース情報から作成。course_data.json とは別管理。"
+ },
+ "courses": {
+  "kanmon-kikugawa": {
+   "name": "山口レインボーヒルズ 関門菊川ゴルフクラブ",
+   "city": "下関市",
+   "area": "shimonoseki",
+   "jalan_id": "02234",
+   "rakuten_cid": "350029",
+   "addr": "山口県下関市菊川町下保木",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,511",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "100",
+   "design": "田中肇",
+   "rating": null,
+   "access": [
+    "中国自動車道・小月 5km以内"
+   ],
+   "open": "1979年11月11日",
+   "round_style": null,
+   "practice": "打席数：8打席 / 距離：70ヤード / 料金：30球 \\330 / 使用球：レンジボール / 芝から直接打てる：不可 / バンカー練習場有 / ドライバー使用可",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02234/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350029"
+   },
+   "checked": "2026-12-11"
+  },
+  "toyotako": {
+   "name": "山口レインボーヒルズ 豊田湖ゴルフクラブ",
+   "city": "下関市",
+   "area": "shimonoseki",
+   "jalan_id": "02235",
+   "rakuten_cid": "350030",
+   "addr": "山口県下関市豊田町大字地吉71-1",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,975",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "82",
+   "design": "田中肇",
+   "rating": {
+    "tee": "バック",
+    "rate": "74.7",
+    "yard": "7,027"
+   },
+   "access": [
+    "中国自動車道・小月 30km以内"
+   ],
+   "open": null,
+   "round_style": "セルフのみ",
+   "practice": "打席数：24打席 / 距離：250ヤード / 料金：30球 \\300 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02235/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350030"
+   },
+   "checked": "2026-12-11"
+  },
+  "shimonoseki-golden": {
+   "name": "下関ゴールデンゴルフクラブ",
+   "city": "下関市",
+   "area": "shimonoseki",
+   "jalan_id": "02201",
+   "rakuten_cid": "350010",
+   "addr": "山口県下関市大字吉田地方字駒くらべ1909-2",
+   "holes": "18",
+   "par": "72",
+   "yard": "7,034",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "63",
+   "design": "ジャック・ニクラウス",
+   "rating": {
+    "tee": "フルバック",
+    "rate": "74.1",
+    "yard": "7,034"
+   },
+   "access": [
+    "中国自動車道・美祢西 5km以内"
+   ],
+   "open": "1989年10月8日",
+   "round_style": "セルフ",
+   "practice": "打席数：15打席 / 距離：300ヤード / 料金：30球 \\440 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02201/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350010"
+   },
+   "checked": "2026-12-11"
+  },
+  "asa": {
+   "name": "厚狭ゴルフ倶楽部",
+   "city": "山陽小野田市",
+   "area": "onoda",
+   "jalan_id": "02233",
+   "rakuten_cid": "350001",
+   "addr": "山口県山陽小野田市大字津布田201番地",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,864",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "フラット",
+   "area_m2": "119",
+   "design": "大橋貞吉, オークエンジニアーズ",
+   "rating": null,
+   "access": [
+    "山陽自動車道・埴生 5km以内"
+   ],
+   "open": "1993年10月1日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：15打席 / 距離：200ヤード / 料金：30球 \\480 / 使用球：レンジボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02233/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350001"
+   },
+   "checked": "2026-12-11"
+  },
+  "sanyo-green": {
+   "name": "山陽グリーンゴルフコース",
+   "city": "山陽小野田市",
+   "area": "onoda",
+   "jalan_id": "02232",
+   "rakuten_cid": "350008",
+   "addr": "山口県山陽小野田市大字郡877-43",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,680",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント,高麗",
+   "slope": "適度なアップダウン",
+   "area_m2": null,
+   "design": "大林組",
+   "rating": null,
+   "access": [
+    "山陽自動車道・山陽 5km以内"
+   ],
+   "open": "1986年9月6日",
+   "round_style": "セルフプレー",
+   "practice": "打席数：13打席 / 距離：200ヤード / 料金：30球 \\480 / 使用球：コースボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02232/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350008"
+   },
+   "checked": "2026-12-11"
+  },
+  "sanyo-kokusai": {
+   "name": "山陽国際ゴルフクラブ",
+   "city": "山陽小野田市",
+   "area": "onoda",
+   "jalan_id": "02229",
+   "rakuten_cid": "350009",
+   "addr": "山口県山陽小野田市大字福田1-1",
+   "holes": "36",
+   "par": "144",
+   "yard": null,
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント",
+   "slope": "フラット",
+   "area_m2": null,
+   "design": "浅川吉男",
+   "rating": {
+    "tee": "フルバック",
+    "rate": "74.0",
+    "yard": "7,007"
+   },
+   "access": [
+    "山陽自動車道・埴生 5km以内"
+   ],
+   "open": "1980年5月27日",
+   "round_style": null,
+   "practice": "なし",
+   "bath": "大浴場あり（温泉ではない）・お風呂から関門海峡が見える",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02229/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350009"
+   },
+   "checked": "2026-12-11"
+  },
+  "choyo": {
+   "name": "朝陽カントリークラブ",
+   "city": "山陽小野田市",
+   "area": "onoda",
+   "jalan_id": "02231",
+   "rakuten_cid": "350016",
+   "addr": "山口県山陽小野田市大字郡16-3",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,754",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント,高麗",
+   "slope": "適度なアップダウン",
+   "area_m2": "99",
+   "design": "間野貞吉",
+   "rating": {
+    "tee": "バック",
+    "rate": "72.3",
+    "yard": "6,785"
+   },
+   "access": [
+    "山陽自動車道・小野田 5km以内"
+   ],
+   "open": "1966年11月7日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：8打席 / 距離：80ヤード / 料金：20球 \\300 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02231/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350016"
+   },
+   "checked": "2026-12-11"
+  },
+  "president-sanyo": {
+   "name": "プレジデントカントリー倶楽部山陽",
+   "city": "山陽小野田市",
+   "area": "onoda",
+   "jalan_id": "02230",
+   "rakuten_cid": "350023",
+   "addr": "山口県山陽小野田市山野井東2039-19",
+   "holes": "27",
+   "par": "108",
+   "yard": "10,200",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "165",
+   "design": "丸毛 信勝",
+   "rating": {
+    "tee": "BACK",
+    "rate": "74.0",
+    "yard": "6,910"
+   },
+   "access": [
+    "中国自動車道・美祢西 10km以内"
+   ],
+   "open": "1975年10月16日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：16打席 / 距離：240ヤード / 料金：30球 \\300 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02230/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350023"
+   },
+   "checked": "2026-12-11"
+  },
+  "centralpark": {
+   "name": "セントラルパークゴルフ倶楽部",
+   "city": "美祢市",
+   "area": "mine",
+   "jalan_id": "02220",
+   "rakuten_cid": "350015",
+   "addr": "山口県美祢市豊田前町保々字長尾335",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,912",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "86",
+   "design": "山尾寿男, 三菱地所",
+   "rating": {
+    "tee": "バック",
+    "rate": "73.8",
+    "yard": "6,835"
+   },
+   "access": [
+    "中国自動車道・美祢西 10km以内"
+   ],
+   "open": "1993年10月9日",
+   "round_style": "セルフ・キャディ選択制",
+   "practice": "打席数：15打席 / 距離：200ヤード / 料金：12球 \\100 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02220/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350015"
+   },
+   "checked": "2026-12-11"
+  },
+  "lakeswan-mine": {
+   "name": "レークスワンカントリー倶楽部 美祢コース",
+   "city": "美祢市",
+   "area": "mine",
+   "jalan_id": "02221",
+   "rakuten_cid": "350033",
+   "addr": "山口県美祢市豊田前町麻生下661-1",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,667",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "フラット",
+   "area_m2": "150",
+   "design": "鴻池組",
+   "rating": null,
+   "access": [
+    "中国自動車道・小月 20km以内",
+    "中国自動車道・美祢 15km以内"
+   ],
+   "open": "1978年6月1日",
+   "round_style": null,
+   "practice": "なし",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02221/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350033"
+   },
+   "checked": "2026-12-11"
+  },
+  "island-ube": {
+   "name": "アイランドゴルフガーデン宇部",
+   "city": "宇部市",
+   "area": "ube",
+   "jalan_id": "02202",
+   "rakuten_cid": "350017",
+   "addr": "山口県宇部市大字小野1582",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,589",
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "高麗",
+   "slope": "適度なアップダウン",
+   "area_m2": "100",
+   "design": "細石 憲二",
+   "rating": null,
+   "access": [
+    "中国自動車道・小郡 10km以内",
+    "小郡萩道路・十文字 10km以内"
+   ],
+   "open": "1975年10月21日",
+   "round_style": null,
+   "practice": "打席数：10打席 / 距離：180ｍ 10打席ヤード",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02202/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350017"
+   },
+   "checked": "2026-12-11"
+  },
+  "ube72": {
+   "name": "宇部72カントリークラブ",
+   "city": "山口市",
+   "area": "ube",
+   "jalan_id": "02205",
+   "rakuten_cid": "350035",
+   "addr": "山口県山口市阿知須12423番地1",
+   "holes": "72",
+   "par": null,
+   "yard": null,
+   "kind": "丘陵",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "158",
+   "design": null,
+   "rating": null,
+   "access": [
+    "山口宇部有料道路・阿知須 5km以内"
+   ],
+   "open": null,
+   "round_style": null,
+   "practice": "打席数：17打席 / 距離：250ヤード / 料金：30球 \\210 / 使用球：レンジボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "なし",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02205/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350035"
+   },
+   "checked": "2026-12-11",
+   "subs": [
+    {
+     "name": "江畑池コース",
+     "jalan_id": "02205",
+     "rakuten_cid": "350035",
+     "holes": "18",
+     "par": "72",
+     "yard": "6,981",
+     "kind": "丘陵",
+     "green": "ベント",
+     "rating": {
+      "tee": "バック",
+      "rate": "72.8",
+      "yard": "6,811"
+     }
+    },
+    {
+     "name": "万年池西コース",
+     "jalan_id": "02206",
+     "rakuten_cid": "350006",
+     "holes": "18",
+     "par": "72",
+     "yard": "6,844",
+     "kind": "丘陵",
+     "green": "ベント",
+     "rating": {
+      "tee": "バック",
+      "rate": "72.8",
+      "yard": "6,811"
+     }
+    },
+    {
+     "name": "万年池東コース",
+     "jalan_id": "02207",
+     "rakuten_cid": "350007",
+     "holes": "18",
+     "par": "72",
+     "yard": "7,053",
+     "kind": "その他",
+     "green": "ベント",
+     "rating": {
+      "tee": "バック",
+      "rate": "72.8",
+      "yard": "6,811"
+     }
+    },
+    {
+     "name": "阿知須コース",
+     "jalan_id": "02227",
+     "rakuten_cid": "350005",
+     "holes": "18",
+     "par": "73",
+     "yard": "7,115",
+     "kind": "その他",
+     "green": "ベント",
+     "rating": {
+      "tee": "バック",
+      "rate": "72.8",
+      "yard": "6,811"
+     }
+    }
+   ]
+  },
+  "sensuibara": {
+   "name": "山口レインボーヒルズ 泉水原ゴルフクラブ",
+   "city": "山口市",
+   "area": "ube",
+   "jalan_id": "02204",
+   "rakuten_cid": "350031",
+   "addr": "山口県山口市仁保中郷泉水原6094番地",
+   "holes": "18",
+   "par": "72",
+   "yard": "7,047",
+   "kind": "林間",
+   "greens": "1グリーン",
+   "green": "ベント",
+   "slope": "適度なアップダウン",
+   "area_m2": "115",
+   "design": "田中肇",
+   "rating": {
+    "tee": "バック",
+    "rate": "74.5",
+    "yard": "7,059"
+   },
+   "access": [
+    "中国自動車道・山口 15km以内"
+   ],
+   "open": "1974年8月1日",
+   "round_style": null,
+   "practice": "打席数：15打席 / 距離：250ヤード / 料金：30球 \\350 / 使用球：コースボール / 芝から直接打てる：不可 / アプローチ練習場有 / バンカー練習場有 / ドライバー使用可",
+   "bath": "あり",
+   "onsen": false,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02204/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350031"
+   },
+   "checked": "2026-12-11"
+  },
+  "yuda": {
+   "name": "湯田カントリークラブ",
+   "city": "山口市",
+   "area": "ube",
+   "jalan_id": "02203",
+   "rakuten_cid": "350032",
+   "addr": "山口県山口市吉敷上東一丁目１３番１号",
+   "holes": "18",
+   "par": "72",
+   "yard": "6,157",
+   "kind": "丘陵",
+   "greens": "2グリーン",
+   "green": "ベント,高麗",
+   "slope": "適度なアップダウン",
+   "area_m2": "79",
+   "design": "古賀春之輔",
+   "rating": null,
+   "access": [
+    "中国自動車道・小郡 10km以内",
+    "山陽自動車道・防府西 20km以内"
+   ],
+   "open": "1974年10月17日",
+   "round_style": null,
+   "practice": "打席数：10打席 / 距離：50ヤード / 料金：15球 \\100 / 使用球：レンジボール / 芝から直接打てる：不可 / ドライバー使用可",
+   "bath": "あり / 温泉あり",
+   "onsen": true,
+   "verified": [],
+   "sources": {
+    "jalan": "https://golf-jalan.net/gc02203/info/",
+    "rakuten": "https://booking.gora.golf.rakuten.co.jp/guide/disp/c_id/350032"
+   },
+   "checked": "2026-12-11"
+  }
+ }
+}

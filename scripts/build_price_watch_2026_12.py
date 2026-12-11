@@ -25,6 +25,21 @@ for r in ROWS:
     if r["slug"] == "pheasant":  # ¥6,490 → ¥6,489 は1円差なので「変わらず」と同じ扱いの表記にする
         r["note"] = "1円差"
 
+
+# 予約ボタン: 各コースページに実際に載っている じゃらん/楽天GORA の A8 リンクをそのまま使う
+# (予約不可・アフィリ除外のコースはページにリンクが無いので、自動でボタンも出ない = CLAUDE.md §9.4 に従う)
+_LINKCACHE = {}
+def book_links(file):
+    if file not in _LINKCACHE:
+        html = open(os.path.join(ROOTS[0], file), encoding="utf-8").read()
+        jal = re.search(r'href="(https://px\.a8\.net/svt/ejp\?a8mat=4B1D5J\+5JG8FM[^"]+)"', html)
+        rak = re.search(r'href="(https://rpx\.a8\.net/svt/ejp\?a8mat=4B1D5J\+4P34KY[^"]+)"', html)
+        b = []
+        if rak: b.append(f'<a class="pw-btn pw-rak" href="{rak.group(1)}" target="_blank" rel="nofollow sponsored noopener">楽天</a>')
+        if jal: b.append(f'<a class="pw-btn pw-jal" href="{jal.group(1)}" target="_blank" rel="nofollow sponsored noopener">じゃらん</a>')
+        _LINKCACHE[file] = "".join(b) or '<span class="pw-flat" style="font-size:12px;">公式サイト</span>'
+    return _LINKCACHE[file]
+
 N = len(ROWS)
 WK = [r["wk"] for r in ROWS]
 OWK = [r["old_wk"] for r in ROWS]
@@ -156,10 +171,14 @@ def head(tpl):
     .pw-stat-num {{ font-family:var(--num); font-weight:700; font-size:26px; color:var(--forest-dark); margin:2px 0; }}
     .pw-stat-sub {{ font-size:12.5px; color:var(--charcoal); line-height:1.6; }}
     .pw-tablewrap {{ overflow-x:auto; max-width:1000px; }}
-    .pw-table {{ border-collapse:collapse; width:100%; min-width:620px; font-size:13.5px; background:#fff; }}
+    .pw-table {{ border-collapse:collapse; width:100%; min-width:760px; font-size:13.5px; background:#fff; }}
     .pw-table th, .pw-table td {{ border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:middle; }}
     .pw-table th {{ background:#f3efe6; font-weight:700; white-space:nowrap; }}
     .pw-table td.num {{ font-family:var(--num); white-space:nowrap; text-align:right; }}
+    .pw-bt {{ white-space:nowrap; }}
+    .pw-btn {{ display:inline-block; color:#fff; font-weight:700; font-size:12px; padding:5px 9px; border-radius:7px; margin:2px 4px 2px 0; }}
+    .pw-rak {{ background:linear-gradient(135deg,#c81d1d,#8f0000); }}
+    .pw-jal {{ background:linear-gradient(135deg,#E8744C,#D15A34); }}
     .pw-table a {{ color:var(--ocean-dark); font-weight:600; }}
     .pw-up {{ color:#b3261e; font-weight:700; }}
     .pw-dn {{ color:#1a6b3c; font-weight:700; }}
@@ -214,13 +233,13 @@ def body():
     o += ['<section class="section section-pale">',
           '  <div class="sec-eyebrow">— All Courses</div>',
           f'  <h2 class="sec-title">{s["n"]}コースの一覧（平日が安い順）。</h2>',
-          '  <p class="sec-desc">コース名から各コースのページへ。予約ボタンと料金カードはそれぞれのページにあります。「前回比」は11月20日の調査との差です。</p>',
+          '  <p class="sec-desc">コース名から各コースのページへ。右の「楽天」「じゃらん」から、そのコースの予約ページに進めます。「前回比」は11月20日の調査との差です。</p>',
           '  <div class="pw-filter" role="group" aria-label="エリアで絞り込む" data-target="pw-fukuoka"><button class="on" data-area="">すべて</button>'
           + "".join(f'<button data-area="{a}">{a}</button>' for a in ["福岡市・近郊", "糸島", "北九州・宗像", "筑後・筑紫", "筑豊"]) + '</div>',
-          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-fukuoka"><thead><tr><th>コース</th><th>エリア</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
+          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-fukuoka"><thead><tr><th>コース</th><th>エリア</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th><th>予約</th></tr></thead><tbody>']
     for r in cheap:
         we_cell = Y(r["we"]) if r["we"] else '<span class="pw-flat">出ていない</span>'
-        o.append(f'    <tr data-area="{r["area"]}"><td><a href="{r["file"]}">{r["name"]}</a></td><td>{r["area"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td></tr>')
+        o.append(f'    <tr data-area="{r["area"]}"><td><a href="{r["file"]}">{r["name"]}</a></td><td>{r["area"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td><td class="pw-bt">{book_links(r["file"])}</td></tr>')
     o += ['  </tbody></table></div>',
           '  <p style="font-size:12.5px;color:var(--muted);margin-top:10px;max-width:860px;">「出ていない」= 12月3日〜16日に、じゃらんで土日祝の18ホールプランが見つからなかったコース。楽天GORAや公式サイトでは予約できることがあります。楽天GORAだけ・公式サイトだけで予約できるコースはこの表に入っていません（<a href="fees.html">料金比較のページ</a>を見てください）。</p>',
           '</section>', '']
@@ -238,12 +257,12 @@ def body():
           + "".join(f'ショートコースの<a href="{r["file"]}">{r["name"]}</a>（9ホール・パー{r["par"]}）は中央値に入れていません。' for r in NEAR if r["short"]) + '</p>',
           '  <div class="pw-filter" role="group" aria-label="県で絞り込む" data-target="pw-near"><button class="on" data-area="">すべて</button>'
           + "".join(f'<button data-area="{a}">{a}</button>' for a in NEAR_PREFS) + '</div>',
-          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-near"><thead><tr><th>コース</th><th>県・市町</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th></tr></thead><tbody>']
+          '  <div class="pw-tablewrap"><table class="pw-table" id="pw-near"><thead><tr><th>コース</th><th>県・市町</th><th>平日の最安</th><th>前回比</th><th>土日祝の最安</th><th>前回比</th><th>予約</th></tr></thead><tbody>']
     for r in sorted(NEAR, key=lambda r: (r["wk"], r["name"])):
         we_cell = Y(r["we"]) if r["we"] else '<span class="pw-flat">空きなし</span>'
         nm = r["name"] + ('<br><span class="pw-flat" style="font-size:12px;">ショートコース</span>' if r["short"] else
                           '<br><span class="pw-flat" style="font-size:12px;">9ホールを2周</span>' if r["holes"] == 9 else "")
-        o.append(f'    <tr data-area="{r["pref"]}"><td><a href="{r["file"]}">{nm}</a></td><td>{r["pref"]}・{r["city"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td></tr>')
+        o.append(f'    <tr data-area="{r["pref"]}"><td><a href="{r["file"]}">{nm}</a></td><td>{r["pref"]}・{r["city"]}</td><td class="num">{Y(r["wk"])}</td><td class="num">{diff(r["wk"], r["old_wk"])}</td><td class="num">{we_cell}</td><td class="num">{diff(r["we"], r["old_we"])}</td><td class="pw-bt">{book_links(r["file"])}</td></tr>')
     o += ['  </tbody></table></div>',
           '  <p style="font-size:12.5px;color:var(--muted);margin-top:10px;max-width:860px;">「前回比」は、佐賀は11月28日・大分と熊本は11月29日に同じ方法で調べた値との差です。「空きなし」= 12月4日〜17日に、両サイトとも土日祝の18ホールの空きが見つからなかったコース。'
           '近県のまとめ: <a href="saga-near-fukuoka.html">福岡から近い佐賀</a>・<a href="oita-from-fukuoka.html">福岡から行く大分</a>・<a href="kumamoto-from-fukuoka.html">福岡から行く熊本</a></p>',

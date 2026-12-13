@@ -30,7 +30,7 @@ C = {  # 表示名, 楽天 c_id (hub_business_exit_2026_11.py と同じ)
     "moonlake": ("ムーンレイク鞍手", "400013"), "nijo": ("二丈CC", "400037"), "ito": ("伊都GC", "400006"),
 }
 ALT = {"kokura": ["seitanomori", "kitakyushu"], "moji": ["kitakyushu", "suonada"], "wakamatsu": ["kitakyushu", "chisan-onga"],
-       "fukuokacc": ["saitozaki", "hisayama"], "genkai": ["fukuokakokusai", "newui"], "classic": ["wakamiya", "moonlake"],
+       "fukuokacc": ["newui", "hisayama"], "genkai": ["fukuokakokusai", "newui"], "classic": ["wakamiya", "moonlake"],
        "koga": ["newui", "hisayama"], "queenshill": ["nijo", "ito"],
        "keya": ["nijo", "ito"], "raizan": ["nijo", "ito"]}  # 芥屋・雷山 (糸島) は 12/3 追加・同じ糸島の二丈・伊都
 

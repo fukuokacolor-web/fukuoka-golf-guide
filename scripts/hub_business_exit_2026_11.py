@@ -23,7 +23,7 @@ C = {  # 表示名, 楽天 c_id, コースページ
     "moonlake": ("ムーンレイク鞍手", "400013"), "nijo": ("二丈CC", "400037"), "ito": ("伊都GC", "400006"),
 }
 ALT = {"kokura": ["seitanomori", "kitakyushu"], "moji": ["kitakyushu", "suonada"], "wakamatsu": ["kitakyushu", "chisan-onga"],
-       "fukuokacc": ["saitozaki", "hisayama"], "genkai": ["fukuokakokusai", "newui"], "classic": ["wakamiya", "moonlake"],
+       "fukuokacc": ["newui", "hisayama"], "genkai": ["fukuokakokusai", "newui"], "classic": ["wakamiya", "moonlake"],
        "koga": ["newui", "hisayama"], "queenshill": ["nijo", "ito"]}
 
 

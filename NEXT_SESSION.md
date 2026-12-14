@@ -4,6 +4,14 @@
 **最終 commit**: `b2493d2` fix(content) 汎用写真の alt を「イメージ写真」に — origin/main へ push 済・本番反映確認済
 **未コミット**: なし (リポジトリ外の未追跡ファイル course_data.json.backup-*・saga_course_data.json・images/malbon-editor.jpg.jpg は触っていない)
 
+### 👖 2026-12-13〜14 AI美女アカウント案の会議 → golf-wear を本人の実体験で作り直し — `df6a204` `691c6db`
+- オーナー案「AIの美女ゴルファーで Threads を育ててアフィリへ誘導・AIモデルに楽天商品を着せる」を6名で会議 (12/13)。**全員「この形ではやらない」**: 楽天アフィリの規約で商品画像の加工・合成・人物入り画像は不可 (https://affiliate.rakuten.co.jp/guideline/rule/)、PR 表記は「広告/PR/宣伝/プロモーション」を冒頭に、Meta は「欺く目的のアカウント」不可、試算でも収益が薄い。代わりに Tier 1 = golf-wear を本人の実体験で作り直す・@fukuoka_golfer88 で実着用の投稿 (PR 表記)。作り直し案は `GOLF_WEAR_REWRITE_PLAN.md`
+- `df6a204` 書き手の設定を事実に: 「10年目のプロ/ベテラン」→ **ゴルフ歴15年・スコア100前後の運営者** (オーナー回答)
+- `691c6db` 本文に追加 (title・meta は据え置き): 運営者のパンツ (オークリー・アディダス・「伸縮性がよくてメッチャ動きやすい」)・真冬はワークマンのダウンパンツ・上はフーディー (服装規定は公式で確認と添える)・オークリーのパンツの楽天ボタン・**福岡の月別の気温と服装の目安** (気象庁 平年値 1991〜2020)・**運営者が選んだ冬のおすすめ6点** (A8 の「楽天商品リンク作成」で画像付き 128・テキストの上・販売価格なし。コードは `golfwear_picks_2026_12.json`・改変しない)・「ほぼすべてのゴルフ場で襟付き必須」と未確認価格を修正・関連に hub-business / owner-gear。オーナーの写真は載せない
+- **A8 の楽天商品リンクの作り方 (Claude がやれる)**: A8 → 参加中プログラム →【NEW】楽天アフィリエイト「商品リンク作成」(`media-console.a8.net/tool/rakuten/goods-link?formSubmitted=true&keyword=...`)。コード欄は拡張から読めないので「素材をコピー」を**実クリック**して PowerShell の `Get-Clipboard` で取る (JS の click ではコピーされない)
+- 注意: 商品名は作成時のまま (スパイクレスに「12/15 限定★…Pバック」、フーディーに「30％OFF 特価」)。古くなったら同じ商品の別の店で作り直す
+- 効果は 4〜8 週後: GSC (golf-wear の順位・CTR) と GA4 click_affiliate (page=golf-wear)・A8 のレポート。title は GSC の検索語を見てから決める (未)
+
 ### 🛒 2026-12-11 Amazon リンク撤去 → 楽天市場へ — `c85237e`
 - オーナー「Amazon アソシエイトは売れなくて駄目になってるかも」(売上なしで失効の可能性)。サイト内の Amazon は golf-wear (amzn.to 10本) と rental-and-transport (タグなし amazon.co.jp 検索) のみだった
 - golf-wear: Amazon ボタン9個+「ゴルフウェアTOP」を外し楽天市場ボタンだけに。広告表記を「楽天市場など」に。rental-and-transport (JA): トラベルカバー・インナーケースの2ボタンを楽天市場検索に。EN/KO 部分は据え置き (アフィリタグなしの普通のリンク)

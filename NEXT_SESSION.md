@@ -16,6 +16,7 @@
 - 本番の sitemap 207 URL: 全部 200・noindex なし・GA4 タグあり・title/description の重複なし・画像の欠けなし・孤立ページなし。GSC の手動対策・セキュリティの問題もなし → **流入減に見合う技術的な不具合はなかった**
 - 直した (`scripts/fix_site_audit_2026_12_16.py`): foreigner の存在しない hub-international へのカード・rental-and-transport の #courses-list・report-kokura (canonical=course-kokura) を sitemap から除外 (206 URL)
 - **GSC インデックス (12/11 時点)**: 登録 172・未登録 34 = クロール済み未登録 27・検出未登録 6・canonical 1。クロール済み未登録のうち **12 は 12/11 公開の山口の個別ページ** (12/12〜13 にクロール)。既存では **course-mission (11/17)・book-fukuoka-access (11/17)**・access-* 数本・beginner-cards・book-fukuoka-traveler・report-index など
+- ✅ 12/16 **course-mission・book-fukuoka-access のインデックス登録をリクエスト済み** (オーナー承認)。**12/30 ごろ GSC の URL 検査で登録されたか見る**。未登録のままなら、ミッションバレーは他コースと約8割同じ文章 (JA/EN/KO 合計・福岡レイクサイドと比較) なので固有の内容を足す
 - 山口の個別ページは 1/9 の判定時に登録数を見る。登録されないままなら、ひな形の個別ページを他県で増やさない
 
 ### 👖 2026-12-13〜14 AI美女アカウント案の会議 → golf-wear を本人の実体験で作り直し — `df6a204` `691c6db`

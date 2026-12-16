@@ -25,7 +25,7 @@ from pathlib import Path
 
 DOMAIN = "https://fukuoka-golf-guide.com"
 EXCLUDE_DIRS = {".git", "node_modules", "scripts", ".github", "templates", "images"}
-EXCLUDE_FILES = {"404.html", "seo-meta.html", "menu-multilang.html"}
+EXCLUDE_FILES = {"404.html", "seo-meta.html", "menu-multilang.html", "report-kokura.html"}  # report-kokura は canonical が course-kokura
 
 REPO_ROOT = Path(r"C:\Users\Owner\fukuoka-golf-guide")
 PREVIEW_ROOT = Path(r"C:\Users\Owner\Documents\新しいPJ")

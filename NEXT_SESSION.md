@@ -12,6 +12,12 @@
 - **予約クリック (じゃらん+楽天・時刻×Page×Service で重複除去) は減っていない**: 11/3 48・11/10 37・11/17 28・11/24 41・12/1 48・**12/8〜14 57**。増えたのは yearend 1→8・hub-business 1→7・cheap 0→5 (Threads 投稿と先頭の予約ボタン)
 - **方針**: 12月の core update が始まって終わるまで title や構成の大きな変更をしない (status.search.google.com で開始・完了を確認)。12/21〜1/4 の title 判定は、期間中に core update が来たら、完了から1週間以上たった週で見直す。トップは「15位より下なら旧 title に戻す」という 12/15 の基準を取り消し (上の訂正)。「千葉」を除いた「福岡 ゴルフ場」系の順位と表示で見る
 
+### 🔧 2026-12-16 全ページ点検 (流入減の技術的な原因さがし)
+- 本番の sitemap 207 URL: 全部 200・noindex なし・GA4 タグあり・title/description の重複なし・画像の欠けなし・孤立ページなし。GSC の手動対策・セキュリティの問題もなし → **流入減に見合う技術的な不具合はなかった**
+- 直した (`scripts/fix_site_audit_2026_12_16.py`): foreigner の存在しない hub-international へのカード・rental-and-transport の #courses-list・report-kokura (canonical=course-kokura) を sitemap から除外 (206 URL)
+- **GSC インデックス (12/11 時点)**: 登録 172・未登録 34 = クロール済み未登録 27・検出未登録 6・canonical 1。クロール済み未登録のうち **12 は 12/11 公開の山口の個別ページ** (12/12〜13 にクロール)。既存では **course-mission (11/17)・book-fukuoka-access (11/17)**・access-* 数本・beginner-cards・book-fukuoka-traveler・report-index など
+- 山口の個別ページは 1/9 の判定時に登録数を見る。登録されないままなら、ひな形の個別ページを他県で増やさない
+
 ### 👖 2026-12-13〜14 AI美女アカウント案の会議 → golf-wear を本人の実体験で作り直し — `df6a204` `691c6db`
 - オーナー案「AIの美女ゴルファーで Threads を育ててアフィリへ誘導・AIモデルに楽天商品を着せる」を6名で会議 (12/13)。**全員「この形ではやらない」**: 楽天アフィリの規約で商品画像の加工・合成・人物入り画像は不可 (https://affiliate.rakuten.co.jp/guideline/rule/)、PR 表記は「広告/PR/宣伝/プロモーション」を冒頭に、Meta は「欺く目的のアカウント」不可、試算でも収益が薄い。代わりに Tier 1 = golf-wear を本人の実体験で作り直す・@fukuoka_golfer88 で実着用の投稿 (PR 表記)。作り直し案は `GOLF_WEAR_REWRITE_PLAN.md`
 - `df6a204` 書き手の設定を事実に: 「10年目のプロ/ベテラン」→ **ゴルフ歴15年・スコア100前後の運営者** (オーナー回答)

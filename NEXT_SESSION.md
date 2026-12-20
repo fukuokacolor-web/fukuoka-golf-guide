@@ -16,6 +16,7 @@
 - **price-watch は月に依存しないスクリプトに**: `scripts/make_price_watch_data.py --month 2027-01 --apply` → `scripts/build_price_watch.py --month 2027-01 --apply`。`--month 2026-12` で公開中のページと1文字も違わないことを確認。近県に**山口14コース**が入る (前回値 = `price_watch_near_yamaguchi_2026-12.json`・12/9 確認)。南阿蘇は一覧に入れない方針なので除外。仮データで試運転・スマホ表示も確認済み。旧 `build_price_watch_2026_12.py` は使わない
 - **順番 (「料金反映して」のあと)**: jalan_floor (福岡33) → コースページ・カード反映 → 近県の jalan_floor/gora_floor → 近県 builder 9本 --apply → make_price_watch_data → build_price_watch → 山口まとめの FUKUOKA_MED・site-search の FEATURED・A8 の広告掲載URLは追加不要
 - **祝日を2027年11月まで追加** (jalan_floor / gora_floor・内閣府の CSV): 2/11・2/23 が jalan_floor に無く、2月の点検で祝日料金が「平日の最安」に混ざるところだった
+- ✅ 12/20 月次の定期タスクの D のスクリプト名を新しい `make_price_watch_data.py` → `build_price_watch.py` に書き換え (オーナー承認)
 - ✅ 12/19 月次の定期タスクの E に**南阿蘇 (じゃらん 02437・楽天 430039)** を追加 (オーナー承認)。試しに取ると じゃらんは14日中13日・平日¥6,000/土日祝¥10,000 (ページは 12/6 確認の 平日¥6,000)。**楽天は 12月・1月とも「現在公開中の枠が無いか、売り切れ」(12/6 は11日分あった)** → 1/1 の点検でも0日なら、ページの楽天ボタンをじゃらん中心に直す
 
 ### 🏌️ 2026-12-20 ミッションバレーを固有の内容に (見本・12/20 公開済み)

@@ -4,6 +4,7 @@
 ゴルフの福袋まとめ golf-fukubukuro.html を作る (日本語のみ・2026-12-20・オーナー依頼)。
   情報源: 楽天市場の各商品ページ (価格・内容・サイズ在庫・発送・販売期間)、つるやゴルフ公式 (初売り sale/270102/・店舗情報 shop/)。すべて 2026-12-20 確認。
   商品リンク: A8 の楽天商品リンク作成画面で取得 (画像は取得した URL のまま・加工しない)。
+  2026-12-23 見直し: アンダーアーマー (ヴィクトリア) は商品ページが削除されたため外した。
   載せないもの: アルペン楽天市場店の福袋 (販売期間が 12/20 23:59 まで)、残りが数点のもの、中身が確認できずゴルフ用でないもの。
   在庫が切れたら ITEMS から外して作り直す。
 Usage: python scripts/build_fukubukuro_page_2026.py <DIR> [<DIR>...] [--apply]
@@ -13,17 +14,17 @@ sys.stdout.reconfigure(encoding="utf-8")
 DIRS = [a for a in sys.argv[1:] if not a.startswith("--")]
 APPLY = "--apply" in sys.argv
 OUT = "golf-fukubukuro.html"
-CHECKED = "2026年12月20日"
+CHECKED = "2026年12月23日"
 
 # kind: known=中身が書かれている / random=中身はおまかせ
 ITEMS = [
     dict(sex="m", kind="known", name="ブリヂストンゴルフ 4点セット", shop="GDOゴルフショップ", path="gdoshop/0000850215", mob="12415486", h="g00ru2m4.2bo1199e.g00ru2m4.2bo12ad7",
          img="gdoshop/cabinet/0215/0000850215_1.jpg", price=11990, what="中綿ブルゾン、裏フリースパンツ、ハーフジップフリース、長袖モックネックシャツ（バッグ付き）",
-         size="M・L・LL・3L（ブラック・ネイビー・ホワイト）。全サイズ在庫あり", ship="1〜2日以内に発送予定",
+         size="M・L・LL・3L（ブラック・ネイビー・ホワイト）。LLのブラックは売り切れ", ship="1〜2日以内に発送予定",
          note="重ね着がひと通りそろう内容です。GDOが実際に測った寸法も載っているので、サイズを選びやすい福袋です。"),
     dict(sex="m", kind="known", name="フィラゴルフ 5点セット", shop="スポーツ プレスト", path="s-puresuto/fla-786100", mob="10037546", h="g00t2ic4.2bo11103.g00t2ic4.2bo12f56",
          img="s-puresuto/cabinet/cross336/fla7861001.jpg", price=11000, what="中綿ブルゾン、中綿パンツ、裏起毛のハイネックシャツ、ネックウォーマー、ソックス",
-         size="M・L・LL・3L（ブラック）。全サイズ在庫あり", ship="12月23日以降に発送予定（予約販売）",
+         size="M・L・LL・3L（ブラック）。全サイズ在庫あり", ship="1〜2日以内に発送予定（店休日を除く）",
          note="上下とも中綿入りで、首元と足元までそろう防寒寄りのセットです。"),
     dict(sex="m", kind="known", name="ミズノ ブレスサーモ体感セット（4点）", shop="ミズノ公式オンライン 楽天市場店", path="mizunoshop/52jhd550", mob="10222468", h="g00s5hs4.2bo113a4.g00s5hs4.2bo12294",
          img="mizunoshop/cabinet/52jhd550/sh_52jhd55009.jpg", price=14300, what="中綿ブルゾン、中綿パンツ、アンダーシャツ、ネックウォーマー（全品にブレスサーモを使用）",
@@ -43,16 +44,12 @@ ITEMS = [
          note="何の服が入るかは決まっていて、柄と色がおまかせです。"),
     dict(sex="w", kind="known", name="マリ・クレール 5点セット", shop="ゴルフ プレスト", path="puresuto/mrc-736100", mob="10114370", h="g00pqq84.2bo110b9.g00pqq84.2bo12924",
          img="puresuto/cabinet/cross168/mrc7361001.jpg", price=11000, what="中綿ブルゾン、中綿パンツ、裏起毛のモックネックシャツ、ソックス、ネックウォーマー",
-         size="M・L・LL。全サイズ在庫あり、LLは残り少なめ", ship="12月23日以降に発送予定（予約販売）",
+         size="M・L・LL。全サイズ在庫あり、M・LLは残り少なめ", ship="1〜2日以内に発送予定（店休日を除く）",
          note="上下とも中綿入りで、小物までそろう防寒寄りのセットです。"),
     dict(sex="w", kind="known", name="meet tree golf 4点セット", shop="キスオンザグリーン", path="kissonthegreen/mthb27l", mob="10004161", h="g00qpcz4.2bo1133b.g00qpcz4.2bo122a4",
          img="kissonthegreen/cabinet/yamada/fukubukuro_mt/mt_mein.jpg", price=16500, what="ニット・ブルゾン・ワンピースのいずれかを主役に、ボトム、ソックス、小物を合わせた4点（3タイプから選ぶ）",
          size="S・M（AタイプのMは売り切れ）", ship="1〜2日以内に発送（土日祝を除く）",
          note="主役の服は選べて、色と小物がおまかせです。"),
-    dict(sex="w", kind="random", name="アンダーアーマー ゴルフ 6点セット", shop="ヴィクトリア 楽天市場店", path="victoria-online/109378891011", mob="18783966", h="g00s78c4.2bo119b9.g00s78c4.2bo12170",
-         img="victoria-online/cabinet/1/7020202/9378891_l.jpg", price=16500, what="6点（内容と色はおまかせ）",
-         size="S・Mに在庫あり（L・LLは売り切れ）", ship="お届けは2027年1月1日以降。支払いはクレジットカードのみ",
-         note="届くのが年明けなので、初打ちに着たい人は日程に注意してください。"),
     dict(sex="w", kind="random", name="アルチビオの福袋", shop="パワーゴルフ（福岡市南区の会社）", path="powergolf/2xwarchiviofuku", mob="10174493", h="g00pv014.2bo11c88.g00pv014.2bo12d16",
          img="powergolf/cabinet/2026/archivio/archivio-0.jpg", price=22000, what="ウェアや小物（内容と色はおまかせ。ショップの表示で総額約8万円相当）",
          size="3サイズに在庫あり。1サイズは残り少なめ", ship="12月下旬ごろ入荷予定（予約）。12月29日〜1月4日は休業",

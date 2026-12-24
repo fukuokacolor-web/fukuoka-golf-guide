@@ -81,17 +81,20 @@ REL = 'target="_blank" rel="nofollow sponsored noopener"'
 
 def card(x):
     u = item_url(x)
-    tag = '<span class="fb-tag fb-known">中身がわかる</span>' if x["kind"] == "known" else '<span class="fb-tag fb-random">中身はおまかせ</span>'
+    tag = '<span class="fb-tag">中身がわかる</span>' if x["kind"] == "known" else '<span class="fb-tag fb-random">中身はおまかせ</span>'
     return f"""    <article class="fb-card">
-      <a class="fb-img" href="{u}" {REL}><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/{x['img']}?_ex=240x240" width="240" height="240" alt="{x['name']}の商品画像（{x['shop']}）" loading="lazy"></a>
-      <div class="fb-body">
+      <a class="fb-img" href="{u}" {REL}><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/{x['img']}?_ex=500x500" width="500" height="500" alt="{x['name']}の商品画像（{x['shop']}）" loading="lazy"></a>
+      <div class="fb-head">
         {tag}
         <h3>{x['name']}</h3>
-        <div class="fb-price">¥{x['price']:,}<small>税込・{x['shop']}</small></div>
-        <dl><dt>中身</dt><dd>{x['what']}</dd><dt>サイズ</dt><dd>{x['size']}</dd><dt>届く時期</dt><dd>{x['ship']}</dd></dl>
-        <p>{x['note']}</p>
-        <a class="fb-btn" href="{u}" {REL}>楽天市場で見る →</a>
+        <div class="fb-price">{x['price']:,}<span>円</span></div>
+        <div class="fb-shop">{x['shop']}</div>
       </div>
+      <div class="fb-body">
+        <dl><dt>中身</dt><dd class="fb-what">{x['what']}</dd><dt>サイズ</dt><dd>{x['size']}</dd><dt>届く時期</dt><dd>{x['ship']}</dd></dl>
+        <p>{x['note']}</p>
+      </div>
+      <a class="fb-btn" href="{u}" {REL}>楽天市場で見る</a>
     </article>"""
 
 
@@ -126,31 +129,80 @@ desc = (f"2027年のゴルフ福袋{len(ITEMS)}点を、中身・サイズ・届
 
 CSS = """
   <style>
-    .fb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr)); gap:18px; }
-    .fb-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; grid-template-columns:150px 1fr; gap:16px; align-items:start; }
-    .fb-img img { width:100%; height:auto; display:block; border-radius:8px; }
-    .fb-body h3 { font-family:var(--serif); font-size:17px; line-height:1.5; color:var(--forest-dark); margin:6px 0 4px; }
-    .fb-tag { display:inline-block; font-size:11.5px; font-weight:700; border-radius:6px; padding:2px 8px; }
-    .fb-known { background:#eef5ef; color:var(--forest-dark); }
-    .fb-random { background:#f3efe6; color:#6b5b34; }
-    .fb-price { font-family:var(--num); font-weight:700; font-size:22px; color:var(--orange-dark); }
-    .fb-price small { display:block; font-size:12px; font-weight:400; color:var(--muted); font-family:inherit; }
-    .fb-body dl { display:grid; grid-template-columns:64px 1fr; gap:4px 8px; font-size:13px; line-height:1.7; margin:10px 0; }
-    .fb-body dt { color:var(--muted); } .fb-body dd { margin:0; }
-    .fb-body p { font-size:13.5px; line-height:1.8; margin:0 0 12px; }
-    .fb-btn { display:inline-block; color:#fff; font-weight:700; font-size:14px; padding:11px 18px; border-radius:8px; background:linear-gradient(135deg,#c81d1d,#8f0000); }
-    .fb-box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; font-size:14.5px; line-height:1.9; max-width:880px; }
-    .fb-table { border-collapse:collapse; width:100%; max-width:880px; font-size:14px; background:#fff; margin-top:16px; }
-    .fb-table th, .fb-table td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
-    .fb-table th { background:#f3efe6; white-space:nowrap; }
-    .fb-table small { display:block; color:var(--muted); font-size:12px; line-height:1.6; }
-    .fb-table a { white-space:nowrap; color:var(--ocean-dark); }
-    .fb-list { font-size:14px; line-height:1.95; max-width:880px; padding-left:20px; }
-    .fb-list a, .fb-box a { color:var(--ocean-dark); border-bottom:1px solid currentColor; }
-    .fb-faq { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:12px; max-width:880px; }
-    .fb-faq .q { font-family:var(--serif); font-weight:700; color:var(--forest); margin-bottom:6px; }
-    .fb-faq .a { font-size:14px; line-height:1.85; color:#4b5563; }
-    @media (max-width:600px){ .fb-card { grid-template-columns:104px 1fr; gap:12px; padding:14px; } .fb-body dl { grid-template-columns:1fr; gap:0; } .fb-body dd { margin-bottom:6px; } .fb-table { font-size:13px; } .fb-table th, .fb-table td { padding:8px; } }
+    /* 正月の売り場ののれん: 赤い帯に縦書きの題。赤は帯・価格・ボタンだけに使う */
+    :root { --shu:#B0201A; --shu-dark:#8C1712; }
+    body { background:#fff; }
+    .fb-hero { position:relative; height:min(68vh,600px); min-height:440px; overflow:hidden; background:var(--forest-dark); }
+    .fb-hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:35% center; }
+    .fb-noren { position:absolute; top:0; bottom:0; right:max(24px,calc(50% - 526px)); width:clamp(118px,17vw,196px); background:var(--shu); color:#fff; display:flex; justify-content:center; align-items:center; box-shadow:0 0 0 6px #fff,0 0 0 9px var(--shu); }
+    .fb-noren h1 { writing-mode:vertical-rl; font-family:var(--serif); font-weight:700; font-size:clamp(50px,min(8.2vw,10.4vh),84px); line-height:1.1; letter-spacing:.06em; margin:0; white-space:nowrap; }
+    .fb-noren h1 span { font-size:.3em; font-weight:600; letter-spacing:.28em; line-height:2; }
+    .fb-wrap { max-width:1100px; margin:0 auto; padding:72px 24px; }
+    .fb-intro { display:grid; grid-template-columns:1.15fr 1fr; gap:20px 56px; align-items:end; padding-top:48px; padding-bottom:0; }
+    .fb-intro p { font-size:16px; line-height:2; margin:0; }
+    .fb-intro small { display:block; font-size:13px; color:var(--muted); margin-top:6px; }
+    .fb-jump { display:grid; grid-template-columns:repeat(3,1fr); border-top:3px solid var(--forest-dark); }
+    .fb-jump a { padding:14px 4px 12px; font-weight:700; font-size:15px; color:var(--forest-dark); border-bottom:1px solid #d5dad6; }
+    .fb-jump a:hover { color:var(--shu); }
+    .fb-jump span { display:block; font-weight:400; font-size:12.5px; color:var(--muted); }
+    .fb-h2 { font-family:var(--serif); font-weight:700; font-size:clamp(25px,3.6vw,36px); line-height:1.35; color:var(--forest-dark); margin:0 0 28px; }
+    .fb-h2 span { font-family:var(--sans); font-size:.45em; font-weight:500; color:var(--muted); margin-left:12px; }
+    .fb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:56px 36px; }
+    .fb-grid.fb-two { grid-template-columns:repeat(4,1fr); gap:48px 24px; }
+    .fb-card { display:grid; grid-template-rows:auto auto 1fr auto; align-content:start; }
+    .fb-img { display:block; background:#fff; border:1px solid #e3e6e3; }
+    .fb-img img { width:100%; aspect-ratio:1; height:auto; object-fit:contain; }
+    .fb-head { padding-top:16px; }
+    .fb-tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; background:var(--forest-dark); color:#fff; border:1px solid var(--forest-dark); }
+    .fb-random { background:#fff; color:var(--forest-dark); }
+    .fb-card h3 { font-size:17px; font-weight:700; line-height:1.5; margin:10px 0 2px; }
+    .fb-price { font-family:var(--num); font-weight:700; font-size:34px; line-height:1.25; letter-spacing:-.02em; color:var(--shu); }
+    .fb-price span { font-family:var(--sans); font-size:14px; letter-spacing:0; margin-left:3px; }
+    .fb-shop { font-size:12.5px; color:var(--muted); }
+    .fb-body dl { margin:14px 0 12px; font-size:13.5px; line-height:1.75; }
+    .fb-body dt { font-size:12px; font-weight:700; color:var(--forest); border-top:1px solid #e3e6e3; padding-top:8px; }
+    .fb-body dd { margin:0 0 8px; }
+    .fb-body p { font-size:13.5px; line-height:1.85; color:#4b5563; margin:0 0 18px; }
+    .fb-btn { display:block; text-align:center; background:var(--shu); color:#fff; font-weight:700; font-size:15px; padding:14px 18px; }
+    .fb-btn:hover { background:var(--shu-dark); }
+    .fb-btn:focus-visible, .fb-img:focus-visible, .fb-jump a:focus-visible { outline:3px solid var(--ocean); outline-offset:3px; }
+    .fb-more { display:inline-block; margin-top:48px; font-weight:700; color:var(--shu); border-bottom:2px solid var(--shu); padding-bottom:3px; }
+    .fb-dark { background:var(--forest-dark); color:#fff; }
+    .fb-dark .fb-h2 { color:#fff; }
+    .fb-store { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px 64px; align-items:start; }
+    .fb-990 { font-family:var(--num); font-weight:700; font-size:clamp(92px,13vw,156px); line-height:.95; letter-spacing:-.05em; margin:0 0 18px; white-space:nowrap; }
+    .fb-990 span { font-family:var(--serif); font-size:.3em; letter-spacing:0; margin-left:8px; }
+    .fb-store p { font-size:14.5px; line-height:1.95; margin:0 0 12px; }
+    .fb-store .fb-src { font-size:12.5px; opacity:.8; }
+    .fb-dark a { border-bottom:1px solid rgba(255,255,255,.55); }
+    .fb-table { border-collapse:collapse; width:100%; font-size:14px; }
+    .fb-table th, .fb-table td { border-bottom:1px solid rgba(255,255,255,.22); padding:12px 10px 12px 0; text-align:left; vertical-align:top; }
+    .fb-table th { font-size:12.5px; font-weight:500; opacity:.8; white-space:nowrap; }
+    .fb-table strong { font-size:15.5px; } .fb-table small { display:block; font-size:12px; line-height:1.6; opacity:.78; }
+    .fb-table a, .fb-table td:nth-child(2) { white-space:nowrap; }
+    .fb-list { font-size:15px; line-height:1.95; max-width:820px; padding-left:20px; }
+    .fb-list li { margin-bottom:10px; }
+    .fb-list a { color:var(--ocean-dark); border-bottom:1px solid currentColor; }
+    .fb-pre { padding-bottom:0; }
+    .fb-faq { max-width:820px; border-top:1px solid #d5dad6; padding:18px 0; }
+    .fb-faq .q { font-weight:700; color:var(--forest-dark); margin-bottom:6px; }
+    .fb-faq .a { font-size:14.5px; line-height:1.9; color:#4b5563; }
+    .fb-notes { background:#f1f4f2; } .fb-notes .fb-h2 { font-size:20px; margin-bottom:14px; } .fb-notes .fb-list { font-size:13px; }
+    .fb-rel { display:grid; grid-template-columns:repeat(3,1fr); gap:0 32px; }
+    .fb-rel a { border-top:3px solid var(--forest-dark); padding:14px 0; font-weight:700; color:var(--forest-dark); }
+    .fb-rel a:hover { color:var(--shu); border-color:var(--shu); }
+    @media (max-width:980px){ .fb-grid.fb-two { grid-template-columns:repeat(2,1fr); gap:52px 32px; } .fb-store { grid-template-columns:1fr; } }
+    @media (max-width:820px){ .fb-grid { grid-template-columns:repeat(2,1fr); } .fb-intro { grid-template-columns:1fr; gap:28px; } }
+    @media (max-width:600px){
+      .fb-wrap { padding:52px 20px; } .fb-intro { padding-top:32px; padding-bottom:0; } .fb-pre { padding-bottom:0; }
+      .fb-hero { height:58vh; min-height:400px; max-height:480px; } .fb-noren { right:20px; width:112px; } .fb-noren h1 { font-size:46px; } .fb-noren h1 span { line-height:1.7; }
+      .fb-h2 { font-size:23px; margin-bottom:24px; } .fb-h2 span { display:block; margin:4px 0 0; font-size:12.5px; }
+      .fb-grid, .fb-grid.fb-two { grid-template-columns:1fr; gap:44px; }
+      .fb-card { grid-template-columns:42% 1fr; grid-template-rows:none; column-gap:16px; }
+      .fb-head { padding-top:0; } .fb-price { font-size:29px; } .fb-card h3 { font-size:16px; }
+      .fb-body, .fb-btn { grid-column:1 / -1; }
+      .fb-table small { font-size:11.5px; } .fb-rel { grid-template-columns:1fr; }
+    }
   </style>"""
 
 
@@ -199,99 +251,108 @@ def build(root):
 </head>
 <body>{disclosure}<a href="/" class="back-link">← Top</a>
 
-<section class="hero">
-  <img class="hero-photo" src="images/chisan-onga-play-5.webp" alt="イメージ写真（福岡県のチサンカントリークラブ遠賀・編集部撮影）" fetchpriority="high">
-  <div class="hero-img"></div>
-  <div class="hero-inner">
-    <div class="hero-eyebrow">— Golf Lucky Bags 2027</div>
-    <h1 class="hero-title">ゴルフの福袋2027、<br>中身で選ぶ。</h1>
-    <p class="hero-sub">いま楽天市場で買えるゴルフウェアの福袋{len(ITEMS)}点を、中身・サイズ・届く時期で比べました。福岡の店頭で買えるボール福袋もまとめています。</p>
-    <div class="hero-badges">
-      <span class="hero-badge">👔 メンズ {len(men)}点</span>
-      <span class="hero-badge">👚 レディース {len(women)}点</span>
-      <span class="hero-badge">📅 {CHECKED}確認</span>
+<section class="hero fb-hero">
+  <img src="images/chisan-onga-play-5.webp" alt="イメージ写真（福岡県のチサンカントリークラブ遠賀・編集部撮影）" fetchpriority="high">
+  <div class="fb-noren"><h1>ゴルフの福袋<br><span>二〇二七年 新春</span></h1></div>
+</section>
+
+<section>
+  <div class="fb-wrap fb-intro">
+    <p>いま楽天市場で買えるゴルフウェアの福袋{len(ITEMS)}点を、中身・サイズ・届く時期で比べました。福岡の店頭で買えるボール福袋もまとめています。<small>{CHECKED}に価格と在庫を確認</small></p>
+    <nav class="fb-jump" aria-label="ページ内の移動">
+      <a href="#men">メンズ<span>{len(men)}点</span></a>
+      <a href="#women">レディース<span>{len(women)}点</span></a>
+      <a href="#store">福岡の店頭<span>990円のボール</span></a>
+    </nav>
+  </div>
+</section>
+
+<section>
+  <div class="fb-wrap fb-pre">
+    <h2 class="fb-h2">福袋を買う前に見ておきたいこと</h2>
+    <ul class="fb-list">
+      <li><strong>失敗したくないなら「中身がわかる」福袋。</strong>入っている服の種類が商品ページに書かれています。「中身はおまかせ」は、何が届くかを楽しみたい人向きです。</li>
+      <li><strong>サイズは商品ページの表で確認。</strong>返品・交換を受けない福袋がほとんどです。同じLでも、ブランドによって寸法が違います。</li>
+      <li><strong>初打ちで着るなら、届く時期を見る。</strong>年末は発送を休むショップもあるので、早めの注文が安心です。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="men">
+  <div class="fb-wrap">
+    <h2 class="fb-h2">メンズの福袋<span>{len(men)}点・中身がわかるものから価格順</span></h2>
+    <div class="fb-grid">
+{nl.join(card(x) for x in men)}
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="sec-eyebrow">— Before You Buy</div>
-  <h2 class="sec-title">福袋を買う前に見ておきたいこと</h2>
-  <ul class="fb-list">
-    <li><strong>失敗したくないなら「中身がわかる」福袋。</strong>入っている服の種類が商品ページに書かれています。「中身はおまかせ」は、何が届くかを楽しみたい人向きです。</li>
-    <li><strong>サイズは商品ページの表で確認。</strong>返品・交換を受けない福袋がほとんどです。同じLでも、ブランドによって寸法が違います。</li>
-    <li><strong>初打ちで着るなら、届く時期を見る。</strong>年明けに届く福袋もあります。年末は発送を休むショップもあるので、早めの注文が安心です。</li>
-  </ul>
-</section>
-
-<section class="section section-pale">
-  <div class="sec-eyebrow">— Men's</div>
-  <h2 class="sec-title">メンズの福袋{len(men)}点。</h2>
-  <p class="sec-desc">中身がわかるものから順に、価格の安い順で並べています。価格・在庫・発送は{CHECKED}の表示です。</p>
-  <div class="fb-grid">
-{nl.join(card(x) for x in men)}
-  </div>
-</section>
-
-<section class="section">
-  <div class="sec-eyebrow">— Women's</div>
-  <h2 class="sec-title">レディースの福袋{len(women)}点。</h2>
-  <p class="sec-desc">並び順はメンズと同じです。価格・在庫・発送は{CHECKED}の表示です。</p>
-  <div class="fb-grid">
+<section id="women">
+  <div class="fb-wrap" style="padding-top:0;">
+    <h2 class="fb-h2">レディースの福袋<span>{len(women)}点・中身がわかるものから価格順</span></h2>
+    <div class="fb-grid fb-two">
 {nl.join(card(x) for x in women)}
+    </div>
+    <a class="fb-more" href="{search_url('ゴルフ 福袋 2027')}" {REL}>楽天市場でほかのゴルフ福袋を探す</a>
   </div>
-  <p style="margin-top:22px;"><a class="fb-btn" href="{search_url('ゴルフ 福袋 2027')}" {REL}>楽天市場でほかのゴルフ福袋を探す →</a></p>
 </section>
 
-<section class="section section-pale">
-  <div class="sec-eyebrow">— In Fukuoka Stores</div>
-  <h2 class="sec-title">福岡の店頭で買えるボール福袋（990円）</h2>
-  <div class="fb-box">
-    <p><strong>つるやゴルフの初売り：1月2日（土）〜11日（月・祝）、あさ10時から</strong></p>
-    <p>有名メーカーの新品ボール10球が入った福袋を、税込990円で販売すると案内しています（メーカー希望小売価格で3,000〜6,000円相当）。ボールの種類は選べず、お一人様（一家族様）1袋まで。数量限定で、オンラインショップは対象外です。混雑によっては開店を早める場合があります。</p>
-    <p>出典：<a href="https://www.tsuruyagolf.co.jp/sale/270102/" target="_blank" rel="noopener">つるやゴルフの初売り2027</a>・<a href="https://www.tsuruyagolf.co.jp/shop/" target="_blank" rel="noopener">店舗情報</a>（{CHECKED}確認）</p>
+<section id="store" class="fb-dark">
+  <div class="fb-wrap">
+    <h2 class="fb-h2">福岡の店頭で買えるボール福袋</h2>
+    <div class="fb-store">
+      <div>
+        <div class="fb-990">990<span>円</span></div>
+        <p><strong>つるやゴルフの初売り　1月2日（土）〜11日（月・祝）、あさ10時から</strong></p>
+        <p>有名メーカーの新品ボール10球が入って税込990円（メーカー希望小売価格で3,000〜6,000円相当）。ボールの種類は選べず、お一人様（一家族様）1袋まで。数量限定で、オンラインショップは対象外です。混雑によっては開店を早める場合があります。</p>
+        <p class="fb-src">出典：<a href="https://www.tsuruyagolf.co.jp/sale/270102/" target="_blank" rel="noopener">つるやゴルフの初売り2027</a>、<a href="https://www.tsuruyagolf.co.jp/shop/" target="_blank" rel="noopener">店舗情報</a>（{CHECKED}確認）</p>
+      </div>
+      <div>
+        <table class="fb-table">
+          <thead><tr><th>福岡県内の6店</th><th>1月2日・3日</th><th>電話</th></tr></thead>
+          <tbody>{shop_rows}</tbody>
+        </table>
+        <p style="margin-top:16px;">6店とも12月30日〜1月1日は休みです。店ごとの福袋の数は公表されていないので、行く前に電話で確認すると確実です。ゴルフ5の2027年の店頭福袋は、2026年12月20日時点で公式サイトに案内が見つかりませんでした。</p>
+      </div>
+    </div>
   </div>
-  <table class="fb-table">
-    <thead><tr><th>福岡県内の6店</th><th>1月2日・3日</th><th>電話</th></tr></thead>
-    <tbody>{shop_rows}</tbody>
-  </table>
-  <p class="sec-desc" style="margin-top:12px;">6店とも12月30日〜1月1日は休みです。店ごとの福袋の数は公表されていないので、行く前に電話で確認すると確実です。ゴルフ5の2027年の店頭福袋は、{CHECKED}時点で公式サイトに案内が見つかりませんでした。</p>
 </section>
 
-<section class="section">
-  <div class="sec-eyebrow">— On the Course</div>
-  <h2 class="sec-title">福袋の服をコースで着るときの注意</h2>
-  <ul class="fb-list">
-    <li>襟やハイネックのあるトップスを1枚用意しておくと、服装の決まりがあるコースでも合わせやすくなります。決まりはコースごとに違うので、<a href="golf-dresscode.html">ゴルフのドレスコード</a>も見ておくと安心です。</li>
-    <li>中綿の上下は、寒い朝の練習やカート移動で活躍します。暑くなったら脱げるように、中に着るものも考えておくと快適です。福岡の月別の気温は<a href="golf-wear.html">ゴルフウェアの選び方</a>にまとめています。</li>
-    <li>初打ちの予約がまだなら、<a href="book-fukuoka-yearend.html">年末年始に予約できる福岡のゴルフ場</a>から探せます。</li>
-  </ul>
+<section>
+  <div class="fb-wrap fb-pre">
+    <h2 class="fb-h2">福袋の服をコースで着るときの注意</h2>
+    <ul class="fb-list">
+      <li>襟やハイネックのあるトップスを1枚用意しておくと、服装の決まりがあるコースでも合わせやすくなります。決まりはコースごとに違うので、<a href="golf-dresscode.html">ゴルフのドレスコード</a>も見ておくと安心です。</li>
+      <li>中綿の上下は、寒い朝の練習やカート移動で活躍します。暑くなったら脱げるように、中に着るものも考えておくと快適です。福岡の月別の気温は<a href="golf-wear.html">ゴルフウェアの選び方</a>にまとめています。</li>
+      <li>初打ちの予約がまだなら、<a href="book-fukuoka-yearend.html">年末年始に予約できる福岡のゴルフ場</a>から探せます。</li>
+    </ul>
+  </div>
 </section>
 
-<section class="section section-pale">
-  <div class="sec-eyebrow">— FAQ</div>
-  <h2 class="sec-title">よくある質問。</h2>
-  {faq_html}
+<section>
+  <div class="fb-wrap">
+    <h2 class="fb-h2">よくある質問</h2>
+    {faq_html}
+  </div>
 </section>
 
-<section class="section">
-  <div class="sec-eyebrow">— Notes</div>
-  <h2 class="sec-title">情報について。</h2>
-  <ul class="fb-list">
-    <li>価格・中身・在庫・発送は、{CHECKED}に各商品ページで確認したものです。福袋は早くなくなることがあるので、注文前に商品ページで最新の内容を見てください。</li>
-    <li>「総額◯円相当」は、ショップが商品ページに書いている金額です。当サイトで計算したものではありません。</li>
-    <li>編集部が実際に買って試した福袋ではありません。商品ページの情報を比べて選んでいます。</li>
-    <li>楽天市場へのリンクはアフィリエイト広告です。</li>
-  </ul>
+<section class="fb-notes">
+  <div class="fb-wrap" style="padding-top:40px;padding-bottom:40px;">
+    <h2 class="fb-h2">掲載している情報について</h2>
+    <ul class="fb-list">
+      <li>価格・中身・在庫・発送は、{CHECKED}に各商品ページで確認したものです。福袋は早くなくなることがあるので、注文前に商品ページで最新の内容を見てください。</li>
+      <li>「総額◯円相当」は、ショップが商品ページに書いている金額です。当サイトで計算したものではありません。</li>
+      <li>編集部が実際に買って試した福袋ではありません。商品ページの情報を比べて選んでいます。</li>
+      <li>楽天市場へのリンクはアフィリエイト広告です。価格はすべて税込です。</li>
+    </ul>
+  </div>
 </section>
 
-<section class="section">
-  <div class="sec-eyebrow">— Related Pages</div>
-  <h2 class="sec-title">関連ページ。</h2>
-  <div class="related-grid">
-    <a href="book-fukuoka-yearend.html" class="related-card"><span class="related-name">🎍 年末年始に予約できるゴルフ場</span><span class="related-arrow">→</span></a>
-    <a href="golf-wear.html" class="related-card"><span class="related-name">🧥 ゴルフウェアの選び方と冬の服装</span><span class="related-arrow">→</span></a>
-    <a href="golfwear-brands.html" class="related-card"><span class="related-name">👕 人気のゴルフウェアブランド</span><span class="related-arrow">→</span></a>
+<section>
+  <div class="fb-wrap fb-rel">
+    <a href="book-fukuoka-yearend.html">年末年始に予約できるゴルフ場</a>
+    <a href="golf-wear.html">ゴルフウェアの選び方と冬の服装</a>
+    <a href="golfwear-brands.html">人気のゴルフウェアブランド</a>
   </div>
 </section>
 

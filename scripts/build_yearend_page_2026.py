@@ -19,9 +19,13 @@ _cd = datetime.date.fromisoformat(min(r["checked"] for r in DATA.values()))  # �
 CHECKED = f"{_cd.year}年{_cd.month}月{_cd.day}日"
 CHECKED_SHORT = f"{_cd.month}/{_cd.day}"
 DATES = [datetime.date(2026, 12, 29) + datetime.timedelta(days=k) for k in range(6)]
+DATES = [d for d in DATES if d > _cd]  # 確認日までの日は載せない (2026-12-30)
+ND = len(DATES)
+GAN = datetime.date(2027, 1, 1)
 WD = "月火水木金土日"
 LABEL = {d: f"{d.month}/{d.day}({WD[d.weekday()]})" for d in DATES}
 SHORT = {d: f"{d.month}/{d.day}" for d in DATES}
+SPAN = f"{SHORT[DATES[0]]}〜{SHORT[DATES[-1]]}"
 
 jal = {c["file"].replace("course-", ""): c["jalan_id"] for c in json.load(open(os.path.join(R0, "jalan_golf_mapping.json"), encoding="utf-8"))["courses"]}
 rak = {c["file"].replace("course-", ""): c["c_id"] for c in json.load(open(os.path.join(R0, "rakuten_gora_mapping.json"), encoding="utf-8"))["courses"]}
@@ -35,6 +39,7 @@ for a in AREA_ORDER:
     for s in re.findall(r'href="course-([a-z-]+)\.html"', open(os.path.join(R0, f"area-{a}.html"), encoding="utf-8").read()):
         area_of.setdefault(s, a)
 area_of["central"] = "chikugo"  # 筑紫野市 (course_data の area_ja)
+area_of["newui"] = "kitakyushu"  # 宗像市
 area_of["century"] = "chikugo"  # 朝倉市 (エリアページ未掲載)
 NAME_FIX = {"akane": "茜ゴルフクラブ"}  # コースページ・じゃらん・楽天の表記 (course_data は旧表記)
 
@@ -87,8 +92,8 @@ for slug, r in DATA.items():
 rows.sort(key=lambda x: (-x["n"], x["low"]))
 assert rows, "no data"
 N = len(rows)
-n_ganjitsu = sum(1 for x in rows if DATES[3] in x["days"])
-n_all6 = sum(1 for x in rows if x["n"] == 6)
+n_ganjitsu = sum(1 for x in rows if GAN in x["days"])
+n_all6 = sum(1 for x in rows if x["n"] == ND)
 low_all = min(x["low"] for x in rows)
 low_row = min(rows, key=lambda x: x["low"])
 per_day = {d: sum(1 for x in rows if d in x["days"]) for d in DATES}
@@ -97,6 +102,14 @@ day_low = {d: min((x["days"][d]["low"] for x in rows if d in x["days"]), default
 
 def yen(v):
     return f"¥{v:,}"
+
+
+def gan_note(slug):
+    """元日の最安プランに、ふだんと違う条件が書かれていれば短く添える (プラン名の記載だけを使う)"""
+    best = min((DATA[slug][k][GAN.isoformat()] for k in ("jalan", "rakuten") if GAN.isoformat() in DATA[slug][k]), key=lambda v: v["total"])
+    names = " ".join(DATA[slug][k][GAN.isoformat()]["name"] for k in ("jalan", "rakuten")
+                     if DATA[slug][k].get(GAN.isoformat(), {}).get("total") == best["total"])
+    return "・ロッカーとシャワーは使えないプラン" if "シャワー利用不可" in names else ""
 
 
 def btns(x, small=False):
@@ -128,10 +141,10 @@ for x in rows:
                  + "".join(cells) + f'<td class="ye-act">{btns(x)}</td></tr>')
 
 # --- 元日 ---
-g = sorted([x for x in rows if DATES[3] in x["days"]], key=lambda x: x["days"][DATES[3]]["low"])
+g = sorted([x for x in rows if GAN in x["days"]], key=lambda x: x["days"][GAN]["low"])
 gcards = "".join(
     f'<div class="ye-card"><div class="ye-card-name"><a href="course-{x["slug"]}.html">{x["name"]}</a></div>'
-    f'<div class="ye-card-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安 <strong>{yen(x["days"][DATES[3]]["low"])}〜</strong>（{"・".join(x["days"][DATES[3]]["sites"])}）</div>'
+    f'<div class="ye-card-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安 <strong>{yen(x["days"][GAN]["low"])}〜</strong>（{"・".join(x["days"][GAN]["sites"])}）{gan_note(x["slug"])}</div>'
     f'<div class="ye-card-btns">{btns(x)}</div></div>' for x in g)
 
 
@@ -147,9 +160,9 @@ def quick_btns(x, d):
 
 quick_html = "".join(
     f'<li class="yq-item"><span class="yq-rank">{i}</span><div><a class="yq-name" href="course-{x["slug"]}.html">{x["name"]}</a>'
-    f'<div class="yq-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安</div></div>'
-    f'<div class="yq-price">{yen(x["days"][DATES[3]]["low"])}<small>〜</small></div>'
-    f'<div class="yq-btns">{quick_btns(x, DATES[3])}</div></li>' for i, x in enumerate(g[:3], 1))
+    f'<div class="yq-meta">{AREA_NAME.get(x["area"], "")}・1/1 の18H最安{gan_note(x["slug"])}</div></div>'
+    f'<div class="yq-price">{yen(x["days"][GAN]["low"])}<small>〜</small></div>'
+    f'<div class="yq-btns">{quick_btns(x, GAN)}</div></li>' for i, x in enumerate(g[:3], 1))
 
 # --- エリア別 ---
 area_html = []
@@ -161,16 +174,16 @@ for a in AREA_ORDER:
     area_html.append(f'<div class="ye-area-box"><div class="ye-area-title">{AREA_NAME[a]}　{len(xs)}コース</div><ul>{lis}</ul></div>')
 
 day_line = "・".join(f"{SHORT[d]} {per_day[d]}コース" for d in DATES)
-desc = (f"2026年12月29日〜2027年1月3日に、じゃらん・楽天GORAでネット予約できる福岡のゴルフ場{N}コースを日付ごとに一覧。"
+desc = (f"{DATES[0].year}年{DATES[0].month}月{DATES[0].day}日〜2027年1月3日に、じゃらん・楽天GORAでネット予約できる福岡のゴルフ場{N}コースを日付ごとに一覧。"
         f"元日(1/1)は{n_ganjitsu}コース。18ホールの最安は{yen(low_all)}〜（{CHECKED}確認・税込総額）。")
-title = f"福岡のゴルフ場 年末年始に予約できる{N}コース｜12/29〜1/3の空きと料金【2026-2027】"
+title = f"福岡のゴルフ場 年末年始に予約できる{N}コース｜{SPAN}の空きと料金【2026-2027】"
 
 faq = [
     ("元日（1月1日）に福岡で回れるゴルフ場はありますか？",
      f"{CHECKED}の時点で、1月1日にじゃらん・楽天GORAで予約できたのは{n_ganjitsu}コースです。"
-     + (f"いちばん安かったのは{g[0]['name']}の{yen(g[0]['days'][DATES[3]]['low'])}〜（18ホール・税込総額）でした。" if g else "")),
+     + (f"いちばん安かったのは{g[0]['name']}の{yen(g[0]['days'][GAN]['low'])}〜（18ホール・税込総額）でした。" if g else "")),
     ("年末年始の料金はいくらくらいですか？",
-     f"12/29〜1/3の18ホールの最安（税込総額）は、日ごとに "
+     f"{SPAN}の18ホールの最安（税込総額）は、日ごとに "
      + "、".join(f"{SHORT[d]} {yen(day_low[d])}〜" for d in DATES if day_low[d]) + f" でした（{CHECKED}確認）。プランの条件（人数・昼食・時間帯）は予約画面で確認してください。"),
     ("この表に無いコースは、年末年始は休みですか？",
      "そうとは限りません。この表は、じゃらん・楽天GORAでネット予約できたコースだけです。会員制のコースや、公式サイト・電話でしか予約を受けないコースは載っていません。営業日は各コースの公式サイトで確認してください。"),
@@ -262,7 +275,7 @@ html = f"""<!DOCTYPE html>
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://fukuoka-golf-guide.com/{OUT}">
   <meta property="og:site_name" content="福岡ゴルフ場ガイド">
-  <meta property="og:title" content="福岡のゴルフ場 年末年始に予約できる{N}コース（12/29〜1/3）">
+  <meta property="og:title" content="福岡のゴルフ場 年末年始に予約できる{N}コース（{SPAN}）">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://fukuoka-golf-guide.com/images/kaho-play-2.webp">
   <script type="application/ld+json">
@@ -284,10 +297,10 @@ html = f"""<!DOCTYPE html>
   <div class="hero-img"></div>
   <div class="hero-inner">
     <div class="hero-eyebrow">— Year-End &amp; New Year Golf</div>
-    <h1 class="hero-title">年末年始に、福岡で回れるゴルフ場。<br>12/29〜1/3 の空き{N}コース。</h1>
-    <p class="hero-sub">2026年12月29日〜2027年1月3日に、じゃらん・楽天GORAでネット予約できるコースを日付ごとにまとめました。空きと料金は{CHECKED}に両サイトの予約カレンダーで確認した18ホールの最安（税込総額）です。</p>
+    <h1 class="hero-title">年末年始に、福岡で回れるゴルフ場。<br>{SPAN} の空き{N}コース。</h1>
+    <p class="hero-sub">{DATES[0].year}年{DATES[0].month}月{DATES[0].day}日〜2027年1月3日に、じゃらん・楽天GORAでネット予約できるコースを日付ごとにまとめました。空きと料金は{CHECKED}に両サイトの予約カレンダーで確認した18ホールの最安（税込総額）です。</p>
     <div class="hero-badges">
-      <a class="hero-badge" href="#avail">📅 6日間の空き一覧</a>
+      <a class="hero-badge" href="#avail">📅 {ND}日間の空き一覧</a>
       <a class="hero-badge" href="#ganjitsu">🎍 元日 {n_ganjitsu}コース</a>
       <a class="hero-badge" href="#avail">💴 最安 {yen(low_all)}〜</a>
     </div>
@@ -298,13 +311,13 @@ html = f"""<!DOCTYPE html>
   <h2 class="yq-h">元日（1/1）に回れる安い3コース</h2>
   <p class="yq-sub">{CHECKED}確認・18ホールの最安（税込総額）。空きは日々変わるので、予約画面で最新をご確認ください。</p>
   <ol class="yq-list">{quick_html}</ol>
-  <a class="yq-more" href="#avail">12/29〜1/3 の{N}コースの空き一覧を見る ↓</a>
+  <a class="yq-more" href="#avail">{SPAN} の{N}コースの空き一覧を見る ↓</a>
 </section>
 
 <div class="stats-band">
   <div class="stats-band-inner">
     <div class="stats-band-item"><div class="stats-band-num">{N}<span class="unit">コース</span></div><div class="stats-band-label">ネット予約できる</div></div>
-    <div class="stats-band-item"><div class="stats-band-num">{n_all6}<span class="unit">コース</span></div><div class="stats-band-label">6日すべて空きあり</div></div>
+    <div class="stats-band-item"><div class="stats-band-num">{n_all6}<span class="unit">コース</span></div><div class="stats-band-label">{ND}日すべて空きあり</div></div>
     <div class="stats-band-item"><div class="stats-band-num">{n_ganjitsu}<span class="unit">コース</span></div><div class="stats-band-label">元日に空きあり</div></div>
     <div class="stats-band-item"><div class="stats-band-num">{CHECKED_SHORT}</div><div class="stats-band-label">空きを確認した日</div></div>
   </div>
@@ -328,7 +341,7 @@ html = f"""<!DOCTYPE html>
 <section class="section">
   <div class="sec-eyebrow">— By Area</div>
   <h2 class="sec-title">エリア別に見る。</h2>
-  <p class="sec-desc">（ ）は 12/29〜1/3 のうち空きがあった日数と、その間の18ホール最安です。</p>
+  <p class="sec-desc">（ ）は {SPAN} のうち空きがあった日数と、その間の18ホール最安です。</p>
   <div class="ye-areas">{"".join(area_html)}</div>
 </section>
 

@@ -18,6 +18,7 @@ import gora_floor as G   # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 DATES = [datetime.date(2026, 12, 29) + datetime.timedelta(days=k) for k in range(6)]
+DATES = [d for d in DATES if d > datetime.date.today()]  # 過ぎた日と当日は調べない (2026-12-30)
 NO_JALAN = {"fukuokacc", "wakamatsu", "genkai", "aburayama", "koga", "moji", "kyushugc", "classic", "saitozaki", "akane",
             "yasukogen", "sunlake", "kokura", "queenshill", "raizan", "keya"}
 NO_RAKUTEN = {"fukuokacc", "wakamatsu", "genkai", "koga", "moji", "classic", "kokura", "queenshill", "raizan", "keya"}

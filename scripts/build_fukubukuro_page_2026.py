@@ -4,6 +4,7 @@
 ゴルフの福袋まとめ golf-fukubukuro.html を作る (日本語のみ・2026-12-20・オーナー依頼)。
   情報源: 楽天市場の各商品ページ (価格・内容・サイズ在庫・発送・販売期間)、つるやゴルフ公式 (初売り sale/270102/・店舗情報 shop/)。すべて 2026-12-20 確認。
   商品リンク: A8 の楽天商品リンク作成画面で取得 (画像は取得した URL のまま・加工しない)。
+  2026-12-31: 店頭の福袋を先頭に・ブリヂストン (残り2点) と DOCUS (12/31 で販売終了) を外した。
   2026-12-28: 在庫を見直し (ブリヂストンは残り2サイズ)。
   2026-12-25: ゴルフ5の店頭福袋 (公式 2027_fukubukuro ページと店別チラシ PDF) を追加・在庫を見直し。
   2026-12-23 見直し: アンダーアーマー (ヴィクトリア) は商品ページが削除されたため外した。
@@ -16,14 +17,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 DIRS = [a for a in sys.argv[1:] if not a.startswith("--")]
 APPLY = "--apply" in sys.argv
 OUT = "golf-fukubukuro.html"
-CHECKED = "2026年12月28日"
+CHECKED = "2026年12月31日"
 
 # kind: known=中身が書かれている / random=中身はおまかせ
 ITEMS = [
-    dict(sex="m", kind="known", name="ブリヂストンゴルフ 4点セット", shop="GDOゴルフショップ", path="gdoshop/0000850215", mob="12415486", h="g00ru2m4.2bo1199e.g00ru2m4.2bo12ad7",
-         img="gdoshop/cabinet/0215/0000850215_1.jpg", price=11990, what="中綿ブルゾン、裏フリースパンツ、ハーフジップフリース、長袖モックネックシャツ（バッグ付き）",
-         size="ブラックのLと、ネイビーの3Lだけ在庫あり（ほかは売り切れ）", ship="1〜2日以内に発送予定",
-         note="重ね着がひと通りそろう内容です。ほしいサイズがない人は、同じ内容の福袋をゴルフ5の福岡8店が1月1日から同じ価格で販売します。"),
     dict(sex="m", kind="known", name="フィラゴルフ 5点セット", shop="スポーツ プレスト", path="s-puresuto/fla-786100", mob="10037546", h="g00t2ic4.2bo11103.g00t2ic4.2bo12f56",
          img="s-puresuto/cabinet/cross336/fla7861001.jpg", price=11000, what="中綿ブルゾン、中綿パンツ、裏起毛のハイネックシャツ、ネックウォーマー、ソックス",
          size="M・L・LL・3L（ブラック）。全サイズ在庫あり", ship="1〜2日以内に発送予定（店休日を除く）",
@@ -38,15 +35,11 @@ ITEMS = [
          note="上下とベルトの組み合わせが決まっているので、届いたらそのまま着られます。"),
     dict(sex="m", kind="random", name="BACK SPIN! MYSTERY BAG S", shop="BACK SPIN!", path="backspingolf72/mystery2027-s", mob="10000268", h="g00txez4.2bo11366.g00txez4.2bo12b5e",
          img="backspingolf72/cabinet/biiino/item/main-image/20261204143344_1.jpg", price=11000, what="ウェア・アクセサリー・小物などを約5〜6点（内容・色・デザインはおまかせ）",
-         size="S・M・L・XL。全サイズ在庫あり", ship="年内の注文は12月28日までに発送",
+         size="S・M・L・XL。全サイズ在庫あり", ship="2〜3営業日以内に発送",
          note="何が入っているかは届いてからのお楽しみ、という昔ながらの福袋です。"),
-    dict(sex="m", kind="random", name="DOCUS 4点セット（メンズ）", shop="SHOP DOCUS", path="golf-funk/dc-fukubukuro-2027-men", mob="10053264", h="g00qc524.2bo11166.g00qc524.2bo12e6d",
-         img="golf-funk/cabinet/12631914/14246332/luckybag27-1.jpg", price=29800, what="ジャケット、トップス、パンツ、セーターを1点ずつ（2024年・2025年の秋冬物からおまかせ。ショップの表示で総額11万円相当）",
-         size="M・L・XLに在庫あり、Lは残り少なめ（3Lは売り切れ）", ship="通常2〜4営業日でお届け。販売は12月31日23:59まで",
-         note="何の服が入るかは決まっていて、柄と色がおまかせです。"),
     dict(sex="w", kind="known", name="マリ・クレール 5点セット", shop="ゴルフ プレスト", path="puresuto/mrc-736100", mob="10114370", h="g00pqq84.2bo110b9.g00pqq84.2bo12924",
          img="puresuto/cabinet/cross168/mrc7361001.jpg", price=11000, what="中綿ブルゾン、中綿パンツ、裏起毛のモックネックシャツ、ソックス、ネックウォーマー",
-         size="M・L・LL。全サイズ在庫あり、MとLLは残りわずか", ship="1〜2日以内に発送予定（店休日を除く）",
+         size="M・L・LL。全サイズ在庫あり、Mは残り少なめ、LLは残り1点", ship="1〜2日以内に発送予定（店休日を除く）",
          note="上下とも中綿入りで、小物までそろう防寒寄りのセットです。"),
     dict(sex="w", kind="known", name="meet tree golf 4点セット", shop="キスオンザグリーン", path="kissonthegreen/mthb27l", mob="10004161", h="g00qpcz4.2bo1133b.g00qpcz4.2bo122a4",
          img="kissonthegreen/cabinet/yamada/fukubukuro_mt/mt_mein.jpg", price=16500, what="ニット・ブルゾン・ワンピースのいずれかを主役に、ボトム、ソックス、小物を合わせた4点（3タイプから選ぶ）",
@@ -54,12 +47,8 @@ ITEMS = [
          note="主役の服は選べて、色と小物がおまかせです。"),
     dict(sex="w", kind="random", name="アルチビオの福袋", shop="パワーゴルフ（福岡市南区の会社）", path="powergolf/2xwarchiviofuku", mob="10174493", h="g00pv014.2bo11c88.g00pv014.2bo12d16",
          img="powergolf/cabinet/2026/archivio/archivio-0.jpg", price=22000, what="ウェアや小物（内容と色はおまかせ。ショップの表示で総額約8万円相当）",
-         size="36（S）・38（M）に在庫あり、36は残り少なめ（40（L）は売り切れ）", ship="営業日の12時までの注文は当日出荷。12月29日〜1月4日は休業",
-         note="福岡市の会社が運営するショップの福袋です。年内に受け取りたい人は、休業に入る前の注文が安心です。"),
-    dict(sex="w", kind="random", name="DOCUS 4点セット（レディース）", shop="SHOP DOCUS", path="golf-funk/dc-fukubukuro-2027-lady", mob="10053265", h="g00qc524.2bo11166.g00qc524.2bo12e6d",
-         img="golf-funk/cabinet/12631914/14246332/luckybag27-2.jpg", price=28800, what="ジャケット、トップス、パンツ、セーターを1点ずつ（2024年・2025年の秋冬物からおまかせ。ショップの表示で総額9万円相当）",
-         size="S・M・L。全サイズ在庫あり", ship="通常2〜4営業日でお届け。販売は12月31日23:59まで",
-         note="何の服が入るかは決まっていて、柄と色がおまかせです。"),
+         size="36（S）・38（M）に在庫あり、36は残りわずか（40（L）は売り切れ）", ship="1月4日まで休業。発送は休み明けから",
+         note="福岡市の会社が運営するショップの福袋です。注文は休み中も受け付けています。"),
 ]
 A8 = "4B1D5J+4P34KY+2HOM+BWGDT"
 
@@ -143,7 +132,7 @@ lo = min(x["price"] for x in ITEMS)
 FAQ = [
     ("ゴルフの福袋はいくらくらいですか?", f"このページで紹介した楽天市場の福袋は、{CHECKED}時点で1つ{lo:,}円〜{max(x['price'] for x in ITEMS):,}円（税込）でした。つるやゴルフの店頭では、ボール10球の福袋が税込990円で販売される予定です。"),
     ("福袋は返品やサイズ交換ができますか?", "できない福袋がほとんどです。サイズ違いやイメージ違いの返品・交換は受けないと書いているショップが多いので、注文前に商品ページのサイズ表を確認してください。"),
-    ("中身がわかるゴルフの福袋はありますか?", "あります。ブリヂストンゴルフ・フィラゴルフ・ミズノ・マリ・クレールのセットは、商品ページに入っている服の種類が書かれています。このページでは「中身がわかる」の印をつけています。"),
+    ("中身がわかるゴルフの福袋はありますか?", "あります。フィラゴルフ・ミズノ・マリ・クレールのセットは、商品ページに入っている服の種類が書かれています。このページでは「中身がわかる」の印をつけています。"),
     ("福岡の店頭で買えるゴルフの福袋はありますか?", "あります。ゴルフ5は福岡県内の8店で、1月1日10時からウェアの福袋（税込11,000〜24,999円）を販売します。店によって種類が違い、お一人様1つまでです。つるやゴルフは1月2日（土）〜11日（月・祝）の初売りで、有名メーカーのボール10球の福袋を税込990円で販売します。福岡県内には6店舗あります。数量限定で、こちらは一家族1袋までです。"),
 ]
 faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -174,8 +163,8 @@ CSS = """
     .fb-jump span { display:block; font-weight:400; font-size:12.5px; color:var(--muted); }
     .fb-h2 { font-family:var(--serif); font-weight:700; font-size:clamp(25px,3.6vw,36px); line-height:1.35; color:var(--forest-dark); margin:0 0 28px; }
     .fb-h2 span { font-family:var(--sans); font-size:.45em; font-weight:500; color:var(--muted); margin-left:12px; }
-    .fb-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:56px 36px; }
-    .fb-grid.fb-two { grid-template-columns:repeat(4,1fr); gap:48px 24px; }
+    .fb-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:48px 24px; }
+    .fb-grid.fb-two { grid-template-columns:repeat(3,1fr); gap:56px 36px; }
     .fb-card { display:grid; grid-template-rows:auto auto 1fr auto; align-content:start; }
     .fb-img { display:block; background:#fff; border:1px solid #e3e6e3; }
     .fb-img img { width:100%; aspect-ratio:1; height:auto; object-fit:contain; }
@@ -194,7 +183,7 @@ CSS = """
     .fb-btn:hover { background:var(--shu-dark); }
     .fb-btn:focus-visible, .fb-img:focus-visible, .fb-jump a:focus-visible { outline:3px solid var(--ocean); outline-offset:3px; }
     .fb-more { display:inline-block; margin-top:48px; font-weight:700; color:var(--shu); border-bottom:2px solid var(--shu); padding-bottom:3px; }
-    .fb-g5 { background:#f1f4f2; }
+    .fb-g5 { background:#f1f4f2; margin-top:48px; }
     .fb-g5l, .fb-g5n { font-size:15px; line-height:1.95; max-width:820px; margin:-10px 0 22px; } .fb-g5n { font-size:12.5px; color:var(--muted); margin:18px 0 0; } .fb-g5n a { border-bottom:1px solid currentColor; }
     .fb-tw { overflow-x:auto; } .fb-gt { border-collapse:collapse; width:100%; font-size:14px; background:#fff; border-top:3px solid var(--forest-dark); }
     .fb-gt th, .fb-gt td { border-bottom:1px solid #d5dad6; padding:12px 14px; text-align:left; vertical-align:top; line-height:1.65; } .fb-gt th { font-size:12.5px; font-weight:500; color:var(--muted); white-space:nowrap; }
@@ -226,7 +215,7 @@ CSS = """
     .fb-rel { display:grid; grid-template-columns:repeat(3,1fr); gap:0 32px; }
     .fb-rel a { border-top:3px solid var(--forest-dark); padding:14px 0; font-weight:700; color:var(--forest-dark); }
     .fb-rel a:hover { color:var(--shu); border-color:var(--shu); }
-    @media (max-width:980px){ .fb-grid.fb-two { grid-template-columns:repeat(2,1fr); gap:52px 32px; } .fb-store { grid-template-columns:1fr; } }
+    @media (max-width:980px){ .fb-grid, .fb-grid.fb-two { grid-template-columns:repeat(2,1fr); gap:52px 32px; } .fb-store { grid-template-columns:1fr; } }
     @media (max-width:820px){ .fb-grid { grid-template-columns:repeat(2,1fr); } .fb-intro { grid-template-columns:1fr; gap:28px; } }
     @media (max-width:600px){
       .fb-wrap { padding:52px 20px; } .fb-intro { padding-top:32px; padding-bottom:0; } .fb-pre { padding-bottom:0; }
@@ -293,42 +282,12 @@ def build(root):
 
 <section>
   <div class="fb-wrap fb-intro">
-    <p>いま楽天市場で買えるゴルフウェアの福袋{len(ITEMS)}点を、中身・サイズ・届く時期で比べました。福岡のゴルフ5とつるやゴルフで買える店頭の福袋もまとめています。<small>{CHECKED}に価格と在庫を確認</small></p>
+    <p>福岡の店頭では、ゴルフ5が1月1日、つるやゴルフが1月2日から福袋を販売します。楽天市場で買えるゴルフウェアの福袋{len(ITEMS)}点も、中身・サイズ・届く時期で比べました。<small>{CHECKED}に価格と在庫を確認</small></p>
     <nav class="fb-jump" aria-label="ページ内の移動">
-      <a href="#men">メンズ<span>{len(men)}点</span></a>
-      <a href="#women">レディース<span>{len(women)}点</span></a>
       <a href="#store">福岡の店頭<span>ゴルフ5・つるや</span></a>
+      <a href="#men">メンズ<span>通販 {len(men)}点</span></a>
+      <a href="#women">レディース<span>通販 {len(women)}点</span></a>
     </nav>
-  </div>
-</section>
-
-<section>
-  <div class="fb-wrap fb-pre">
-    <h2 class="fb-h2">福袋を買う前に見ておきたいこと</h2>
-    <ul class="fb-list">
-      <li><strong>失敗したくないなら「中身がわかる」福袋。</strong>入っている服の種類が商品ページに書かれています。「中身はおまかせ」は、何が届くかを楽しみたい人向きです。</li>
-      <li><strong>サイズは商品ページの表で確認。</strong>返品・交換を受けない福袋がほとんどです。同じLでも、ブランドによって寸法が違います。</li>
-      <li><strong>初打ちで着るなら、届く時期を見る。</strong>年末は発送を休むショップもあるので、早めの注文が安心です。</li>
-    </ul>
-  </div>
-</section>
-
-<section id="men">
-  <div class="fb-wrap">
-    <h2 class="fb-h2">メンズの福袋<span>{len(men)}点・中身がわかるものから価格順</span></h2>
-    <div class="fb-grid">
-{nl.join(card(x) for x in men)}
-    </div>
-  </div>
-</section>
-
-<section id="women">
-  <div class="fb-wrap" style="padding-top:0;">
-    <h2 class="fb-h2">レディースの福袋<span>{len(women)}点・中身がわかるものから価格順</span></h2>
-    <div class="fb-grid fb-two">
-{nl.join(card(x) for x in women)}
-    </div>
-    <a class="fb-more" href="{search_url('ゴルフ 福袋 2027')}" {REL}>楽天市場でほかのゴルフ福袋を探す</a>
   </div>
 </section>
 
@@ -361,9 +320,39 @@ def build(root):
           <thead><tr><th>福岡県内の6店</th><th>1月2日・3日</th><th>電話</th></tr></thead>
           <tbody>{shop_rows}</tbody>
         </table>
-        <p style="margin-top:16px;">6店とも12月30日〜1月1日は休みです。店ごとの福袋の数は公表されていないので、行く前に電話で確認すると確実です。</p>
+        <p style="margin-top:16px;">6店とも1月1日までは休みです。店ごとの福袋の数は公表されていないので、行く前に電話で確認すると確実です。</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="fb-wrap fb-pre">
+    <h2 class="fb-h2">福袋を買う前に見ておきたいこと</h2>
+    <ul class="fb-list">
+      <li><strong>失敗したくないなら「中身がわかる」福袋。</strong>入っている服の種類が商品ページに書かれています。「中身はおまかせ」は、何が届くかを楽しみたい人向きです。</li>
+      <li><strong>サイズは商品ページの表で確認。</strong>返品・交換を受けない福袋がほとんどです。同じLでも、ブランドによって寸法が違います。</li>
+      <li><strong>初打ちで着るなら、届く時期を見る。</strong>年始は発送を休むショップがあります。急ぐ人は、店頭の福袋のほうが早く手に入ります。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="men">
+  <div class="fb-wrap">
+    <h2 class="fb-h2">通販のメンズ福袋<span>{len(men)}点・中身がわかるものから価格順</span></h2>
+    <div class="fb-grid">
+{nl.join(card(x) for x in men)}
+    </div>
+  </div>
+</section>
+
+<section id="women">
+  <div class="fb-wrap" style="padding-top:0;">
+    <h2 class="fb-h2">通販のレディース福袋<span>{len(women)}点・中身がわかるものから価格順</span></h2>
+    <div class="fb-grid fb-two">
+{nl.join(card(x) for x in women)}
+    </div>
+    <a class="fb-more" href="{search_url('ゴルフ 福袋 2027')}" {REL}>楽天市場でほかのゴルフ福袋を探す</a>
   </div>
 </section>
 

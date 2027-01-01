@@ -25,6 +25,15 @@
 - ✅ **クイーンズヒルの予約ボタンを復活** (オーナー承認・`scripts/reopen_queenshill_2027_01.py`・8ページ・JAのみ): じゃらん 02328・楽天 400021 の両方で予約可 (1/2〜1/15 のうち7日にプラン・キャディ付き平日¥15,500〜/土日祝¥20,000〜)。CLAUDE.md §9.4 からも解除。**冬だけの可能性があるので月初の点検で毎回見る** (じゃらんの対象に 02328 を足す)。なくなったら公式に戻す
 - 未対応: 楽天のクイーンズヒルのお知らせが「日本国籍をお持ちでないお客様はメンバー同伴」に変わった → book-fukuoka-golf-foreigner.html は旧条件 (日本語でのやりとりが難しい方) のまま。fees.html のクイーンズヒルは「公式で確認」のまま (1月の料金反映で一緒に直す)。hub-compe の「会員の同伴・紹介が必要なコース」にクイーンズヒルが入っている
 - 未対応: guide-index / sitemap-guide / サイト内検索 (`build_site_search_2026.py`) に「接待ゴルフ5選」の表記が残る
+- ✅ 上の「未対応」2行は、下の1月の料金反映で全部対応済み
+
+### 💴 2027-01-01 1月の料金を110ページに反映 (オーナー依頼・承認)
+- 福岡33コースの中央値 平日¥9,000→¥8,400・土日祝¥16,500→¥13,000、平日¥8,000以下 9→14コース。平日が上がったのは久留米・麻生飯塚・セブンミリオン。近県44コースと楽天のみ5コースも更新
+- **毎月の手順** (前月の確認日を `--prev`、今月を `--now`。全部 dry-run が既定): `jalan_floor.py`・`gora_floor.py` → (1月だけ) `clean_newyear_floor.py --checked <日付>` → `fix_course_prices_monthly.py --prev --now` → `fix_card_prices_monthly.py --now` → `rebuild_fees_table_monthly.py --prev --now` → `fix_booking_guide_tables_monthly.py --prev --now` → `rebuild_cheap_guide.py` → 近県 builder → `make_price_watch_data.py`・`build_price_watch.py --month`。文章の中の金額は月ごとに手で直す (今回は `fix_text_prices_2027_01.py`・`fix_leftovers_2027_01.py`)
+- 手で直す値: 楽天のみコースの GORA の値と志摩シーサイドの冬季公式料金 (`fix_card_prices_monthly.py` の中)・`build_yamaguchi_page_2026.py` の FUKUOKA_MED・`build_site_search_2026.py` の FEATURED
+- **1月は正月料金を除いた** (1/1〜1/3 と、名前に年末年始・正月・新年などが入るプラン)
+- **伊都 ¥11,000/¥18,200 は「クラブハウス利用不可」のプラン** → 注記あり。2月に普通のプランに戻っていたら `fix_course_prices_monthly.py` の EXTRA_NOTE とカードの注記を外す
+- 南阿蘇の楽天は枠が戻っていた → ボタンはそのまま。hub-compe の料金表は 11/29 調査のまま・午後スルーは12月調査のまま (対象外)
 
 ### 🎍 2026-12-30 年末年始ページを手動で更新 (オーナー依頼・承認)
 - 12/31〜1/3 の4日間で 34コース・元日16・4日すべて14・日別 27/16/32/33・最安 竜王 元日 ¥6,600 (18H と確認・ロッカーとシャワーは使えないプランと注記)

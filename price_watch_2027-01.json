@@ -1,0 +1,529 @@
+[
+ {
+  "slug": "ariake",
+  "file": "course-ariake.html",
+  "name": "有明カントリークラブ",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 8500,
+  "old_we": 12500,
+  "wk": 8000,
+  "we": 12500,
+  "days": 12,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "asoiizuka",
+  "file": "course-asoiizuka.html",
+  "name": "麻生飯塚ゴルフ倶楽部",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 9000,
+  "old_we": 22000,
+  "wk": 9500,
+  "we": 12500,
+  "days": 12,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "central",
+  "file": "course-central.html",
+  "name": "セントラル福岡ゴルフ倶楽部",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫",
+   "筑豊"
+  ],
+  "old_wk": 7990,
+  "old_we": 16991,
+  "wk": 7790,
+  "we": 9990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "century",
+  "file": "course-century.html",
+  "name": "福岡センチュリーゴルフ倶楽部",
+  "area": "?",
+  "areas": [],
+  "old_wk": 12000,
+  "old_we": 24180,
+  "wk": 10000,
+  "we": 16000,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "chikushigaoka",
+  "file": "course-chikushigaoka.html",
+  "name": "筑紫ヶ丘ゴルフクラブ",
+  "area": "福岡市・近郊",
+  "areas": [
+   "福岡市・近郊"
+  ],
+  "old_wk": 15000,
+  "old_we": 19500,
+  "wk": 13400,
+  "we": 19500,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "chikushino",
+  "file": "course-chikushino.html",
+  "name": "筑紫野カントリークラブ",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 11500,
+  "old_we": 19410,
+  "wk": 9980,
+  "we": 15500,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "daihakata",
+  "file": "course-daihakata.html",
+  "name": "大博多カントリー倶楽部",
+  "area": "福岡市・近郊",
+  "areas": [
+   "福岡市・近郊"
+  ],
+  "old_wk": 9800,
+  "old_we": 16000,
+  "wk": 8400,
+  "we": 12000,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "dazaifu",
+  "file": "course-dazaifu.html",
+  "name": "太宰府ゴルフ倶楽部",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 13000,
+  "old_we": 19350,
+  "wk": 11500,
+  "we": 19550,
+  "days": 10,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "fukuokakokusai",
+  "file": "course-fukuokakokusai.html",
+  "name": "福岡国際カントリークラブ",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 9500,
+  "old_we": 20400,
+  "wk": 8500,
+  "we": 13000,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "hisayama",
+  "file": "course-hisayama.html",
+  "name": "久山カントリー倶楽部",
+  "area": "福岡市・近郊",
+  "areas": [
+   "福岡市・近郊"
+  ],
+  "old_wk": 9980,
+  "old_we": 14980,
+  "wk": 8980,
+  "we": 13980,
+  "days": 11,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "ito",
+  "file": "course-ito.html",
+  "name": "伊都ゴルフ倶楽部",
+  "area": "糸島",
+  "areas": [
+   "糸島"
+  ],
+  "old_wk": 18600,
+  "old_we": 24800,
+  "wk": 11000,
+  "we": 18200,
+  "days": 10,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "kitakyushu",
+  "file": "course-kitakyushu.html",
+  "name": "北九州カントリー倶楽部",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 7490,
+  "old_we": 16000,
+  "wk": 7490,
+  "we": 8990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "kurume",
+  "file": "course-kurume.html",
+  "name": "久留米カントリークラブ",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 7500,
+  "old_we": 13480,
+  "wk": 9180,
+  "we": 13480,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "lakeside",
+  "file": "course-lakeside.html",
+  "name": "福岡レイクサイドカントリークラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 8500,
+  "old_we": 13000,
+  "wk": 8500,
+  "we": 10440,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "mission",
+  "file": "course-mission.html",
+  "name": "ミッションバレーゴルフクラブ",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 10300,
+  "old_we": 17220,
+  "wk": 8500,
+  "we": 15240,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "moonlake",
+  "file": "course-moonlake.html",
+  "name": "🌙 ムーンレイクゴルフクラブ 鞍手コース",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 8500,
+  "old_we": 17500,
+  "wk": 7490,
+  "we": 9990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "nijo",
+  "file": "course-nijo.html",
+  "name": "二丈カントリークラブ",
+  "area": "糸島",
+  "areas": [
+   "糸島"
+  ],
+  "old_wk": 8490,
+  "old_we": 13990,
+  "wk": 6990,
+  "we": 10990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "ogori",
+  "file": "course-ogori.html",
+  "name": "小郡カントリークラブ",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 16500,
+  "old_we": null,
+  "wk": 15500,
+  "we": 20500,
+  "days": 7,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "pheasant",
+  "file": "course-pheasant.html",
+  "name": "福岡フェザントカントリークラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 6489,
+  "old_we": 12990,
+  "wk": 5989,
+  "we": 8990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "sevenmillion",
+  "file": "course-sevenmillion.html",
+  "name": "セブンミリオンカントリークラブ",
+  "area": "福岡市・近郊",
+  "areas": [
+   "福岡市・近郊"
+  ],
+  "old_wk": 9995,
+  "old_we": 17145,
+  "wk": 10105,
+  "we": 15275,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "takaha",
+  "file": "course-takaha.html",
+  "name": "鷹羽ロイヤルカントリークラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 7890,
+  "old_we": 14910,
+  "wk": 6220,
+  "we": 11400,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "ukiha",
+  "file": "course-ukiha.html",
+  "name": "浮羽カントリークラブ",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 7500,
+  "old_we": 13000,
+  "wk": 7000,
+  "we": 10000,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "wakamiya",
+  "file": "course-wakamiya.html",
+  "name": "トライアルゴルフ＆リゾート WAKAMIYA COURSE",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 12000,
+  "old_we": null,
+  "wk": 9900,
+  "we": 14500,
+  "days": 11,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "newui",
+  "file": "course-newui.html",
+  "name": "NEWユーアイゴルフクラブ",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 8900,
+  "old_we": 15800,
+  "wk": 8100,
+  "we": 12000,
+  "days": 12,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "suonada",
+  "file": "course-suonada.html",
+  "name": "周防灘カントリークラブ",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 8700,
+  "old_we": 16500,
+  "wk": 7800,
+  "we": 13400,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "satsuki-tenpai",
+  "file": "course-satsuki-tenpai.html",
+  "name": "皐月ゴルフ倶楽部 天拝コース",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 9300,
+  "old_we": 16500,
+  "wk": 8390,
+  "we": 13000,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "satsuki-ryuoh",
+  "file": "course-satsuki-ryuoh.html",
+  "name": "皐月ゴルフ倶楽部 竜王コース",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 5400,
+  "old_we": 12000,
+  "wk": 5400,
+  "we": 7500,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "kaho",
+  "file": "course-kaho.html",
+  "name": "かほゴルフクラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 6990,
+  "old_we": null,
+  "wk": 6990,
+  "we": 9990,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "chisan-onga",
+  "file": "course-chisan-onga.html",
+  "name": "チサンカントリークラブ遠賀",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 6990,
+  "old_we": 15990,
+  "wk": 6990,
+  "we": 11990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "seitanomori",
+  "file": "course-seitanomori.html",
+  "name": "瀬板の森北九州ゴルフコース",
+  "area": "北九州・宗像",
+  "areas": [
+   "北九州・宗像"
+  ],
+  "old_wk": 9500,
+  "old_we": null,
+  "wk": 7490,
+  "we": 10990,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "nishinihon",
+  "file": "course-nishinihon.html",
+  "name": "西日本カントリークラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 12600,
+  "old_we": 18600,
+  "wk": 12600,
+  "we": 18600,
+  "days": 14,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "jruchino",
+  "file": "course-jruchino.html",
+  "name": "JR内野カントリークラブ",
+  "area": "筑豊",
+  "areas": [
+   "筑豊"
+  ],
+  "old_wk": 10780,
+  "old_we": 18370,
+  "wk": 9900,
+  "we": 17600,
+  "days": 10,
+  "wk_date": null,
+  "we_date": null
+ },
+ {
+  "slug": "yamejoyo",
+  "file": "course-yamejoyo.html",
+  "name": "八女上陽ゴルフ倶楽部",
+  "area": "筑後・筑紫",
+  "areas": [
+   "筑後・筑紫"
+  ],
+  "old_wk": 8400,
+  "old_we": null,
+  "wk": 8000,
+  "we": 13500,
+  "days": 13,
+  "wk_date": null,
+  "we_date": null
+ }
+]

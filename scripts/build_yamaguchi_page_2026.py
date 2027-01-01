@@ -22,7 +22,7 @@ JF = json.load(open(os.path.join(C, "jalan_floor.json"), encoding="utf-8"))
 GF = json.load(open(os.path.join(C, "gora_floor.json"), encoding="utf-8"))
 RG = json.load(open(os.path.join(C, "yamaguchi", "yamaguchi_rakuten_guide.json"), encoding="utf-8"))
 SLUG = {v["rakuten_cid"]: k for k, v in json.load(open(os.path.join(R0, "yamaguchi_courses.json"), encoding="utf-8"))["courses"].items()}
-FUKUOKA_MED = (9000, 16500, "2026年12月2日")  # price-watch.html (じゃらん・福岡県33コースの中央値)
+FUKUOKA_MED = (8400, 13000, "2027年1月1日")  # price-watch.html (じゃらん・福岡県33コースの中央値)
 
 COURSES = [  # (名前, エリア, [(じゃらんID, 楽天c_id)...], アクセス, ひとこと or None)  先頭のペアを予約ボタンに使う
     ("山口レインボーヒルズ 関門菊川ゴルフクラブ", "shimonoseki", [("02234", "350029")], "中国自動車道 小月ICから5km以内", None),

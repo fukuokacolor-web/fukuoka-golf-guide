@@ -141,8 +141,9 @@ def head(tpl):
     i = tpl.find("  <!-- Google Analytics -->")
     j = tpl.find("</style>", i) + len("</style>")
     common = tpl[i:j]
+    WE_MOVE = f"{STATS['up_we']}コースで上昇" if STATS["up_we"] >= STATS["dn_we"] else f"{STATS['dn_we']}コースで下がりました"
     desc = (f"福岡のゴルフ場の料金相場を{N}コースで比較（毎月同じ方法で記録する定点観測）。{jd(CHK, True)}のじゃらん18ホール最安（税込総額）は平日の中央値¥{STATS['med_wk']:,}・"
-            f"土日祝¥{STATS['med_we']:,}。{jd(PREV)}と比べて土日祝は{STATS['up_we']}コースで上昇。全コースの平日・土日祝の最安と前回比の一覧。{PREFS}の{NEAR_N}コースも。")
+            f"土日祝¥{STATS['med_we']:,}。{jd(PREV)}と比べて土日祝は{WE_MOVE}。全コースの平日・土日祝の最安と前回比の一覧。{PREFS}の{NEAR_N}コースも。")
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -245,7 +246,9 @@ def body():
           f'    <li><strong>平日が下がったコース</strong>：{names(dn_wk, "wk", "old_wk")}</li>',
           f'    <li><strong>平日が上がったコース</strong>：{names(up_wk, "wk", "old_wk")}</li>',
           f'    <li><strong>土日祝が大きく上がったコース</strong>（¥3,000以上）：{names([r for r in up_we if r["we"] - r["old_we"] >= 3000], "we", "old_we")}</li>',
-          f'    <li><strong>{jr(*CFG["period"])}に土日祝の18ホールプランがじゃらんに出ていなかったコース</strong>：{links([r for r in no_we if r["old_we"]])}（前回はあり）</li>',
+          *([f'    <li><strong>土日祝が大きく下がったコース</strong>（¥3,000以上）：{names([r for r in dn_we if r["old_we"] - r["we"] >= 3000], "we", "old_we")}</li>'] if [r for r in dn_we if r["old_we"] - r["we"] >= 3000] and MONTH != "2026-12" else []),
+          *([f'    <li><strong>{jr(*CFG["period"])}に土日祝の18ホールプランがじゃらんに出ていなかったコース</strong>：{links([r for r in no_we if r["old_we"]])}（前回はあり）</li>'] if [r for r in no_we if r["old_we"]] else []),
+          *[f'    <li>{x}</li>' for x in CFG.get("notes", [])],
           '  </ul>',
           '  <p style="font-size:12.5px;color:var(--muted);max-width:860px;">※ ここでの「最安」は、その2週間にじゃらんに出ていた18ホールのプランのいちばん安いものです。料金表そのものが変わったときだけでなく、安いプランが売り切れたり、新しいプランが出たりしても動きます。</p>',
           '</section>', '']
@@ -294,6 +297,7 @@ def body():
           '  <ul class="pw-list">',
           f'    <li>じゃらんゴルフの各コースの予約ページを、調査日の翌日から14日分（今回は{jr(*CFG["period"], True)}）読み、18ホールのプランの<strong>税込総額</strong>を集めました。</li>',
           '    <li>平日と土日祝それぞれで、いちばん安い額を「最安」としています。ハーフ・薄暮・ナイター・コンペ・年齢や性別を限ったプランは除いています。</li>',
+          *(['    <li>1月1日〜3日と、正月の特別料金のプランは除いています。</li>'] if CFG.get("newyear_excluded") else []),
           f'    <li>前回は{jd(PREV, True)}に、同じ方法で調べた値です（{jd(CFG["prev_from"])}からの2週間）。</li>',
           f'    <li>{PREFS}は、じゃらんと楽天GORAの両方を同じ条件で調べ、安い方を載せています（{jd(NCHK, True)}に、{jr(*CFG["near_period"])}分）。</li>',
           '    <li>毎月はじめに調べ直して、このページを更新します。予約するときの料金は、日付・人数・プランで変わるので、予約サイトで確かめてください。</li>',

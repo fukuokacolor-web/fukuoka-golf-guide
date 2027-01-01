@@ -25,7 +25,7 @@ EVIDENCE = "cheap_guide_prices.json"
 
 THRESHOLD = 8000  # 総額 (円) — 見出しの「平日¥X以下」
 # 予約不可・じゃらん枠なし (CLAUDE.md §9.4・2026-12-03 に 10/24・10/26 追加分を反映)
-OFFICIAL_ONLY = {"fukuokacc", "wakamatsu", "genkai", "koga", "moji", "classic", "kokura", "queenshill", "raizan", "keya"}
+OFFICIAL_ONLY = {"fukuokacc", "wakamatsu", "genkai", "koga", "moji", "classic", "kokura", "raizan", "keya"}
 JALAN_NG = {"kyushugc", "saitozaki", "akane", "yasukogen", "sunlake", "aburayama"}  # 楽天のみ
 EXCLUDE = OFFICIAL_ONLY | JALAN_NG
 RAKUTEN_EXCLUDE = OFFICIAL_ONLY
@@ -172,6 +172,9 @@ def quick(rows):  # ヒーロー直後の「平日最安トップ3」早見 (SNS
 def build(rows):
     checked = max(r["checked"] for r in rows)
     p0, p1 = rows[0]["period"].split("/")
+    ny = any(json.loads(FLOOR.read_text(encoding="utf-8"))[r["jid"]].get("newyear_excluded") for r in rows)  # 1月: 正月の料金を除いた (clean_newyear_floor.py)
+    if ny:
+        p0 = max(p0, p0[:5] + "01-04")
     span = f"{int(p0[5:7])}/{int(p0[8:])}〜{int(p1[5:7])}/{int(p1[8:])}"
     hit = [r for r in rows if r["wk_total"] <= THRESHOLD]
     rest = [r for r in rows if r["wk_total"] > THRESHOLD]
@@ -193,7 +196,7 @@ def build(rows):
         ("楽天GORAの料金は載っていないのですか?",
          "この表は同じ基準で比べるため、じゃらんの総額だけで並べています。楽天GORAの料金は、楽天GORAのボタンからリンク先の予約画面でご確認ください。"),
         ("古賀ゴルフ・クラブや門司ゴルフ倶楽部が載っていないのはなぜですか?",
-         "じゃらんゴルフ・楽天GORAのどちらでもオンライン予約できないコース（古賀・門司・小倉・クラシック・クイーンズヒル・雷山・芥屋 など）は、予約できるコースの比較から外しています。"
+         "じゃらんゴルフ・楽天GORAのどちらでもオンライン予約できないコース（古賀・門司・小倉・クラシック・雷山・芥屋 など）は、予約できるコースの比較から外しています。"
          "西戸崎シーサイド・あかね・夜須高原・サンレイク・九州GC八幡・ララヒルズ油山のように楽天GORAだけで予約できるコースも、じゃらんの料金で比べるこの表には入っていません。各コースのページで予約先をご確認ください。"),
         ("料金はいつ更新されますか?",
          "月1回を目安にじゃらんの料金を確認し直し、表と確認日を更新しています。"),
@@ -248,7 +251,7 @@ def build(rows):
   <div class="sec-eyebrow">— How We Checked</div>
   <h2 class="sec-title">料金は「じゃらんの直近2週間・平日18ホール最安」。</h2>
   <div class="prose">
-    <p>ゴルフ場の料金は日付・時間帯・プランで大きく変わります。このページでは、<strong>{D}にじゃらんゴルフの予約ページを日付ごとに確認</strong>し、{span}の2週間で最も安い18ホールのプランを平日・土日祝に分けて記録しました。ハーフ・薄暮・ナイターのプランと、コンペ・年齢限定など一部の人しか使えないプランは含めていません。</p>
+    <p>ゴルフ場の料金は日付・時間帯・プランで大きく変わります。このページでは、<strong>{D}にじゃらんゴルフの予約ページを日付ごとに確認</strong>し、{span}の2週間で最も安い18ホールのプランを平日・土日祝に分けて記録しました。ハーフ・薄暮・ナイターのプランと、コンペ・年齢限定など一部の人しか使えないプランは含めていません。{"1月1日〜3日と、正月の特別料金のプランも外しています。" if ny else ""}</p>
     <p>金額はじゃらんに表示される<strong>「総額」</strong>です。最安のプランはセルフ・昼食別・午後スルーなど条件つきのことが多いので、表の小さな文字（日付・プラン条件）とあわせて予約画面で確認してください。</p>
     <p>平日18ホールの料金を確認できた{len(rows)}コースのうち、<strong>平日の総額が{T}以下だったのは{n}コース</strong>。オンライン予約できないコース（古賀ゴルフ・クラブ、門司ゴルフ倶楽部など）は載せていません。楽天GORAは料金を当サイトで確認できないため、金額は出さずリンクだけを置いています。</p>
   </div>

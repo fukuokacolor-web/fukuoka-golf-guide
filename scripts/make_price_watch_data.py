@@ -104,5 +104,9 @@ nrows = [r for r in nrows if r["wk"]]
 nc = datetime.date.fromisoformat(nchk[-1]); D = datetime.timedelta
 cfg = dict(checked=chk, modified=iso(datetime.date.today()), period=period.split("/"), prev_checked=pcfg["checked"], prev_from=pcfg["period"][0],
            near_checked=iso(nc), near_period=[iso(nc + D(1)), iso(nc + D(14))], near_prefs=list(PREF.values()), near_prev_text=txt)
+if any(cache[str(jid[p["slug"]])].get("newyear_excluded") for p in prev if str(jid.get(p["slug"])) in cache):
+    cfg["newyear_excluded"] = True  # clean_newyear_floor.py を通した値
+if MONTH == "2027-01":
+    cfg["notes"] = ['伊都ゴルフ倶楽部の1月の最安は、クラブハウス（ロッカー・風呂・レストラン）を使えないプランです。前回とは条件が違います。']
 print(cfg)
 dump(f"price_watch_{MONTH}.json", rows); dump(f"price_watch_near_{MONTH}.json", nrows); dump(f"price_watch_config_{MONTH}.json", cfg)

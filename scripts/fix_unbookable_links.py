@@ -39,7 +39,7 @@ PAGES = ["area-fukuokacity.html", "area-kitakyushu.html", "hub-business.html", "
 OFFICIAL = {"koga": ("02331", "400018", "https://kogagc.co.jp/"), "moji": ("02307", "400047", "https://www.mojigolf.co.jp/"),
             "classic": ("02340", "400022", "https://cm-g.co.jp/the-classic/"),
             # 2026-10-26 追加 (じゃらん・楽天とも予約不可。判定は convert_unbookable_cta.py の注記参照)
-            "kokura": ("02309", "400019", "https://kokura-cc.com/reserve/"), "queenshill": ("02328", "400021", "https://queenshill.co.jp/"),
+            "kokura": ("02309", "400019", "https://kokura-cc.com/reserve/"),  # queenshill は 2027-01-01 に予約可へ戻ったため対象外
             "raizan": ("02330", "400043", "http://raizan-gc.co.jp/"), "keya": ("02351", "400015", "https://www.keyagc.co.jp/")}
 # じゃらんのみ予約不可 → 楽天へ (2026-10-24 楽天の予約カレンダーで料金・空きを確認)
 RAKUTEN_ONLY = {"kyushugc": ("02310", "400012"), "saitozaki": ("02313", "400020"), "akane": ("02344", "400001"),

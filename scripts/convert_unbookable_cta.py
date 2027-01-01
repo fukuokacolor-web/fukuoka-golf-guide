@@ -41,7 +41,7 @@ COURSES = {
     #   (※ 文字列 "jsDayPanel" はカレンダーの無いページの JS にも1件含まれるので、件数ではなく td で判定する)
     #   かつ楽天GORA の予約カレンダーが「評価なし・現在公開中の枠が無いか、売り切れたため予約できません」
     "kokura": {"mode": "official", "jalan": "02309", "cid": "400019", "official": "https://kokura-cc.com/reserve/"},   # ビジターは会員の紹介が必要 (公式)
-    "queenshill": {"mode": "official", "jalan": "02328", "cid": "400021", "official": "https://queenshill.co.jp/"},  # 公式にオンライン予約あり
+    # 2027-01-01 予約可に戻ったため対象外: "queenshill": {"mode": "official", "jalan": "02328", "cid": "400021", "official": "https://queenshill.co.jp/"},  # 公式にオンライン予約あり
     "raizan": {"mode": "official", "jalan": "02330", "cid": "400043", "official": "http://raizan-gc.co.jp/"},        # 公式にオンライン予約あり
     "keya": {"mode": "official", "jalan": "02351", "cid": "400015", "official": "https://www.keyagc.co.jp/"},       # 公式は予約・問合せフォーム
 }
